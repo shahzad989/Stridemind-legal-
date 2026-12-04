@@ -315,7 +315,11 @@ export default function FallRiskScreeningPage() {
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
               The most consistent recommendation to come out of a fall risk screening is exercise,
-              and specifically exercise that challenges balance rather than only strength. Where a
+              and specifically{' '}
+              <Link href="/balance-exercises-for-seniors" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                exercise that challenges balance
+              </Link>{' '}
+              rather than only strength. Where a
               dual-task assessment shows a large drop-off between walking normally and walking
               while thinking, that particular gap can be trained directly.
             </p>

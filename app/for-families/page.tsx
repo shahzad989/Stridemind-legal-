@@ -200,7 +200,16 @@ export default function ForFamiliesPage() {
               <Link href="/blog/help-a-parent-lower-fall-risk" className="text-brand font-medium underline underline-offset-2 hover:text-brand-dark transition-colors">
                 How to Help a Parent Lower Their Risk of Falling, Without Taking Over
               </Link>
-              .
+              .{' '}
+              You can also try our{' '}
+              <Link href="/balance-exercises-for-seniors" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                balance exercises
+              </Link>{' '}
+              and{' '}
+              <Link href="/brain-games-for-seniors" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                brain games
+              </Link>{' '}
+              together.
             </p>
           </div>
         </section>

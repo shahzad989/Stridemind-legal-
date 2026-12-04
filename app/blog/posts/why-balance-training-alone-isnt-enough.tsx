@@ -11,7 +11,7 @@ function Content() {
   return (
     <>
       <P>
-        Balance exercises are worth doing, and the research behind them is solid. But most falls do
+        <TextLink href="/balance-exercises-for-seniors">Balance exercises</TextLink> are worth doing, and the research behind them is solid. But most falls do
         not happen while you are concentrating on your balance. They happen while you are walking
         and thinking about something else. This article explains why researchers have been adding a
         thinking task to walking practice, an approach called dual-task training, and what the

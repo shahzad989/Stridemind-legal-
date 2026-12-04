@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Users, ShieldCheck, Brain } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
 
@@ -21,8 +22,14 @@ const AUDIENCES = [
   {
     Icon: Brain,
     title: 'People who want to keep their mind active',
-    description:
-      'Stridemind gives your mind real work to do while you walk, the same kind of challenge as a brain game, but out in the world with your eyes up and your phone in your pocket.',
+    description: (
+      <>
+        Stridemind gives your mind real work to do while you walk, the same kind of challenge as a{' '}
+        <Link href="/brain-games-for-seniors" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+          brain game
+        </Link>, but out in the world with your eyes up and your phone in your pocket.
+      </>
+    ),
   },
 ];
 
