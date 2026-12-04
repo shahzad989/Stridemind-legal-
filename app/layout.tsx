@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, DM_Serif_Display } from 'next/font/google';
+import { Nunito } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -15,20 +15,15 @@ import Script from 'next/script';
 // already the pattern used here for Vercel Analytics/Speed Insights.
 const GA_MEASUREMENT_ID = 'G-620ZLVL5P2';
 
-const inter = Inter({
+const nunito = Nunito({
   subsets: ['latin'],
-  variable: '--font-sans',
-});
-
-const dmSerif = DM_Serif_Display({
-  subsets: ['latin'],
-  weight: '400',
+  weight: ['600', '700'],
   variable: '--font-display',
 });
 
-// Brand green browser chrome on mobile instead of default gray.
+// Cream browser chrome on mobile, matching the page.
 export const viewport: Viewport = {
-  themeColor: '#166534',
+  themeColor: '#FBF6EC',
 };
 
 export const metadata: Metadata = {
@@ -160,7 +155,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${dmSerif.variable} font-sans bg-white text-gray-900 antialiased`}>
+      <body className={`${nunito.variable} font-sans bg-canvas text-gray-900 antialiased`}>
         {/* Keyboard users get a way past the fixed nav on every page; the
             link is invisible until focused. */}
         <a

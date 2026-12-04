@@ -12,6 +12,10 @@ Stridemind is built for adults aged 55 and older who want to stay sharp, move co
 
 Stridemind lets people walk with their own podcast, audiobook or music, played in the app they already use. Every few minutes it pauses spoken audio, or lowers music, for a spoken thinking task of about a minute. The audio then comes back by itself. Tasks are not scored and nothing needs tapping. It has been tested with Apple Podcasts and Spotify; other apps decide for themselves what happens after a pause. Stridemind can tell whether something is playing, but not what it is. The first walk of this kind is free and needs no account; every walk after it is part of Premium. We know of no study testing tasks spread through a walk in this way, so the research below applies to dual-task training as a method.
 
+## Story Chapters And Home Sessions
+
+Walks move three characters, Walt, June and their dog Biscuit, along a trip through San Francisco and Boston in eight story chapters of about nine to eleven minutes. Chapters 1 and 2 are free. Answering questions out loud is optional and off until the person turns it on. There are also nine sessions to do at home, seated or at a kitchen counter, two of them free.
+
 ## The Science
 
 Dual-task walking training — performing a cognitive task while walking — is one of the most studied interventions for fall prevention and cognitive health in older adults.
@@ -32,8 +36,8 @@ Learn more, including where the evidence is weaker: https://stridemind.app/scien
 - Platform: iOS only (iPhone)
 - Category: Health & Fitness
 - Pricing:
-  - Free to download, with a set of free strides, the first walk with your own audio, the monthly check-in, progress tracking, history, and weekly goal
-  - Premium (every walk with your own audio + full stride library + new monthly programs): $9.99/month or $79.99/year (save ~33%)
+  - Free to download, with nine free guided strides, two free home sessions, story chapters 1 and 2, the first walk with your own audio, the monthly check-in, progress tracking, history, and weekly goal
+  - Premium (every walk with your own audio, the full stride library, all nine home sessions and all eight story chapters): $9.99/month or $79.99/year (save ~33%)
   - No free trial; nothing starts billing without the user choosing it
 - Language: English
 - Requires: iPhone running iOS 15.1 or later

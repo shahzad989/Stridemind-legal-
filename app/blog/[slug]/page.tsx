@@ -173,7 +173,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* More from the blog */}
         {otherPosts.length > 0 && (
-          <section className="bg-white py-14 px-6 border-t border-gray-100">
+          <section className="bg-canvas py-14 px-6 border-t border-gray-100">
             <div className="max-w-2xl mx-auto">
               <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-6">
                 More from the blog

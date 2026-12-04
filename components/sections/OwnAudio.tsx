@@ -30,7 +30,7 @@ const BEATS = [
 
 export default function OwnAudio() {
   return (
-    <section id="own-audio" className="bg-cockpit py-24 px-6">
+    <section id="own-audio" className="bg-teal-deep py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -39,13 +39,13 @@ export default function OwnAudio() {
           transition={{ duration: 0.55 }}
           className="max-w-3xl"
         >
-          <p className="text-sm font-semibold mb-4" style={{ color: '#8FC27E' }}>
+          <p className="text-sm font-semibold mb-4" style={{ color: '#F0DCAE' }}>
             Walk with your own audio
           </p>
           <h2 className="font-display text-4xl sm:text-5xl text-white leading-tight mb-6">
             You can keep listening to what you love.
           </h2>
-          <p className="text-xl text-cockpit-muted leading-relaxed">
+          <p className="text-xl text-teal-soft leading-relaxed">
             An audiobook keeps you company on a walk, but it asks nothing of you. Stridemind
             fits short thinking tasks around whatever you already enjoy, so your mind gets
             some work to do and you still get your story.
@@ -59,7 +59,7 @@ export default function OwnAudio() {
           transition={{ duration: 0.8, delay: 0.15 }}
           className="my-14"
         >
-          <ListeningRibbon barColor="rgba(143,168,200,0.45)" barsPerRun={16} />
+          <ListeningRibbon barColor="rgba(225,240,236,0.45)" barsPerRun={16} />
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-10">
@@ -72,12 +72,12 @@ export default function OwnAudio() {
               transition={{ duration: 0.55, delay: i * 0.12 }}
             >
               <h3 className="text-xl font-bold text-white mb-3">{beat.title}</h3>
-              <p className="text-lg text-cockpit-muted leading-relaxed">{beat.body}</p>
+              <p className="text-lg text-teal-soft leading-relaxed">{beat.body}</p>
             </motion.div>
           ))}
         </div>
 
-        <p className="mt-14 pt-8 border-t border-white/10 text-lg text-cockpit-muted leading-relaxed max-w-3xl">
+        <p className="mt-14 pt-8 border-t border-white/10 text-lg text-teal-soft leading-relaxed max-w-3xl">
           Stridemind can tell whether something is playing, so it knows when to wait for you. It
           can&apos;t tell what you are listening to. Your first walk like this is free, and you
           don&apos;t need an account to try it.

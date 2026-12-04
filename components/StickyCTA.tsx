@@ -26,16 +26,16 @@ export default function StickyCTA() {
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
-      <div className="bg-white border-t border-gray-200 px-4 py-3 shadow-[0_-4px_24px_rgba(0,0,0,0.10)]">
+      <div className="bg-canvas border-t border-line px-4 py-3 shadow-[0_-4px_24px_rgba(0,0,0,0.10)]">
         <a
           href="https://apps.apple.com/app/id6761288997"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-3 bg-gray-900 text-white w-full py-3.5 rounded-2xl font-semibold text-base"
+          className="btn btn-sage !flex w-full !py-3 text-base"
         >
           <AppleIcon />
           <span>
-            <span className="text-xs text-gray-400 block leading-none mb-0.5">Download on the</span>
+            <span className="text-xs text-green-200 block leading-none mb-0.5">Download on the</span>
             <span className="text-base font-bold leading-none">App Store</span>
           </span>
         </a>

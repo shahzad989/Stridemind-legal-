@@ -200,7 +200,7 @@ export default function FallRiskScreeningPage() {
         </section>
 
         {/* The tests */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-4 leading-tight">
               The tests you are most likely to be given
@@ -219,7 +219,7 @@ export default function FallRiskScreeningPage() {
                 width={1200}
                 height={675}
                 loading="lazy"
-                className="w-full h-auto rounded-2xl border border-gray-100"
+                className="w-full h-auto rounded-3xl border border-gray-100"
               />
               <figcaption className="text-sm text-gray-500 mt-3 text-center">
                 The Timed Up and Go, the most common of the tests below, timed from a seated start
@@ -231,7 +231,7 @@ export default function FallRiskScreeningPage() {
               {TESTS.map((test) => (
                 <div
                   key={test.name}
-                  className="bg-brand-muted rounded-2xl p-7 border border-brand-light"
+                  className="bg-brand-muted rounded-3xl p-7 border border-brand-light"
                 >
                   <h3 className="text-xl font-bold text-gray-900 mb-1">{test.name}</h3>
                   <p className="text-sm font-semibold text-brand mb-3">{test.measures}</p>
@@ -263,7 +263,7 @@ export default function FallRiskScreeningPage() {
               walking no longer fit together. That pause is not rudeness or confusion. It is a
               measurable signal, and it is one of the better-known predictors of who will fall.
             </p>
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-7">
+            <div className="bg-white/5 border border-white/10 rounded-3xl p-7">
               <p className="text-gray-300 text-lg leading-relaxed mb-3">
                 {EGM_2025.finding}
               </p>
@@ -276,7 +276,7 @@ export default function FallRiskScreeningPage() {
         </section>
 
         {/* What a result means */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-6 leading-tight">
               What the result means, and what it does not.
@@ -296,7 +296,7 @@ export default function FallRiskScreeningPage() {
                   body: 'The useful part is what follows: a medication review, an eye check, a look at the home, and usually a referral for strength and balance work. The tests exist to point at which of those to do first.',
                 },
               ].map((item) => (
-                <div key={item.heading} className="bg-gray-50 rounded-2xl p-7 border border-gray-200">
+                <div key={item.heading} className="bg-gray-50 rounded-3xl p-7 border border-gray-200">
                   <h3 className="text-lg font-bold text-gray-900 mb-2 leading-snug">
                     {item.heading}
                   </h3>
@@ -319,7 +319,7 @@ export default function FallRiskScreeningPage() {
               dual-task assessment shows a large drop-off between walking normally and walking
               while thinking, that particular gap can be trained directly.
             </p>
-            <div className="bg-white rounded-2xl p-7 border-l-4 border-brand mb-8">
+            <div className="bg-white rounded-3xl p-7 border-l-4 border-brand mb-8">
               <p className="text-lg text-gray-800 leading-relaxed mb-3 font-medium">
                 {VTIME_2016.finding}
               </p>
@@ -348,7 +348,7 @@ export default function FallRiskScreeningPage() {
         </section>
 
         {/* Q&A */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-10 leading-tight">
               Common questions
@@ -357,7 +357,7 @@ export default function FallRiskScreeningPage() {
               {QA.map((item) => (
                 <div
                   key={item.q}
-                  className="bg-brand-muted rounded-2xl p-7 border border-brand-light"
+                  className="bg-brand-muted rounded-3xl p-7 border border-brand-light"
                 >
                   <h3 className="text-lg font-bold text-gray-900 mb-3 leading-snug">{item.q}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.a}</p>

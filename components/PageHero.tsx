@@ -22,10 +22,10 @@ export default function PageHero({
   children: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-white py-16 sm:py-20 px-6 border-b border-gray-100">
+    <section className="relative overflow-hidden bg-canvas py-16 sm:py-20 px-6 border-b border-gray-100">
       <div
         className="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full pointer-events-none"
-        style={{ background: '#f0fdf4', filter: 'blur(70px)', opacity: 0.9 }}
+        style={{ background: '#E6EFDF', filter: 'blur(70px)', opacity: 0.9 }}
       />
       <div
         className="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full pointer-events-none"
@@ -33,7 +33,7 @@ export default function PageHero({
       />
       <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-center">
         <div className="animate-fade-up">
-          <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+          <span className="eyebrow">
             {badge}
           </span>
           <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">{title}</h1>

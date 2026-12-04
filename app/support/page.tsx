@@ -73,9 +73,9 @@ export default function SupportPage() {
       />
       <div className="pt-24">
         {/* Hero */}
-        <section className="bg-white py-16 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-16 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            <span className="eyebrow">
               Support
             </span>
             <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
@@ -111,7 +111,7 @@ export default function SupportPage() {
         </section>
 
         {/* Subscription */}
-        <section className="bg-white py-16 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-16 px-6 border-b border-gray-100">
           <div className="max-w-2xl mx-auto">
             <h2 className="font-display text-3xl text-gray-900 mb-6 leading-tight">
               Your subscription
@@ -161,7 +161,7 @@ export default function SupportPage() {
             </h2>
             <div className="space-y-5">
               {COMMON_PROBLEMS.map((item) => (
-                <div key={item.title} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm">
+                <div key={item.title} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.body}</p>
                 </div>
@@ -171,7 +171,7 @@ export default function SupportPage() {
         </section>
 
         {/* Contact */}
-        <section className="bg-white py-16 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-16 px-6 border-b border-gray-100">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl text-gray-900 mb-4">Still stuck? Email us.</h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-3">

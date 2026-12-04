@@ -50,7 +50,7 @@ export const FAQS = [
   },
   {
     q: 'Can I set this up for my mother or father?',
-    a: 'Yes, and many people do. Setting it up together on a visit works better than sending a link, because the first session is easier with someone there. After that it runs on its own: they press play, put the phone in a pocket, and walk. There is nothing to watch and nothing to tap during a session.',
+    a: 'Yes, and many people do. Setting it up together on a visit works better than sending a link, because the first session is easier with someone there. After that it runs on its own: they press play, put the phone in a pocket, and walk. There is nothing they need to watch or tap during a walk.',
   },
   {
     q: 'Do I need any equipment?',
@@ -61,12 +61,24 @@ export const FAQS = [
     a: 'Stridemind is currently built for iPhone. Android is on our roadmap. Email us at appstridemind@gmail.com and we will let you know when it launches.',
   },
   {
+    q: 'Who are Walt, June and Biscuit?',
+    a: 'They are your company on Stridemind. Walt is a retired history teacher, June notices things, and Biscuit is the dog. Your walks move them along a trip through San Francisco and Boston, a new story chapter opens as you go, and June sends postcards from along the way.',
+  },
+  {
+    q: 'Do I have to talk out loud?',
+    a: 'No. In story chapters you can choose to answer out loud, and the story carries on from what you say. It is off until you turn it on, and the chapters play fine without it. Our privacy policy explains what happens to the sound.',
+  },
+  {
+    q: 'Can I use Stridemind if I cannot get out for a walk?',
+    a: 'Yes. There are nine sessions to do at home, sitting down or standing at the kitchen counter. Two of them are free.',
+  },
+  {
     q: 'Do I need wifi or data during my walk?',
     a: 'For a guided stride, yes. Strides stream their audio, so you need a data connection or wifi on your walk. For a walk with your own audio, Stridemind only needs a connection when you start, because the tasks are saved on your phone first. Your listening app may still need its own connection.',
   },
   {
     q: 'How long are the sessions?',
-    a: 'Strides range from 5 to 15 minutes, short enough to fit into any walk. A stride ends on its own, and you can keep walking as long as you like afterward. A walk with your own audio lasts until you end it. Most people aim for a few sessions per week.',
+    a: 'Strides run from about 4 to 10 minutes and story chapters about 9 to 11, short enough to fit into any walk. A stride ends on its own, and you can keep walking as long as you like afterward. A walk with your own audio lasts until you end it. Most people aim for a few sessions per week.',
   },
   {
     q: 'How long until I see results?',
@@ -78,7 +90,7 @@ export const FAQS = [
   },
   {
     q: "What's the difference between free and premium?",
-    a: 'Free gives you a set of strides to train with and your first walk with your own audio, plus the monthly check-in, your Progress screen, your history, and your weekly goal. Premium unlocks every walk with your own audio, the full stride library, and the new programs added every month, for $9.99 per month or $79.99 per year. There is no free trial, so nothing starts billing without you choosing it.',
+    a: 'Free gives you nine guided strides, two home sessions, the first two story chapters and your first walk with your own audio, plus the monthly check-in, your Progress screen, your history, and your weekly goal. Premium unlocks every walk with your own audio, the full stride library, all nine home sessions and all eight story chapters, for $9.99 per month or $79.99 per year. There is no free trial, so nothing starts billing without you choosing it.',
   },
   {
     q: 'Is it safe if I have a balance condition or have had a fall?',

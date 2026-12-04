@@ -305,7 +305,7 @@ export default function BrainGamesPage() {
                         className={`bg-white rounded-3xl p-6 sm:p-8 border ${t.ring} shadow-sm flex gap-5 sm:gap-6`}
                       >
                         <div
-                          className={`${t.tile} w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-white shadow-sm`}
+                          className={`${t.tile} w-14 h-14 sm:w-16 sm:h-16 rounded-3xl flex-shrink-0 flex items-center justify-center text-white shadow-sm`}
                           aria-hidden="true"
                         >
                           {ICONS[game.name] ? (
@@ -326,7 +326,7 @@ export default function BrainGamesPage() {
                             {game.harder}
                           </p>
                           {game.tryIt && (
-                            <details className={`group mt-5 rounded-2xl border ${t.ring} ${t.band}`}>
+                            <details className={`group mt-5 rounded-3xl border ${t.ring} ${t.band}`}>
                               <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-5 py-4 flex items-center justify-between gap-4">
                                 <span className="text-lg text-gray-900">
                                   <span className={`font-semibold ${t.accent}`}>Try one now: </span>
@@ -349,7 +349,7 @@ export default function BrainGamesPage() {
         })}
 
         {/* The twist */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-6 leading-tight">
               Take them for a walk
@@ -396,14 +396,14 @@ export default function BrainGamesPage() {
         </section>
 
         {/* Q&A */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-10 leading-tight">
               Common questions
             </h2>
             <div className="space-y-4">
               {QA.map((item) => (
-                <div key={item.q} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm">
+                <div key={item.q} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
                   <h3 className="text-lg font-bold text-gray-900 mb-3 leading-snug">{item.q}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.a}</p>
                 </div>
@@ -425,7 +425,7 @@ export default function BrainGamesPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 px-6" style={{ backgroundColor: '#166534' }}>
+        <section className="py-20 px-6" style={{ backgroundColor: '#3D6B35' }}>
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
               Let a voice run the game.

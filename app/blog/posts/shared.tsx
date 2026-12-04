@@ -50,7 +50,7 @@ export function UL({ children }: { children: ReactNode }) {
 // Highlight box for the one takeaway a skimmer should not miss.
 export function Callout({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-brand-muted border border-brand-light rounded-2xl p-6 my-8">
+    <div className="bg-brand-muted border border-brand-light rounded-3xl p-6 my-8">
       <p className="text-lg text-gray-800 leading-relaxed">{children}</p>
     </div>
   );
@@ -60,7 +60,7 @@ export function Callout({ children }: { children: ReactNode }) {
 // evidence looks the same everywhere on the site.
 export function Finding({ children, source }: { children: ReactNode; source: string }) {
   return (
-    <div className="bg-brand-muted rounded-2xl p-6 border-l-4 border-brand my-8">
+    <div className="bg-brand-muted rounded-3xl p-6 border-l-4 border-brand my-8">
       <p className="text-lg text-gray-700 leading-relaxed mb-3">{children}</p>
       <p className="text-sm text-gray-500 italic">{source}</p>
     </div>

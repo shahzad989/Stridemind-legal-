@@ -58,7 +58,7 @@ export default function FAQ() {
           transition={{ duration: 0.55 }}
           className="text-center mb-16"
         >
-          <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <span className="eyebrow">
             FAQ
           </span>
           <h2 className="font-display text-4xl sm:text-5xl text-gray-900">
@@ -71,7 +71,7 @@ export default function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="bg-white rounded-2xl shadow-md border border-gray-100 px-8"
+          className="bg-white rounded-3xl shadow-md border border-gray-100 px-8"
         >
           {FAQS.map((faq) => (
             <FAQItem key={faq.q} {...faq} />

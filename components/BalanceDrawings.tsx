@@ -13,7 +13,7 @@
 
 type DrawingProps = { title: string; children: React.ReactNode };
 
-const FIGURE = '#166534';
+const FIGURE = '#3D6B35';
 const PROP = '#9CA3AF';
 
 function Drawing({ title, children }: DrawingProps) {

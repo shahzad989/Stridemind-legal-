@@ -15,21 +15,26 @@ import { motion } from 'framer-motion';
 // - One walk with your own audio is free, and it needs no account. Every walk
 //   after that is Premium (owner, 2026-10-30).
 
+// 2026-12-04: lists rewritten to what the app has now. Free: nine strides, three
+// per group (app migration 057), two home sessions (lib/homeSessions.ts) and
+// story chapters 1 and 2 (lib/storyShelf.ts). "New programs added every month"
+// was removed because nothing in the app promises it.
 const FREE_FEATURES = [
-  { text: 'A set of strides to train with', included: true },
+  { text: 'Nine guided strides, three each for memory, focus and quick thinking', included: true },
+  { text: 'Two sessions you can do at home', included: true },
+  { text: 'The first two chapters of the story', included: true },
   { text: 'Your first walk with your own podcast, audiobook or music', included: true },
   { text: 'The monthly check-in and your whole Progress screen', included: true },
-  { text: 'Weekly goal, streaks, and session history', included: true },
   { text: 'Every walk with your own audio', included: false },
-  { text: 'The full stride library', included: false },
-  { text: 'New programs added every month', included: false },
+  { text: 'The full stride library, home sessions and story', included: false },
 ];
 
 const PREMIUM_FEATURES = [
   { text: 'Everything in Free', included: true },
   { text: 'Every walk with your own podcast, audiobook or music', included: true },
   { text: 'The full stride library, across every intensity', included: true },
-  { text: 'New programs added every month, so the training never repeats itself', included: true },
+  { text: 'All nine home sessions', included: true },
+  { text: 'All eight chapters of the story', included: true },
 ];
 
 const AppleIcon = () => (
@@ -40,7 +45,7 @@ const AppleIcon = () => (
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="bg-white py-24 px-6">
+    <section id="pricing" className="bg-canvas py-24 px-6">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -49,7 +54,7 @@ export default function Pricing() {
           transition={{ duration: 0.55 }}
           className="text-center mb-16"
         >
-          <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <span className="eyebrow">
             Pricing
           </span>
           <h2 className="font-display text-4xl sm:text-5xl text-gray-900 mb-4">
@@ -68,12 +73,12 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="bg-gray-50 rounded-2xl p-8 border border-gray-200 flex flex-col"
+            className="bg-gray-50 rounded-3xl p-8 border border-gray-200 flex flex-col"
           >
             <div className="mb-6">
               <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Free</p>
               <div className="flex items-end gap-2">
-                <span className="text-5xl font-extrabold text-gray-900">$0</span>
+                <span className="text-5xl font-bold text-gray-900">$0</span>
               </div>
               <p className="text-gray-500 mt-1 text-sm">Free for as long as you like</p>
             </div>
@@ -110,7 +115,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.2 }}
-            className="bg-brand rounded-2xl p-8 border border-brand flex flex-col relative overflow-hidden shadow-xl"
+            className="bg-brand rounded-3xl p-8 border border-brand flex flex-col relative overflow-hidden shadow-xl"
           >
             {/* Glow */}
             <div
@@ -121,7 +126,7 @@ export default function Pricing() {
             <div className="relative mb-6">
               <p className="text-xs font-bold text-green-200 uppercase tracking-widest mb-2">Premium</p>
               <div className="flex items-end gap-2">
-                <span className="text-5xl font-extrabold text-white">$9.99</span>
+                <span className="text-5xl font-bold text-white">$9.99</span>
                 <span className="text-green-200 mb-2">/month</span>
               </div>
               <p className="text-green-200 mt-1 text-sm">or $79.99 per year, which saves 33%</p>

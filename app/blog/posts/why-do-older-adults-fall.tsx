@@ -115,7 +115,7 @@ function Content() {
         gives your mind its work through your earphones while you walk, so your eyes stay up and
         your phone stays in your pocket. The app is{' '}
         <TextLink href="https://apps.apple.com/app/id6761288997">free to download</TextLink>, the
-        first strides are free to train with, and sessions run five to fifteen minutes. It is a
+        first strides are free to train with, and most sessions run about four to ten minutes. It is a
         wellness app, not a medical device, so if you have a diagnosed balance condition or a
         recent fall behind you, talk with your physician before starting.
       </P>

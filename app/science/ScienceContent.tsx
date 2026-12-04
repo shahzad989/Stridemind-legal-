@@ -64,9 +64,9 @@ function AnimatedStat({ value, suffix, prefix = '', decimals = 0, label, sub }: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.55 }}
-      className="text-center p-8 bg-white rounded-2xl border border-brand-light shadow-sm"
+      className="text-center p-8 bg-white rounded-3xl border border-brand-light shadow-sm"
     >
-      <p className="text-5xl font-extrabold text-brand mb-2">
+      <p className="text-5xl font-bold text-brand mb-2">
         {prefix}{count.toFixed(decimals)}{suffix}
       </p>
       <p className="text-gray-700 font-medium leading-snug">{label}</p>
@@ -148,7 +148,7 @@ const CITATION_GROUPS: { heading: string; intro: string; visible: Citation[]; fo
 
 function CitationCard({ c }: { c: Citation }) {
   return (
-    <div className="bg-white rounded-2xl p-7 border-l-4 border-brand shadow-sm">
+    <div className="bg-white rounded-3xl p-7 border-l-4 border-brand shadow-sm">
       <p className="text-gray-800 text-lg leading-relaxed mb-4 font-medium">{c.finding}</p>
       <p className="text-gray-600 text-base leading-relaxed mb-4">{c.basis}</p>
       <p className="text-sm text-gray-500 italic">
@@ -257,7 +257,7 @@ export default function ScienceContent() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.15 }}
-            className="bg-white/5 border border-white/10 rounded-2xl p-7"
+            className="bg-white/5 border border-white/10 rounded-3xl p-7"
           >
             <p className="text-gray-300 text-lg leading-relaxed">
               The root cause is{' '}
@@ -273,7 +273,7 @@ export default function ScienceContent() {
       </section>
 
       {/* Mechanism */}
-      <section className="bg-white py-20 px-6 border-b border-gray-100">
+      <section className="bg-canvas py-20 px-6 border-b border-gray-100">
         <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -282,7 +282,7 @@ export default function ScienceContent() {
             transition={{ duration: 0.55 }}
             className="mb-10"
           >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            <span className="eyebrow">
               The Mechanism
             </span>
             <h2 className="font-display text-4xl sm:text-5xl text-gray-900 leading-tight">
@@ -297,7 +297,7 @@ export default function ScienceContent() {
               width={1200}
               height={675}
               loading="lazy"
-              className="w-full h-auto rounded-2xl border border-gray-100"
+              className="w-full h-auto rounded-3xl border border-gray-100"
             />
             <figcaption className="text-sm text-gray-500 mt-3 text-center">
               Dual-task cost is the drop in walking performance, most often a slowed or hesitant
@@ -316,7 +316,7 @@ export default function ScienceContent() {
               <motion.div
                 key={item.label}
                 variants={fadeUp}
-                className="bg-brand-muted rounded-2xl p-7 border border-brand-light"
+                className="bg-brand-muted rounded-3xl p-7 border border-brand-light"
               >
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{item.label}</h3>
                 <p className="text-gray-600 leading-relaxed">{item.body}</p>
@@ -341,7 +341,7 @@ export default function ScienceContent() {
             transition={{ duration: 0.55 }}
             className="mb-10"
           >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            <span className="eyebrow">
               Research Citations
             </span>
             <h2 className="font-display text-4xl text-gray-900 leading-tight">
@@ -406,12 +406,12 @@ export default function ScienceContent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55 }}
-                className={`rounded-2xl p-7 border ${item.muted ? 'bg-white/5 border-white/10' : 'bg-brand/20 border-brand/40'}`}
+                className={`rounded-3xl p-7 border ${item.muted ? 'bg-white/5 border-white/10' : 'bg-brand/20 border-brand/40'}`}
               >
                 <p className={`text-xs font-bold uppercase tracking-widest mb-3 ${item.muted ? 'text-gray-500' : 'text-green-400'}`}>
                   {item.label}
                 </p>
-                <p className={`text-3xl font-extrabold mb-2 ${item.muted ? 'text-gray-400' : 'text-white'}`}>
+                <p className={`text-3xl font-bold mb-2 ${item.muted ? 'text-gray-400' : 'text-white'}`}>
                   {item.stat}
                 </p>
                 <p className="text-gray-400 text-sm leading-relaxed">{item.detail}</p>
@@ -424,7 +424,7 @@ export default function ScienceContent() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="bg-white/5 border border-white/10 rounded-2xl p-7"
+            className="bg-white/5 border border-white/10 rounded-3xl p-7"
           >
             <p className="text-gray-300 text-lg leading-relaxed">
               Both groups did the same physical exercise for the same length of time. The only
@@ -456,7 +456,7 @@ export default function ScienceContent() {
             transition={{ duration: 0.55 }}
             className="mb-10"
           >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            <span className="eyebrow">
               Common Questions
             </span>
             <h2 className="font-display text-4xl text-gray-900 leading-tight">
@@ -475,7 +475,7 @@ export default function ScienceContent() {
               <motion.div
                 key={item.q}
                 variants={fadeUp}
-                className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm"
+                className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm"
               >
                 <h3 className="text-lg font-bold text-gray-900 mb-3 leading-snug">{item.q}</h3>
                 <p className="text-gray-600 leading-relaxed">{item.a}</p>
@@ -486,7 +486,7 @@ export default function ScienceContent() {
       </section>
 
       {/* How Stridemind applies it */}
-      <section className="bg-white py-20 px-6 border-b border-gray-100">
+      <section className="bg-canvas py-20 px-6 border-b border-gray-100">
         <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -495,7 +495,7 @@ export default function ScienceContent() {
             transition={{ duration: 0.55 }}
             className="mb-8"
           >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            <span className="eyebrow">
               How Stridemind Applies This
             </span>
             <h2 className="font-display text-4xl text-gray-900 mb-5 leading-tight">

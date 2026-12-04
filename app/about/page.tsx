@@ -109,10 +109,10 @@ export default function AboutPage() {
         </section>
 
         {/* Claims discipline */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <div className="mb-10">
-              <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+              <span className="eyebrow">
                 How We Make Claims
               </span>
               <h2 className="font-display text-4xl text-gray-900 leading-tight mb-4">
@@ -126,7 +126,7 @@ export default function AboutPage() {
             </div>
             <div className="space-y-5">
               {CLAIM_RULES.map((rule) => (
-                <div key={rule.title} className="bg-brand-muted rounded-2xl p-7 border border-brand-light">
+                <div key={rule.title} className="bg-brand-muted rounded-3xl p-7 border border-brand-light">
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{rule.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{rule.body}</p>
                 </div>
@@ -160,7 +160,7 @@ export default function AboutPage() {
         </section>
 
         {/* Contact */}
-        <section className="bg-white py-16 px-6">
+        <section className="bg-canvas py-16 px-6">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl text-gray-900 mb-4">Talk to a person</h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">

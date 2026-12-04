@@ -26,7 +26,7 @@ export function LegalSection({
 
 export default function LegalLayout({ title, lastUpdated, children }: LegalLayoutProps) {
   return (
-    <div className="min-h-screen bg-white pt-16">
+    <div className="min-h-screen bg-canvas pt-16">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <Link
           href="/"

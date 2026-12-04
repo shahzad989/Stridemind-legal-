@@ -55,7 +55,7 @@ function TrendLine() {
 
 export default function MonthlyCheckin() {
   return (
-    <section id="check-in" className="bg-white py-24 px-6 border-t border-gray-100">
+    <section id="check-in" className="bg-canvas py-24 px-6 border-t border-gray-100">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Copy */}
@@ -65,7 +65,7 @@ export default function MonthlyCheckin() {
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
           >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+            <span className="eyebrow">
               Your Progress
             </span>
             <h2 className="font-display text-4xl sm:text-5xl text-gray-900 mb-5 leading-tight">
@@ -79,7 +79,7 @@ export default function MonthlyCheckin() {
             <div className="space-y-6">
               {POINTS.map((point) => (
                 <div key={point.title} className="flex gap-4 items-start">
-                  <svg className="w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="#166534" strokeWidth={3} viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-5 h-5 flex-shrink-0 mt-1" fill="none" stroke="#3D6B35" strokeWidth={3} viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                   <div>
@@ -101,7 +101,7 @@ export default function MonthlyCheckin() {
           >
             <div
               className="absolute w-80 h-80 rounded-full pointer-events-none"
-              style={{ background: '#dcfce7', filter: 'blur(56px)', opacity: 0.6 }}
+              style={{ background: '#FCEFD2', filter: 'blur(56px)', opacity: 0.6 }}
             />
             <div className="relative w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-xl p-8">
               <div className="flex items-center justify-between mb-6">

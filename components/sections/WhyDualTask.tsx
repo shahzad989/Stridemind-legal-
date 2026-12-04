@@ -57,7 +57,7 @@ export default function WhyDualTask() {
           transition={{ duration: 0.55 }}
           className="text-center mb-16"
         >
-          <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <span className="eyebrow">
             Why It&apos;s Different
           </span>
           <h2 className="font-display text-4xl sm:text-5xl text-gray-900 mb-4">
@@ -76,7 +76,7 @@ export default function WhyDualTask() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden"
+          className="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden"
         >
           {/* A real table, not a div grid: screen readers can only associate a
               Yes/No cell with "Brain Games" and "Trains balance & gait" when
@@ -87,16 +87,15 @@ export default function WhyDualTask() {
             </caption>
             <thead>
               <tr className="border-b border-gray-100">
-                <td className="p-5 w-[34%]" />
-                <th scope="col" className="p-5 text-center border-l border-gray-100">
-                  <p className="text-sm font-semibold text-gray-500">Regular Walking</p>
+                <td className="p-2 sm:p-5 w-[34%]" />
+                <th scope="col" className="p-2 sm:p-5 text-center border-l border-gray-100">
+                  <p className="text-xs sm:text-sm font-semibold text-gray-500">Regular Walking</p>
                 </th>
-                <th scope="col" className="p-5 text-center border-l border-gray-100">
-                  <p className="text-sm font-semibold text-gray-500">Brain Games</p>
-                  <p className="text-xs text-gray-500 font-normal">(e.g. Lumosity)</p>
+                <th scope="col" className="p-2 sm:p-5 text-center border-l border-gray-100">
+                  <p className="text-xs sm:text-sm font-semibold text-gray-500">Brain Games</p>
                 </th>
-                <th scope="col" className="p-5 text-center border-l border-gray-100 bg-brand-muted">
-                  <p className="text-sm font-bold text-brand">Stridemind</p>
+                <th scope="col" className="p-2 sm:p-5 text-center border-l border-gray-100 bg-brand-muted">
+                  <p className="text-xs sm:text-sm font-bold text-brand">Stridemind</p>
                   <p className="text-xs text-brand/70 font-normal">Dual-task training</p>
                 </th>
               </tr>
@@ -107,16 +106,16 @@ export default function WhyDualTask() {
                   key={row.label}
                   className={`border-b border-gray-50 ${i % 2 === 1 ? 'bg-gray-50/50' : ''}`}
                 >
-                  <th scope="row" className="p-4 pl-5 text-left font-medium">
+                  <th scope="row" className="p-3 sm:p-4 sm:pl-5 text-left font-medium">
                     <p className="text-sm text-gray-700 leading-snug">{row.label}</p>
                   </th>
-                  <td className="p-4 border-l border-gray-100">
+                  <td className="p-1.5 sm:p-4 border-l border-gray-100">
                     <Cell value={row.walking} />
                   </td>
-                  <td className="p-4 border-l border-gray-100">
+                  <td className="p-1.5 sm:p-4 border-l border-gray-100">
                     <Cell value={row.brainGames} />
                   </td>
-                  <td className="p-4 border-l border-gray-100 bg-brand-muted/40">
+                  <td className="p-1.5 sm:p-4 border-l border-gray-100 bg-brand-muted/40">
                     <Cell value={row.stridemind} />
                   </td>
                 </tr>
@@ -127,7 +126,7 @@ export default function WhyDualTask() {
           {/* Footer note */}
           <div className="px-5 py-4 bg-gray-50 border-t border-gray-100">
             <p className="text-sm text-gray-500 italic">
-              ─ indicates limited or mixed evidence. Comparison based on published clinical literature on dual-task walking interventions.
+              A dash means limited or mixed evidence. Comparison based on published clinical literature on dual-task walking interventions.
             </p>
           </div>
         </motion.div>

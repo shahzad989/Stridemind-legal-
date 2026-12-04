@@ -300,7 +300,7 @@ export default function BalanceExercisesPage() {
         </section>
 
         {/* The six exercises */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-4 leading-tight">
               The six exercises
@@ -311,7 +311,7 @@ export default function BalanceExercisesPage() {
             </p>
             <ol className="space-y-8">
               {EXERCISES.map((ex, i) => (
-                <li key={ex.name} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm">
+                <li key={ex.name} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
                   {/* Drawing beside the heading on wider screens, above it on phones. */}
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-4">
                     <ex.Drawing />
@@ -372,7 +372,7 @@ export default function BalanceExercisesPage() {
         </section>
 
         {/* The twist: add a thinking task */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-6 leading-tight">
               When they feel easy, add something to think about
@@ -436,14 +436,14 @@ export default function BalanceExercisesPage() {
         </section>
 
         {/* Q&A */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-10 leading-tight">
               Common questions
             </h2>
             <div className="space-y-4">
               {QA.map((item) => (
-                <div key={item.q} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm">
+                <div key={item.q} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
                   <h3 className="text-lg font-bold text-gray-900 mb-3 leading-snug">{item.q}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.a}</p>
                 </div>
@@ -487,7 +487,7 @@ export default function BalanceExercisesPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 px-6" style={{ backgroundColor: '#166534' }}>
+        <section className="py-20 px-6" style={{ backgroundColor: '#3D6B35' }}>
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
               Let a voice handle the thinking part.

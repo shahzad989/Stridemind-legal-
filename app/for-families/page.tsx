@@ -106,7 +106,7 @@ const WHAT_THEY_GET = [
   },
   {
     title: 'Made for their generation',
-    body: 'Calm narration, comfortable pacing, and sessions of five to fifteen minutes, designed for adults 55 and over on iPhone. No points, no streak guilt, no cartoon confetti.',
+    body: 'Calm narration, comfortable pacing, and sessions of a few minutes up to about ten, designed for adults 55 and over on iPhone. No points, no streak guilt, no cartoon confetti.',
   },
 ];
 
@@ -148,8 +148,8 @@ export default function ForFamiliesPage() {
             </div>
             <div className="grid sm:grid-cols-3 gap-6 mb-8">
               {EVIDENCE.map((item) => (
-                <div key={item.stat} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm text-center flex flex-col">
-                  <p className="text-5xl font-extrabold text-brand mb-3">{item.stat}</p>
+                <div key={item.stat} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm text-center flex flex-col">
+                  <p className="text-5xl font-bold text-brand mb-3">{item.stat}</p>
                   <p className="text-gray-700 leading-snug flex-1">{item.label}</p>
                   <p className="text-xs text-gray-500 italic mt-3">{item.source}</p>
                 </div>
@@ -166,7 +166,7 @@ export default function ForFamiliesPage() {
         </section>
 
         {/* Fear backfires */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-2xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 leading-tight mb-5">
               Why &ldquo;just be careful&rdquo; backfires
@@ -208,7 +208,7 @@ export default function ForFamiliesPage() {
             </div>
             <div className="grid sm:grid-cols-2 gap-6">
               {WHAT_THEY_GET.map((item) => (
-                <div key={item.title} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm">
+                <div key={item.title} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.body}</p>
                 </div>
@@ -218,7 +218,7 @@ export default function ForFamiliesPage() {
         </section>
 
         {/* How to bring it up */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 leading-tight mb-10 text-center">
               How to bring it up
@@ -236,7 +236,7 @@ export default function ForFamiliesPage() {
                 </div>
               ))}
             </div>
-            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200 mt-10">
+            <div className="bg-gray-50 rounded-3xl p-6 border border-gray-200 mt-10">
               <p className="text-base text-gray-600 leading-relaxed">
                 One honest note. Stridemind is a wellness app, not a medical device. If your
                 parent has a diagnosed balance condition or a recent fall behind them, the right
@@ -256,7 +256,7 @@ export default function ForFamiliesPage() {
         </section>
 
         {/* CTA */}
-        <section className="relative py-20 px-6 overflow-hidden" style={{ backgroundColor: '#166534' }}>
+        <section className="relative py-20 px-6 overflow-hidden" style={{ backgroundColor: '#3D6B35' }}>
           <div className="relative max-w-2xl mx-auto text-center">
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
               Their next walk can be the first one.

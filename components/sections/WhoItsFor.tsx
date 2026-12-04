@@ -38,7 +38,7 @@ const item: Variants = {
 
 export default function WhoItsFor() {
   return (
-    <section className="bg-brand-muted py-24 px-6">
+    <section className="bg-sand py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -47,11 +47,11 @@ export default function WhoItsFor() {
           transition={{ duration: 0.55 }}
           className="text-center mb-16"
         >
-          <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <span className="eyebrow">
             Who It&apos;s For
           </span>
           <h2 className="font-display text-4xl sm:text-5xl text-gray-900">
-            Built for active aging
+            It fits the life you already have.
           </h2>
         </motion.div>
 
@@ -66,10 +66,10 @@ export default function WhoItsFor() {
             <motion.div
               key={title}
               variants={item}
-              className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg border border-gray-100 hover:-translate-y-1 transition-all duration-200"
+              className="card p-8  hover:-translate-y-1 transition-all duration-200"
             >
               <div className="mb-6">
-                <Icon size={48} color="#166534" strokeWidth={1.5} aria-hidden="true" />
+                <Icon size={48} color="#3D6B35" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">{title}</h3>
               <p className="text-gray-600 leading-relaxed text-lg">{description}</p>

@@ -15,12 +15,13 @@ const AppleIcon = () => (
 // does not exist there, so those nav items silently did nothing anywhere but
 // the homepage.
 const NAV_LINKS = [
-  { label: 'How It Works', href: '/#how-it-works', page: false },
-  { label: 'The Science', href: '/science', page: true },
-  { label: 'For Families', href: '/for-families', page: true },
-  { label: 'Blog', href: '/blog', page: true },
-  { label: 'Pricing', href: '/#pricing', page: false },
-  { label: 'FAQ', href: '/#faq', page: false },
+  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'The Story', href: '/#story' },
+  { label: 'The Science', href: '/science' },
+  { label: 'For Families', href: '/for-families' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
 export default function Nav() {
@@ -39,8 +40,8 @@ export default function Nav() {
         // Solid white when scrolled: the old bg-white/98 was not a real
         // Tailwind opacity step, compiled to nothing, and left the scrolled
         // header transparent with only the blur holding it together.
-        scrolled ? 'bg-white shadow-sm' : 'bg-white/95 backdrop-blur-sm'
-      } border-b border-gray-100`}
+        scrolled ? 'bg-canvas shadow-sm' : 'bg-canvas/95 backdrop-blur-sm'
+      } border-b border-line`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Logo */}
@@ -55,7 +56,7 @@ export default function Nav() {
           {/* The ": Fall Prevention" suffix only fits alongside six nav links
               on wide screens; below lg the wordmark alone keeps the bar from
               wrapping. */}
-          <span className="text-lg font-extrabold text-brand tracking-tight leading-tight">
+          <span className="font-display text-xl font-bold text-gray-900 tracking-tight leading-tight">
             Stridemind<span className="hidden lg:inline">: Fall Prevention</span>
           </span>
         </Link>
@@ -69,11 +70,6 @@ export default function Nav() {
               className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-brand transition-colors"
             >
               {link.label}
-              {link.page && (
-                <svg className="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              )}
             </Link>
           ))}
         </nav>
@@ -83,7 +79,7 @@ export default function Nav() {
           href="https://apps.apple.com/app/id6761288997"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:inline-flex items-center gap-2 bg-gray-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 transition-colors flex-shrink-0"
+          className="btn btn-sage hidden sm:inline-flex !gap-2 !px-5 !py-2 !rounded-2xl text-sm flex-shrink-0"
         >
           <AppleIcon />
           App Store
@@ -110,7 +106,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-3">
+        <div className="md:hidden border-t border-line bg-canvas px-6 py-4 space-y-3">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -119,18 +115,13 @@ export default function Nav() {
               onClick={() => setOpen(false)}
             >
               {link.label}
-              {link.page && (
-                <svg className="w-3.5 h-3.5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              )}
             </Link>
           ))}
           <a
             href="https://apps.apple.com/app/id6761288997"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-gray-900 text-white px-5 py-3 rounded-xl text-sm font-semibold w-full mt-2"
+            className="btn btn-sage !flex !py-3 text-base w-full mt-2"
             onClick={() => setOpen(false)}
           >
             <AppleIcon />

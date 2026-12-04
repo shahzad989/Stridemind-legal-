@@ -10,7 +10,7 @@ const AppleIcon = () => (
 
 export default function CallToAction() {
   return (
-    <section className="relative py-24 px-6 overflow-hidden" style={{ backgroundColor: '#166534' }}>
+    <section className="relative py-24 px-6 overflow-hidden" style={{ backgroundColor: '#2A4D24' }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -46,7 +46,7 @@ export default function CallToAction() {
             href="https://apps.apple.com/app/id6761288997"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-5 bg-white text-gray-900 px-12 py-6 rounded-2xl hover:bg-gray-50 transition-colors shadow-2xl"
+            className="btn btn-cream !gap-5 !px-12 !py-5"
           >
             <AppleIcon />
             <span>

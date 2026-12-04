@@ -5,7 +5,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-sand text-gray-900 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 py-14">
         <div className="flex flex-col md:flex-row justify-between gap-10">
           {/* Brand */}
@@ -19,11 +19,11 @@ export default function Footer() {
                 className="rounded-xl flex-shrink-0"
               />
               <div>
-                <p className="text-base font-extrabold text-brand tracking-tight leading-tight">Stridemind: Fall Prevention</p>
-                <p className="text-gray-400 text-xs mt-0.5">Train Your Brain While Walking</p>
+                <p className="font-display text-lg font-bold text-gray-900 tracking-tight leading-tight">Stridemind: Fall Prevention</p>
+                <p className="text-gray-600 text-xs mt-0.5">Train Your Brain While Walking</p>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-gray-600 text-sm leading-relaxed">
               Cognitive dual-task training for adults 55+. Built on clinical research linking dual-task training to better balance and lower fall risk.
             </p>
           </div>
@@ -34,14 +34,14 @@ export default function Footer() {
                 sitemap until 2026-07); a persistent footer link gives crawlers
                 a path to it from every page. */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-4">
                 Learn
               </p>
               <ul className="space-y-3">
                 <li>
                   <Link
                     href="/science"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     The Science
                   </Link>
@@ -49,7 +49,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/for-families"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     For Families
                   </Link>
@@ -57,7 +57,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/fall-risk-screening"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Fall Risk Screening
                   </Link>
@@ -65,7 +65,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/brain-training-alternatives"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Brain Training Alternatives
                   </Link>
@@ -73,7 +73,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/balance-exercises-for-seniors"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Balance Exercises
                   </Link>
@@ -81,7 +81,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/brain-games-for-seniors"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Brain Games for Seniors
                   </Link>
@@ -89,7 +89,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/blog"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Blog
                   </Link>
@@ -97,7 +97,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/about"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     About
                   </Link>
@@ -106,14 +106,14 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-4">
                 Legal
               </p>
               <ul className="space-y-3">
                 <li>
                   <Link
                     href="/privacy-policy"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Privacy Policy
                   </Link>
@@ -121,7 +121,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/terms-of-service"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Terms of Service
                   </Link>
@@ -129,7 +129,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/delete-account"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Delete Your Account
                   </Link>
@@ -138,14 +138,14 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-4">
                 Contact
               </p>
               <ul className="space-y-3">
                 <li>
                   <Link
                     href="/support"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     Support
                   </Link>
@@ -153,7 +153,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="mailto:appstridemind@gmail.com"
-                    className="text-gray-400 hover:text-white transition-colors text-base"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
                   >
                     appstridemind@gmail.com
                   </a>
@@ -163,12 +163,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col items-center gap-6">
+        <div className="border-t border-line mt-12 pt-8 flex flex-col items-center gap-6">
           {/* Google's "Add to Preferred Sources" widget. Inert until Google
               lists stridemind.app in its source preferences tool (see
               app/layout.tsx), but the button itself is harmless either way. */}
-          <div {...{ 'google-add-preferred-source-btn': '', 'data-theme': 'dark' }} />
-          <p className="text-gray-400 text-sm text-center">
+          <div {...{ 'google-add-preferred-source-btn': '', 'data-theme': 'light' }} />
+          <p className="text-gray-600 text-sm text-center">
             © {year} Stridemind: Fall Prevention. All rights reserved. Not a medical device. For wellness purposes only.
           </p>
         </div>

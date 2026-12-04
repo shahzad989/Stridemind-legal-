@@ -62,13 +62,13 @@ function FallStat({ value, suffix, prefix = '', decimals = 0, label, sublabel }:
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.55 }}
-      className="text-center p-8 rounded-2xl border border-white/10 bg-white/5 flex flex-col"
+      className="card text-center p-8 flex flex-col"
     >
-      <p className="text-5xl font-extrabold text-white mb-3">
+      <p className="font-display text-5xl font-bold text-gray-900 mb-3">
         {prefix}{count.toFixed(decimals)}{suffix}
       </p>
-      <p className="text-red-100 text-lg leading-snug flex-1">{label}</p>
-      {sublabel && <p className="text-xs text-red-200/80 mt-3 italic">{sublabel}</p>}
+      <p className="text-gray-700 text-lg leading-snug flex-1">{label}</p>
+      {sublabel && <p className="text-xs text-gray-500/80 mt-3 italic">{sublabel}</p>}
     </motion.div>
   );
 }
@@ -77,8 +77,9 @@ export default function TheScience() {
   return (
     <section id="science">
 
-      {/* The Problem — dark, urgent */}
-      <div className="bg-gray-900 py-20 px-6">
+      {/* Why it matters. WHY warm and not dark red (2026-12-04): the app never
+          alarms people, and the old copy claimed more than the site can show. */}
+      <div className="bg-honey-soft py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -87,17 +88,17 @@ export default function TheScience() {
             transition={{ duration: 0.55 }}
             className="text-center mb-14"
           >
-            <span className="inline-block bg-red-900/50 text-red-300 text-xs font-semibold px-3 py-1 rounded-full mb-4 border border-red-800/50">
-              The Problem
+            <span className="eyebrow !bg-white">
+              Why It Matters
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl text-white mb-6 leading-tight">
+            <h2 className="font-display text-4xl sm:text-5xl text-gray-900 mb-6 leading-tight">
               Falls are the{' '}
-              <span className="text-red-400">leading cause of injury death</span>{' '}
+              <span className="text-brand">leading cause of injury death</span>{' '}
               in older adults.
             </h2>
-            <p className="text-xl text-gray-400 leading-relaxed max-w-3xl mx-auto">
-              They&apos;re not just accidents. They&apos;re the predictable result of undertrained
-              brain-body coordination — and they&apos;re largely preventable.
+            <p className="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto">
+              Many falls happen in ordinary moments, when your attention is somewhere else.
+              Balance is something you can practice.
             </p>
           </motion.div>
 
@@ -110,7 +111,7 @@ export default function TheScience() {
       </div>
 
       {/* Evidence teaser — bridge to /science */}
-      <div className="bg-white py-20 px-6">
+      <div className="bg-canvas py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -119,7 +120,7 @@ export default function TheScience() {
             transition={{ duration: 0.55 }}
             className="text-center mb-12"
           >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+            <span className="eyebrow">
               The Solution
             </span>
             <h2 className="font-display text-4xl sm:text-5xl text-gray-900 mb-6 leading-tight">
@@ -127,9 +128,9 @@ export default function TheScience() {
               <span className="text-brand">Built on fall-prevention research.</span>
             </h2>
             <p className="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              Dual-task walking training — performing a cognitive challenge while walking — is one
-              of the most studied interventions in geriatric medicine. The results are consistent
-              across decades of research.
+              Dual-task walking training means doing something with your mind while you walk. Here
+              are a few of the findings, and the research page also shows where the evidence is
+              weaker.
             </p>
           </motion.div>
 
@@ -145,9 +146,9 @@ export default function TheScience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: i * 0.1 }}
-                className="text-center p-8 bg-brand-muted rounded-2xl border border-brand-light"
+                className="text-center p-8 bg-brand-muted rounded-3xl border border-brand-light"
               >
-                <p className="text-5xl font-extrabold text-brand mb-2">{stat.value}</p>
+                <p className="text-5xl font-bold text-brand mb-2">{stat.value}</p>
                 <p className="text-gray-700 text-lg leading-snug">{stat.label}</p>
                 <p className="text-xs text-gray-500 mt-2 italic">{stat.sub}</p>
               </motion.div>
@@ -160,13 +161,14 @@ export default function TheScience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.15 }}
-            className="bg-gray-50 rounded-2xl p-7 border-l-4 border-brand mb-10"
+            className="bg-gray-50 rounded-3xl p-7 border-l-4 border-brand mb-10"
           >
             <p className="text-gray-700 text-lg leading-relaxed mb-3">
-              &ldquo;Older adults who added cognitive challenges to their treadmill walking had a
-              42% lower fall rate than those who did the identical walk without them.&rdquo;
+              In a trial of older adults at high risk of falling, those who added cognitive
+              challenges to treadmill walking had a 42% lower fall rate than those who did the
+              same walking without them.
             </p>
-            <p className="text-sm text-gray-500 italic">Mirelman et al., The Lancet, 2016 — V-TIME trial</p>
+            <p className="text-sm text-gray-500 italic">Mirelman et al., The Lancet, 2016, the V-TIME trial</p>
           </motion.div>
 
           {/* CTA to /science */}
@@ -179,7 +181,7 @@ export default function TheScience() {
           >
             <Link
               href="/science"
-              className="inline-flex items-center gap-2 bg-brand text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-brand-dark transition-colors"
+              className="btn btn-sage !gap-2 text-base"
             >
               Read the full research
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

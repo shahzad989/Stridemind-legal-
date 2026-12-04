@@ -203,7 +203,7 @@ export default function BrainTrainingAlternativesPage() {
               is the clearest public marker of where the burden of proof sits, and because the
               same burden applies to us.
             </p>
-            <div className="bg-white rounded-2xl p-7 border-l-4 border-brand mt-8">
+            <div className="bg-white rounded-3xl p-7 border-l-4 border-brand mt-8">
               <p className="text-lg text-gray-700 leading-relaxed">
                 The useful question to ask any training product, including this one, is not
                 &ldquo;did the score go up?&rdquo; It is &ldquo;did anything outside the app get
@@ -214,7 +214,7 @@ export default function BrainTrainingAlternativesPage() {
         </section>
 
         {/* What the evidence supports */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-6 leading-tight">
               What happens when the thinking and the moving happen together.
@@ -227,7 +227,7 @@ export default function BrainTrainingAlternativesPage() {
             </p>
 
             <div className="space-y-5">
-              <div className="bg-brand-muted rounded-2xl p-7 border-l-4 border-brand">
+              <div className="bg-brand-muted rounded-3xl p-7 border-l-4 border-brand">
                 <p className="text-lg text-gray-800 leading-relaxed mb-3 font-medium">
                   {GAVELIN_2021.finding}
                 </p>
@@ -237,7 +237,7 @@ export default function BrainTrainingAlternativesPage() {
                 </p>
               </div>
 
-              <div className="bg-brand-muted rounded-2xl p-7 border-l-4 border-brand">
+              <div className="bg-brand-muted rounded-3xl p-7 border-l-4 border-brand">
                 <p className="text-lg text-gray-800 leading-relaxed mb-3 font-medium">
                   {VTIME_2016.finding}
                 </p>
@@ -247,7 +247,7 @@ export default function BrainTrainingAlternativesPage() {
                 </p>
               </div>
 
-              <div className="bg-brand-muted rounded-2xl p-7 border-l-4 border-brand">
+              <div className="bg-brand-muted rounded-3xl p-7 border-l-4 border-brand">
                 <p className="text-lg text-gray-800 leading-relaxed mb-3 font-medium">
                   {EGM_2025.finding}
                 </p>
@@ -285,7 +285,7 @@ export default function BrainTrainingAlternativesPage() {
             </p>
 
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse bg-white rounded-2xl overflow-hidden shadow-sm">
+              <table className="w-full border-collapse bg-white rounded-3xl overflow-hidden shadow-sm">
                 <thead>
                   <tr className="bg-gray-50">
                     <th className="text-left p-4 text-sm font-bold text-gray-500 uppercase tracking-wider border-b border-gray-200">
@@ -320,7 +320,7 @@ export default function BrainTrainingAlternativesPage() {
         </section>
 
         {/* What we do not claim */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-6 leading-tight">
               What Stridemind does not claim.
@@ -358,7 +358,7 @@ export default function BrainTrainingAlternativesPage() {
               {QA.map((item) => (
                 <div
                   key={item.q}
-                  className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm"
+                  className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm"
                 >
                   <h3 className="text-lg font-bold text-gray-900 mb-3 leading-snug">{item.q}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.a}</p>
@@ -369,7 +369,7 @@ export default function BrainTrainingAlternativesPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 px-6" style={{ backgroundColor: '#166534' }}>
+        <section className="py-20 px-6" style={{ backgroundColor: '#3D6B35' }}>
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
               Try it on a walk you were taking anyway.

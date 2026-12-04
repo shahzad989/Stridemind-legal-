@@ -21,9 +21,48 @@
   body {
     @apply antialiased;
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The app's chunky button: a solid face on a darker lip that presses down. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 rounded-[18px] px-7 py-4 font-display font-bold transition-transform;
+    border-bottom: 4px solid transparent;
+  }
+  .btn:active {
+    transform: translateY(2px);
+  }
+  .btn-sage {
+    @apply bg-brand text-white hover:bg-brand-dark;
+    border-bottom-color: #2a4d24;
+  }
+  .btn-cream {
+    @apply bg-white text-gray-900 hover:bg-sand;
+    border-bottom-color: #e8dcc6;
+  }
+  /* The app's card: warm white, soft line, a lip instead of a grey shadow. */
+  .card {
+    @apply rounded-3xl bg-white border border-line;
+    border-bottom: 4px solid #e8dcc6;
+    box-shadow: 0 10px 30px -18px rgba(122, 90, 46, 0.35);
+  }
+  .eyebrow {
+    @apply inline-block rounded-full bg-honey-soft px-4 py-1.5 font-display text-sm font-bold text-honey-deep mb-4;
+  }
 }
 
 @layer utilities {
+  .font-display {
+    font-weight: 700;
+  }
+
   /* Hero entrance runs as pure CSS so the headline paints and animates
      immediately, before the JS bundle loads. It used to be a framer-motion
      client component, which server-rendered the hero at opacity 0 and kept

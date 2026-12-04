@@ -55,9 +55,9 @@ export default function BlogIndexPage() {
       />
       <div className="pt-24">
         {/* Header, matching the /science hero pattern */}
-        <section className="bg-white py-16 px-6 border-b border-gray-100">
+        <section className="bg-canvas py-16 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            <span className="eyebrow">
               The Stridemind Blog
             </span>
             <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
@@ -81,7 +81,7 @@ export default function BlogIndexPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group block bg-white rounded-2xl border border-brand-light shadow-sm overflow-hidden hover:shadow-md hover:border-brand/30 transition-all"
+                className="group block bg-white rounded-3xl border border-brand-light shadow-sm overflow-hidden hover:shadow-md hover:border-brand/30 transition-all"
               >
                 {/* Same picture as the article's own banner, so the card and the
                     page it opens match. */}
