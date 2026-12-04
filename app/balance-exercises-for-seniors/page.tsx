@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COCHRANE_2019, ERCAN_YILDIZ_2024, IJERPH_2022 } from '@/lib/citations';
+import {
+  ChairRiseDrawing,
+  GrapevineDrawing,
+  HeelToToeDrawing,
+  OneLegStandDrawing,
+  SidewaysWalkDrawing,
+  StepUpDrawing,
+} from '@/components/BalanceDrawings';
 
 // WHY THIS PAGE EXISTS (2026-12-03)
 // Keyword data (DataForSEO, Google Ads, US) put "balance exercises for seniors"
@@ -58,6 +66,7 @@ type Exercise = {
   steps: string[];
   amount: string;
   tip: string;
+  Drawing: () => React.JSX.Element;
 };
 
 // Order: the chair rise first because it is done from a seat and builds the leg
@@ -65,6 +74,7 @@ type Exercise = {
 const EXERCISES: Exercise[] = [
   {
     name: 'Chair rise',
+    Drawing: ChairRiseDrawing,
     source: 'CDC',
     why: 'Strengthens the muscles in your thighs and buttocks, which do most of the work of keeping you upright.',
     steps: [
@@ -80,6 +90,7 @@ const EXERCISES: Exercise[] = [
   },
   {
     name: 'Sideways walking',
+    Drawing: SidewaysWalkDrawing,
     source: 'NHS',
     why: 'Practises moving your weight from side to side, which is how many slips and trips begin.',
     steps: [
@@ -93,6 +104,7 @@ const EXERCISES: Exercise[] = [
   },
   {
     name: 'Simple grapevine',
+    Drawing: GrapevineDrawing,
     source: 'NHS',
     why: 'Walking sideways by crossing one foot over the other asks more of your balance than an ordinary side step.',
     steps: [
@@ -105,6 +117,7 @@ const EXERCISES: Exercise[] = [
   },
   {
     name: 'Heel-to-toe walk',
+    Drawing: HeelToToeDrawing,
     source: 'NHS',
     why: 'Walking on a narrow line trains the small corrections your ankles and hips make with every step.',
     steps: [
@@ -117,6 +130,7 @@ const EXERCISES: Exercise[] = [
   },
   {
     name: 'One-leg stand',
+    Drawing: OneLegStandDrawing,
     source: 'NHS',
     why: 'Standing on one leg is the position you are briefly in every time you take a step.',
     steps: [
@@ -129,6 +143,7 @@ const EXERCISES: Exercise[] = [
   },
   {
     name: 'Step-up',
+    Drawing: StepUpDrawing,
     source: 'NHS',
     why: 'Stepping up and down builds the strength and control you use on stairs and kerbs.',
     steps: [
@@ -302,10 +317,16 @@ export default function BalanceExercisesPage() {
             <ol className="space-y-8">
               {EXERCISES.map((ex, i) => (
                 <li key={ex.name} className="bg-white rounded-2xl p-7 border border-brand-light shadow-sm">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2 leading-snug">
-                    {i + 1}. {ex.name}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed mb-4">{ex.why}</p>
+                  {/* Drawing beside the heading on wider screens, above it on phones. */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-4">
+                    <ex.Drawing />
+                    <div>
+                      <h3 className="text-2xl font-bold text-gray-900 mb-2 leading-snug">
+                        {i + 1}. {ex.name}
+                      </h3>
+                      <p className="text-gray-600 leading-relaxed">{ex.why}</p>
+                    </div>
+                  </div>
                   <ol className="list-decimal pl-6 space-y-2 text-lg text-gray-700 leading-relaxed mb-4">
                     {ex.steps.map((step) => (
                       <li key={step}>{step}</li>
