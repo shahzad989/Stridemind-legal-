@@ -25,12 +25,22 @@ import { EGM_2025, EVIDENCE_LAST_VERIFIED, VTIME_2016 } from '@/lib/citations';
 // pointing to STEADI is better than printing a number we did not check.
 
 export const metadata: Metadata = {
-  title: 'What Is a Fall Risk Screening? The Tests and What the Scores Mean | Stridemind',
+  // TITLE RETARGETED 2026-12-03 (Search Console + DataForSEO): in 90 days the
+  // page only surfaced for stray clinical tool names (the Schmid scale, "fall 2
+  // screener") at positions 40 to 90, never for the tests it actually explains.
+  // Those tests are what this page's intended readers type: "timed up and go
+  // test" about 9,900 US searches a month, "fall risk assessment" 2,900, "4 stage
+  // balance test" 1,900, "30 second chair stand test" 1,000. Consumer phrasings
+  // ("am I at risk of falling", "fall risk test at home") have no measurable
+  // volume, so the audience stays the one named in the WHY block above. The new
+  // title names the tests; the hard line (screening predicts, never diagnoses,
+  // never a self-test) is unchanged.
+  title: 'Fall Risk Assessment Tests Explained: Timed Up and Go, Chair Stand, 4-Stage Balance | Stridemind',
   description:
-    'Fall risk screening uses short tests like the Timed Up and Go. What each measures, what a dual-task version adds, and what the results can and cannot tell you.',
+    'How a fall risk assessment works: what the Timed Up and Go, 30-Second Chair Stand and 4-Stage Balance Test measure, what a dual-task version adds, and what the results can and cannot tell you.',
   alternates: { canonical: 'https://stridemind.app/fall-risk-screening' },
   openGraph: {
-    title: 'What Is a Fall Risk Screening? The Tests and What the Scores Mean',
+    title: 'Fall Risk Assessment Tests Explained: Timed Up and Go, Chair Stand, 4-Stage Balance',
     description:
       'The Timed Up and Go, the chair stand, the balance test, and the dual-task gait assessment, explained plainly for older adults and their families.',
     url: 'https://stridemind.app/fall-risk-screening',
@@ -74,7 +84,7 @@ const webPageJsonLd = {
   '@type': 'WebPage',
   '@id': 'https://stridemind.app/fall-risk-screening#webpage',
   url: 'https://stridemind.app/fall-risk-screening',
-  name: 'What Is a Fall Risk Screening? The Tests and What the Scores Mean',
+  name: 'Fall Risk Assessment Tests Explained: Timed Up and Go, Chair Stand, 4-Stage Balance',
   description:
     'A plain-language guide to fall risk screening for older adults: the Timed Up and Go, the chair stand, the balance test, the dual-task gait assessment, and what the results mean.',
   isPartOf: { '@id': 'https://stridemind.app/#website' },
@@ -87,7 +97,7 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': 'https://stridemind.app/fall-risk-screening#article',
-  headline: 'What Is a Fall Risk Screening? The Tests and What the Scores Mean',
+  headline: 'Fall Risk Assessment Tests Explained: Timed Up and Go, Chair Stand, 4-Stage Balance',
   description:
     'A plain-language guide to fall risk screening for older adults: the Timed Up and Go, the chair stand, the balance test, the dual-task gait assessment, and what the results mean.',
   mainEntityOfPage: 'https://stridemind.app/fall-risk-screening',
@@ -166,7 +176,7 @@ export default function FallRiskScreeningPage() {
               A Plain-Language Guide
             </span>
             <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              What happens in a fall risk screening?
+              Fall risk assessment: what the tests measure and what the scores mean
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed">
               A fall risk screening is a short set of questions and simple physical tests that

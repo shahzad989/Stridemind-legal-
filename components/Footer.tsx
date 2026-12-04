@@ -80,6 +80,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/brain-games-for-seniors"
+                    className="text-gray-400 hover:text-white transition-colors text-base"
+                  >
+                    Brain Games for Seniors
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/blog"
                     className="text-gray-400 hover:text-white transition-colors text-base"
                   >
