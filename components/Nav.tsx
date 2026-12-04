@@ -53,11 +53,11 @@ export default function Nav() {
             height={34}
             className="rounded-lg"
           />
-          {/* The ": Fall Prevention" suffix only fits alongside six nav links
+          {/* The ": Brain & Balance" suffix only fits alongside six nav links
               on wide screens; below lg the wordmark alone keeps the bar from
               wrapping. */}
           <span className="font-display text-xl font-bold text-gray-900 tracking-tight leading-tight">
-            Stridemind<span className="hidden lg:inline">: Fall Prevention</span>
+            Stridemind<span className="hidden lg:inline">: Brain &amp; Balance</span>
           </span>
         </Link>
 

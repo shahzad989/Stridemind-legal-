@@ -3,7 +3,7 @@ import ScienceContent from './ScienceContent';
 import { SCIENCE_QA } from './qa';
 import { ALL_CITATIONS, EVIDENCE_LAST_VERIFIED } from '@/lib/citations';
 
-// The title used to be "The Science — Stridemind: Fall Prevention", which only
+// The title used to be "The Science — Stridemind: Brain & Balance", which only
 // matches a search by someone who already knows the brand. People and answer
 // engines ask whether the method works, so the title is now that question. The
 // brand still appears, just after the thing being asked about.

@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero';
 import { StoryScene } from '@/components/art/Scenes';
 
 export const metadata: Metadata = {
-  title: 'About — Stridemind: Fall Prevention',
+  title: 'About — Stridemind: Brain & Balance',
   description:
     'Who builds Stridemind, why it exists, and the rules we follow when we make claims about fall prevention and cognitive training.',
   alternates: { canonical: 'https://stridemind.app/about' },
@@ -169,7 +169,7 @@ export default function AboutPage() {
               falling as they age. It is not a medical device, it does not diagnose or treat any
               condition, and it is not a substitute for a doctor or physical therapist. If you
               have a diagnosed balance condition or a recent fall behind you, please talk with
-              your physician before starting, as many people use Stridemind alongside that care.
+              your physician before starting.
             </p>
           </div>
         </section>

@@ -5,7 +5,7 @@ import { MetadataRoute } from 'next';
 // home-screen saves, which otherwise fall back to a screenshot-gray default.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Stridemind: Fall Prevention',
+    name: 'Stridemind: Brain & Balance',
     short_name: 'Stridemind',
     description:
       'Audio-guided dual-task walking for adults 55 and over, built on clinical research linking dual-task training to better balance and lower fall risk.',

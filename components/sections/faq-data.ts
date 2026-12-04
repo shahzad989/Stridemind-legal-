@@ -50,7 +50,7 @@ export const FAQS = [
   },
   {
     q: 'Can I set this up for my mother or father?',
-    a: 'Yes, and many people do. Setting it up together on a visit works better than sending a link, because the first session is easier with someone there. After that it runs on its own: they press play, put the phone in a pocket, and walk. There is nothing they need to watch or tap during a walk.',
+    a: 'Yes. Setting it up together on a visit works better than sending a link, because the first session is easier with someone there. After that it runs on its own: they press play, put the phone in a pocket, and walk. There is nothing they need to watch or tap during a walk.',
   },
   {
     q: 'Do I need any equipment?',
@@ -82,7 +82,7 @@ export const FAQS = [
   },
   {
     q: 'How long until I see results?',
-    a: 'Clinical studies show measurable improvements in gait and dual-task performance within 6 to 8 weeks of consistent training. Many people feel more focused and confident on their walks early on, though that varies from person to person. Consistency, a few sessions per week, matters more than session length.',
+    a: 'Clinical studies show measurable improvements in gait and dual-task performance within 6 to 8 weeks of consistent training. Consistency, a few sessions per week, matters more than session length.',
   },
   {
     q: "I'm not very tech-savvy. Is it hard to use?",
@@ -94,7 +94,7 @@ export const FAQS = [
   },
   {
     q: 'Is it safe if I have a balance condition or have had a fall?',
-    a: 'Stridemind is a wellness app, not a medical device. If you have a diagnosed balance condition or have recently had a fall, please talk with your physician or physical therapist before starting. Many people use it alongside physical therapy.',
+    a: 'Stridemind is a wellness app, not a medical device. If you have a diagnosed balance condition or have recently had a fall, please talk with your physician or physical therapist before starting.',
   },
   {
     q: 'Can I cancel my subscription?',

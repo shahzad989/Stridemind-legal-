@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Stridemind — Walk Sharper. Think Faster. Age Better.';
+export const alt = 'Stridemind. Train your body and your mind on the same walk.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -9,14 +9,14 @@ export default function Image() {
     (
       <div
         style={{
-          background: '#166534',
+          background: '#1F3A1B',
           width: '100%',
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: 'Georgia, serif',
+          fontFamily: 'sans-serif',
           padding: '80px',
         }}
       >
@@ -58,8 +58,8 @@ export default function Image() {
           {/* "44-study meta-analysis" is the verified Khan et al. 2025 EGM
               figure used across the site; the old "30+ clinical studies" badge
               here was a stale leftover the hero already corrected. */}
-          <span style={{ color: '#dcfce7', fontSize: 18, fontFamily: 'sans-serif' }}>
-            🧠 Backed by a 44-study meta-analysis
+          <span style={{ color: '#FCEFD2', fontSize: 18, fontFamily: 'sans-serif' }}>
+            Backed by a 44-study meta-analysis
           </span>
         </div>
 
@@ -72,7 +72,7 @@ export default function Image() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            fontSize: 80,
+            fontSize: 66,
             fontWeight: 700,
             color: 'white',
             textAlign: 'center',
@@ -80,16 +80,15 @@ export default function Image() {
             marginBottom: 32,
           }}
         >
-          <span>Walk Sharper.</span>
-          <span>Think Faster.</span>
-          <span style={{ color: '#86efac' }}>Age Better.</span>
+          <span>Train your body and your mind</span>
+          <span style={{ color: '#E2A93A' }}>on the same walk.</span>
         </div>
 
         {/* Subtext */}
         <div
           style={{
             fontSize: 28,
-            color: '#bbf7d0',
+            color: '#E6EFDF',
             textAlign: 'center',
             maxWidth: 800,
             lineHeight: 1.5,
@@ -109,7 +108,7 @@ export default function Image() {
             gap: 12,
           }}
         >
-          <span style={{ color: '#86efac', fontSize: 24, fontWeight: 700, fontFamily: 'sans-serif' }}>
+          <span style={{ color: '#E2A93A', fontSize: 24, fontWeight: 700, fontFamily: 'sans-serif' }}>
             Stridemind
           </span>
           <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 24 }}>•</span>

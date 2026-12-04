@@ -19,7 +19,7 @@ export default function Footer() {
                 className="rounded-xl flex-shrink-0"
               />
               <div>
-                <p className="font-display text-lg font-bold text-gray-900 tracking-tight leading-tight">Stridemind: Fall Prevention</p>
+                <p className="font-display text-lg font-bold text-gray-900 tracking-tight leading-tight">Stridemind: Brain & Balance</p>
                 <p className="text-gray-600 text-xs mt-0.5">Train Your Brain While Walking</p>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function Footer() {
               app/layout.tsx), but the button itself is harmless either way. */}
           <div {...{ 'google-add-preferred-source-btn': '', 'data-theme': 'light' }} />
           <p className="text-gray-600 text-sm text-center">
-            © {year} Stridemind: Fall Prevention. All rights reserved. Not a medical device. For wellness purposes only.
+            © {year} Stridemind: Brain & Balance. All rights reserved. Not a medical device. For wellness purposes only.
           </p>
         </div>
       </div>

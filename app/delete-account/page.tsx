@@ -94,7 +94,7 @@ export default function DeleteAccount() {
       <LegalSection title="What Is Deleted">
         <ul className="list-disc pl-6 space-y-2">
           <li>Your account, including your name, your email address, and your password.</li>
-          <li>Your walk history, saved strides, and weekly goal.</li>
+          <li>Your walk history, your story progress and replies, and your weekly goal.</li>
           <li>Your check-in results, including the walking pace and step summaries stored with them.</li>
           <li>Any feedback you sent from inside the app.</li>
         </ul>

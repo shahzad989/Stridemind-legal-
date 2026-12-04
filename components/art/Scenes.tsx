@@ -433,9 +433,9 @@ export function StoryScene() {
       </g>
       {/* laptop with the app's walk ring */}
       <rect x={188} y={194} width={128} height={86} rx={8} fill={ART.navyDark} />
-      <rect x={195} y={201} width={114} height={72} rx={4} fill="#07101E" />
-      <circle cx={252} cy={237} r={22} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={5} />
-      <circle cx={252} cy={237} r={22} fill="none" stroke="#8FC27E" strokeWidth={5} strokeDasharray="138" strokeDashoffset="50" strokeLinecap="round" transform="rotate(-90 252 237)" />
+      <rect x={195} y={201} width={114} height={72} rx={4} fill="#FBF6EC" />
+      <circle cx={252} cy={237} r={22} fill="none" stroke="#EADFCB" strokeWidth={5} />
+      <circle cx={252} cy={237} r={22} fill="none" stroke="#3D6B35" strokeWidth={5} strokeDasharray="138" strokeDashoffset="50" strokeLinecap="round" transform="rotate(-90 252 237)" />
       <path d="M176 280 H328 L320 290 H184 Z" fill="#3A4A66" />
       {/* journals */}
       <rect x={350} y={262} width={100} height={22} rx={3} fill={ART.teal} />

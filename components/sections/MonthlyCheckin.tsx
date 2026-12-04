@@ -112,10 +112,11 @@ export default function MonthlyCheckin() {
                   Free
                 </span>
               </div>
-              {/* Verbatim approved verdict copy from design/voice.md; if the
-                  voice guide's examples change, change this with them. */}
+              {/* Word for word from the app (lib/checkinVerdict.ts, the walking and
+                  thinking verdict). The old line spoke of "reactions staying
+                  consistent", a measure the app no longer shows. */}
               <p className="text-2xl font-bold text-gray-900 leading-snug mb-3">
-                Your reactions have stayed consistent.
+                The effort of thinking while you walk has held.
               </p>
               <p className="text-base text-gray-600 leading-relaxed mb-7">
                 There&rsquo;s been no significant changes since your first check-ins, and for an

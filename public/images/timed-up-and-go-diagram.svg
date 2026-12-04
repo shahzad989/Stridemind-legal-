@@ -16,60 +16,60 @@
 
   <!-- Step 1: Seated -->
   <g transform="translate(140,260)">
-    <circle r="46" fill="#F0FDF4" stroke="#166534" stroke-width="3"/>
+    <circle r="46" fill="#F0F3E6" stroke="#3D6B35" stroke-width="3"/>
     <!-- chair + seated figure, simplified -->
-    <rect x="-18" y="-6" width="36" height="6" fill="#166534"/>
-    <line x1="14" y1="0" x2="14" y2="26" stroke="#166534" stroke-width="4"/>
-    <circle cx="0" cy="-22" r="8" fill="#166534"/>
-    <line x1="0" y1="-14" x2="0" y2="0" stroke="#166534" stroke-width="4"/>
+    <rect x="-18" y="-6" width="36" height="6" fill="#3D6B35"/>
+    <line x1="14" y1="0" x2="14" y2="26" stroke="#3D6B35" stroke-width="4"/>
+    <circle cx="0" cy="-22" r="8" fill="#3D6B35"/>
+    <line x1="0" y1="-14" x2="0" y2="0" stroke="#3D6B35" stroke-width="4"/>
     <text x="0" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">1. Start seated</text>
   </g>
 
   <!-- Step 2: Stand -->
   <g transform="translate(324,260)">
-    <circle r="46" fill="#F0FDF4" stroke="#166534" stroke-width="3"/>
-    <circle cx="0" cy="-26" r="8" fill="#166534"/>
-    <line x1="0" y1="-18" x2="0" y2="14" stroke="#166534" stroke-width="4"/>
-    <line x1="0" y1="14" x2="-10" y2="30" stroke="#166534" stroke-width="4"/>
-    <line x1="0" y1="14" x2="10" y2="30" stroke="#166534" stroke-width="4"/>
+    <circle r="46" fill="#F0F3E6" stroke="#3D6B35" stroke-width="3"/>
+    <circle cx="0" cy="-26" r="8" fill="#3D6B35"/>
+    <line x1="0" y1="-18" x2="0" y2="14" stroke="#3D6B35" stroke-width="4"/>
+    <line x1="0" y1="14" x2="-10" y2="30" stroke="#3D6B35" stroke-width="4"/>
+    <line x1="0" y1="14" x2="10" y2="30" stroke="#3D6B35" stroke-width="4"/>
     <text x="0" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">2. Stand up</text>
   </g>
 
   <!-- Step 3: Walk 10 feet -->
   <g transform="translate(508,260)">
-    <circle r="46" fill="#F0FDF4" stroke="#166534" stroke-width="3"/>
-    <circle cx="-6" cy="-26" r="8" fill="#166534"/>
-    <line x1="-6" y1="-18" x2="0" y2="10" stroke="#166534" stroke-width="4"/>
-    <line x1="0" y1="10" x2="-14" y2="28" stroke="#166534" stroke-width="4"/>
-    <line x1="0" y1="10" x2="16" y2="24" stroke="#166534" stroke-width="4"/>
+    <circle r="46" fill="#F0F3E6" stroke="#3D6B35" stroke-width="3"/>
+    <circle cx="-6" cy="-26" r="8" fill="#3D6B35"/>
+    <line x1="-6" y1="-18" x2="0" y2="10" stroke="#3D6B35" stroke-width="4"/>
+    <line x1="0" y1="10" x2="-14" y2="28" stroke="#3D6B35" stroke-width="4"/>
+    <line x1="0" y1="10" x2="16" y2="24" stroke="#3D6B35" stroke-width="4"/>
     <text x="0" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">3. Walk ~10 feet</text>
   </g>
 
   <!-- Step 4: Turn -->
   <g transform="translate(692,260)">
-    <circle r="46" fill="#F0FDF4" stroke="#166534" stroke-width="3"/>
-    <path d="M -16 -8 A 18 18 0 1 1 -16 10" fill="none" stroke="#166534" stroke-width="4"/>
-    <path d="M -20 4 L -16 10 L -9 3" fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle r="46" fill="#F0F3E6" stroke="#3D6B35" stroke-width="3"/>
+    <path d="M -16 -8 A 18 18 0 1 1 -16 10" fill="none" stroke="#3D6B35" stroke-width="4"/>
+    <path d="M -20 4 L -16 10 L -9 3" fill="none" stroke="#3D6B35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="0" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">4. Turn around</text>
   </g>
 
   <!-- Step 5: Walk back -->
   <g transform="translate(876,260)">
-    <circle r="46" fill="#F0FDF4" stroke="#166534" stroke-width="3"/>
-    <circle cx="6" cy="-26" r="8" fill="#166534"/>
-    <line x1="6" y1="-18" x2="0" y2="10" stroke="#166534" stroke-width="4"/>
-    <line x1="0" y1="10" x2="14" y2="28" stroke="#166534" stroke-width="4"/>
-    <line x1="0" y1="10" x2="-16" y2="24" stroke="#166534" stroke-width="4"/>
+    <circle r="46" fill="#F0F3E6" stroke="#3D6B35" stroke-width="3"/>
+    <circle cx="6" cy="-26" r="8" fill="#3D6B35"/>
+    <line x1="6" y1="-18" x2="0" y2="10" stroke="#3D6B35" stroke-width="4"/>
+    <line x1="0" y1="10" x2="14" y2="28" stroke="#3D6B35" stroke-width="4"/>
+    <line x1="0" y1="10" x2="-16" y2="24" stroke="#3D6B35" stroke-width="4"/>
     <text x="0" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">5. Walk back</text>
   </g>
 
   <!-- Step 6: Sit -->
   <g transform="translate(1060,260)">
-    <circle r="46" fill="#F0FDF4" stroke="#166534" stroke-width="3"/>
-    <rect x="-18" y="-6" width="36" height="6" fill="#166534"/>
-    <line x1="-14" y1="0" x2="-14" y2="26" stroke="#166534" stroke-width="4"/>
-    <circle cx="0" cy="-22" r="8" fill="#166534"/>
-    <line x1="0" y1="-14" x2="0" y2="0" stroke="#166534" stroke-width="4"/>
+    <circle r="46" fill="#F0F3E6" stroke="#3D6B35" stroke-width="3"/>
+    <rect x="-18" y="-6" width="36" height="6" fill="#3D6B35"/>
+    <line x1="-14" y1="0" x2="-14" y2="26" stroke="#3D6B35" stroke-width="4"/>
+    <circle cx="0" cy="-22" r="8" fill="#3D6B35"/>
+    <line x1="0" y1="-14" x2="0" y2="0" stroke="#3D6B35" stroke-width="4"/>
     <text x="0" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">6. Sit back down</text>
   </g>
 

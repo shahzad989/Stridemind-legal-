@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Stridemind: Fall Prevention — Train Your Brain While Walking',
+  title: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
   // Kept under 160 characters so search and answer engines show it untruncated.
   description:
     'Audio-guided dual-task walking for adults 55 and over, built on clinical research linking dual-task training to better balance and lower fall risk.',
@@ -42,11 +42,11 @@ export const metadata: Metadata = {
   // file never existed). app/opengraph-image.tsx generates the real og:image,
   // and X/Twitter falls back to og:image when twitter:image is absent.
   openGraph: {
-    title: 'Stridemind: Fall Prevention — Train Your Brain While Walking',
+    title: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
     description:
       'Cognitive dual-task training designed for adults 55+. Backed by a 44-study meta-analysis.',
     url: 'https://stridemind.app',
-    siteName: 'Stridemind: Fall Prevention',
+    siteName: 'Stridemind: Brain & Balance',
     type: 'website',
   },
   // Card type only, no title/description: child pages inherit the layout's
@@ -66,7 +66,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://stridemind.app/#website',
       url: 'https://stridemind.app',
-      name: 'Stridemind: Fall Prevention',
+      name: 'Stridemind: Brain & Balance',
       description:
         'Audio-guided dual-task walking training to reduce fall risk and improve cognition in adults 55+.',
       publisher: { '@id': 'https://stridemind.app/#organization' },
@@ -100,7 +100,7 @@ const jsonLd = {
     {
       '@type': 'MobileApplication',
       '@id': 'https://stridemind.app/#app',
-      name: 'Stridemind: Fall Prevention',
+      name: 'Stridemind: Brain & Balance',
       operatingSystem: 'iOS',
       applicationCategory: 'HealthApplication',
       author: { '@id': 'https://stridemind.app/#organization' },

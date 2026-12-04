@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Support — Stridemind: Fall Prevention',
+  title: 'Support — Stridemind: Brain & Balance',
   description:
     'Help with Stridemind: getting started, managing or cancelling your subscription, fixing common problems, and reaching a real person.',
   alternates: { canonical: 'https://stridemind.app/support' },

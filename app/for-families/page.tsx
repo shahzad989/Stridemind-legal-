@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero';
 import { FamilyScene } from '@/components/art/Scenes';
 
 export const metadata: Metadata = {
-  title: 'For Families — Stridemind: Fall Prevention',
+  title: 'For Families — Stridemind: Brain & Balance',
   // Plain apostrophes here: these are JS strings, not JSX, so an HTML entity
   // would render literally in the meta tags.
   description:
@@ -251,8 +251,7 @@ export default function ForFamiliesPage() {
               <p className="text-base text-gray-600 leading-relaxed">
                 One honest note. Stridemind is a wellness app, not a medical device. If your
                 parent has a diagnosed balance condition or a recent fall behind them, the right
-                first step is a conversation with their physician or physical therapist. Many
-                people use Stridemind alongside that care. If it helps to know what that
+                first step is a conversation with their physician or physical therapist. If it helps to know what that
                 appointment involves, we explain{' '}
                 <Link
                   href="/fall-risk-screening"
