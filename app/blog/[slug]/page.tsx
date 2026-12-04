@@ -115,7 +115,18 @@ export default async function BlogPostPage({ params }: Props) {
               Ibrahim Shahzad, maker of Stridemind
             </p>
             <h1 className="font-display text-4xl sm:text-5xl text-gray-900 leading-tight">
-              {post.title}
+              {/* Hyphenated words stay whole: on a phone the heading broke
+                  "Dual-/Task" across two lines (2026-12-04). Only the wrapping
+                  changes; the text search engines read is the same. */}
+              {post.title.split(/(\S+-\S+)/).map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className="whitespace-nowrap">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
             </h1>
             {/* Google's "Add to Preferred Sources" widget, loaded in
                 app/layout.tsx. Inert until stridemind.app is listed in
