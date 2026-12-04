@@ -115,7 +115,7 @@ export default function SupportPage() {
                 className="text-brand font-medium underline underline-offset-2 hover:text-brand-dark transition-colors"
               >
                 App Store
-              </a>
+              </a>{' '}
                and put in your earbuds. You can take your first walk before creating an account.
               Choose a stride from the Library, press play, and put your phone in your pocket.
               The voice takes it from there. If you can use a podcast app, you already know how

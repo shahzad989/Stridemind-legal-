@@ -113,7 +113,7 @@ export default function DeleteAccount() {
             name, your walks, or your check-in results.
           </li>
           <li>
-            <strong>App usage and crash records.</strong> Our analytics service (PostHog) and crash
+            <strong>App usage and crash records.</strong>{' '}Our analytics service (PostHog) and crash
             reporting service (Sentry) hold records of how the app was used and of any errors. They
             are linked to a random account number, not to your name or email, and they cannot be
             traced back to you once your account is gone. They expire on those services&apos;

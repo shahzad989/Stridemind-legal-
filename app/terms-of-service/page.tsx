@@ -138,7 +138,7 @@ export default function TermsOfService() {
           that qualify for small claims court.
         </p>
         <p>
-          <strong>For users in the European Union or United Kingdom:</strong> You may bring claims
+          <strong>For users in the European Union or United Kingdom:</strong>{' '}You may bring claims
           before the courts of your country of residence. Nothing in these terms limits your rights
           to bring claims before the relevant consumer protection authority in your jurisdiction.
           EU users may also use the European Commission&apos;s Online Dispute Resolution platform at{' '}

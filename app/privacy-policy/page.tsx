@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
             over time. These results are not a medical assessment and we do not treat them as one.
           </li>
           <li>
-            <strong>Motion data during sessions:</strong> with your permission, the app reads step
+            <strong>Motion data during sessions:</strong>{' '}with your permission, the app reads step
             counts from your phone&apos;s built-in motion sensors while a session or check-in is
             running, to confirm you were walking and to measure your walking pace. A summary, such
             as steps per minute, may be stored with your check-in results. The app does not read
@@ -74,7 +74,7 @@ export default function PrivacyPolicy() {
             name you give there stays on your phone until you create an account.
           </li>
           <li>
-            <strong>Spoken answers (optional):</strong> in story chapters you can choose to answer Walt and June&apos;s questions out loud. Stridemind uses your phone&apos;s microphone for this only if you turn it on and give your permission. The microphone stays on while a chapter plays, and the app listens for your answer in the few seconds around each question.
+            <strong>Spoken answers (optional):</strong>{' '}in story chapters you can choose to answer Walt and June&apos;s questions out loud. Stridemind uses your phone&apos;s microphone for this only if you turn it on and give your permission. The microphone stays on while a chapter plays, and the app listens for your answer in the few seconds around each question.
             <p className="mt-2">
               Your phone&apos;s speech recognition turns your answer into words. This often happens on the phone itself, but on some phones the speech service run by Apple, Google or your phone&apos;s maker may process the audio on its own servers.
             </p>
@@ -92,14 +92,14 @@ export default function PrivacyPolicy() {
             </p>
           </li>
           <li>
-            <strong>Story chapters and replies:</strong> we save the chapters you finish to your account, along with which chapters you answered out loud and the replies you tap to Walt and June&apos;s questions after a walk. Your replies and your chapter scores are also recorded with your app usage data.
+            <strong>Story chapters and replies:</strong>{' '}we save the chapters you finish to your account, along with which chapters you answered out loud and the replies you tap to Walt and June&apos;s questions after a walk. Your replies and your chapter scores are also recorded with your app usage data.
           </li>
           <li>
             <strong>Subscription status:</strong> whether you have an active premium subscription,
             managed through RevenueCat.
           </li>
           <li>
-            <strong>Feedback you send:</strong> if you use Share Feedback in the app, we store your
+            <strong>Feedback you send:</strong>{' '}if you use Share Feedback in the app, we store your
             message, the topic you chose, your app version, and your phone&apos;s system version, so
             we can read it and fix what you describe.
           </li>
