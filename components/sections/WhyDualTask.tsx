@@ -93,6 +93,9 @@ export default function WhyDualTask() {
                 </th>
                 <th scope="col" className="p-2 sm:p-5 text-center border-l border-gray-100">
                   <p className="text-xs sm:text-sm font-semibold text-gray-500">Brain Games</p>
+                  {/* WHY a competitor is named here only: the owner asked for it back
+                      (2026-12-04), an exception to the no-competitor-names rule. */}
+                  <p className="text-xs text-gray-500 font-normal">(e.g. Lumosity)</p>
                 </th>
                 <th scope="col" className="p-2 sm:p-5 text-center border-l border-gray-100 bg-brand-muted">
                   <p className="text-xs sm:text-sm font-bold text-brand">Stridemind</p>
