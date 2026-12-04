@@ -91,22 +91,33 @@ const INTRO_STEPS = [
   },
 ];
 
+// 2026-12-04: rewritten to the app as it is now (story chapters, home sessions,
+// nine free strides). Facts come from the app repo's lib/storyShelf.ts,
+// lib/homeSessions.ts and migration 057.
 const WHAT_THEY_GET = [
   {
     title: 'As easy as a podcast',
-    body: 'They press play, put the phone in a pocket, and walk. There is no screen to watch during a session and nothing to configure. If they can play a podcast, they can use Stridemind. They can even keep listening to their own podcast, audiobook or music, and Stridemind will pause it or lower it for a short thinking task every few minutes.',
+    body: 'They press play, put the phone in a pocket, and walk. There is nothing they need to watch or tap on the way. They can also keep their own podcast, audiobook or music, and Stridemind will pause it or lower it for a short thinking task every few minutes.',
+  },
+  {
+    title: 'Company on the way',
+    body: 'Walt, June and their dog Biscuit take a trip through San Francisco and Boston, and every walk moves them along. New story chapters open as your parent goes, and June sends postcards from along the way.',
+  },
+  {
+    title: 'Something for days indoors',
+    body: 'Nine sessions can be done at home, sitting down or standing at the kitchen counter. They are an easy place to begin for someone who is not ready to head out.',
   },
   {
     title: 'Free to start, nothing to cancel',
-    body: 'The app is free to download with a set of free strides, and there is no free trial that quietly turns into a charge. Nothing starts billing unless they choose it themselves.',
+    body: 'Nine guided strides, two home sessions and the first two story chapters are free. There is no free trial that quietly turns into a charge, so nothing is billed unless they choose it.',
   },
   {
     title: 'Progress they can see',
     body: 'A short monthly check-in shows how their thinking holds up while they move, explained in plain language. It is theirs to share with you, or not.',
   },
   {
-    title: 'Made for their generation',
-    body: 'Calm narration, comfortable pacing, and sessions of a few minutes up to about ten, designed for adults 55 and over on iPhone. No points, no streak guilt, no cartoon confetti.',
+    title: 'Made with respect',
+    body: 'The voices are calm, the pace is their own, and most sessions take ten minutes or less. It is designed for adults 55 and over, on iPhone.',
   },
 ];
 
@@ -148,8 +159,8 @@ export default function ForFamiliesPage() {
             </div>
             <div className="grid sm:grid-cols-3 gap-6 mb-8">
               {EVIDENCE.map((item) => (
-                <div key={item.stat} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm text-center flex flex-col">
-                  <p className="text-5xl font-bold text-brand mb-3">{item.stat}</p>
+                <div key={item.stat} className="card p-7 text-center flex flex-col">
+                  <p className="font-display text-5xl font-bold text-brand mb-3">{item.stat}</p>
                   <p className="text-gray-700 leading-snug flex-1">{item.label}</p>
                   <p className="text-xs text-gray-500 italic mt-3">{item.source}</p>
                 </div>
@@ -202,13 +213,13 @@ export default function ForFamiliesPage() {
                 What Stridemind gives them
               </h2>
               <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Guided audio sessions that give their mind real work during a normal walk, built
+                Audio that gives their mind something good to do during an ordinary walk, built
                 on the same dual-task method the research above studied.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 gap-6">
               {WHAT_THEY_GET.map((item) => (
-                <div key={item.title} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
+                <div key={item.title} className="card p-7">
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.body}</p>
                 </div>
@@ -262,8 +273,8 @@ export default function ForFamiliesPage() {
               Their next walk can be the first one.
             </h2>
             <p className="text-xl text-green-100 mb-9 leading-relaxed">
-              The app is free to download on iPhone, the first strides are free to try, and there
-              is no trial that turns into a charge. Send them the link, or set it up together on
+              The app is free to download on iPhone, there is plenty to try without paying, and
+              there is no trial that turns into a charge. Send them the link, or set it up together on
               your next visit.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -271,7 +282,7 @@ export default function ForFamiliesPage() {
                 href="https://apps.apple.com/app/id6761288997"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-gray-900 px-8 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
+                className="btn btn-cream !gap-2"
               >
                 <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />

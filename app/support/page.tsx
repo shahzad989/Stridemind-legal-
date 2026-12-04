@@ -54,6 +54,20 @@ const COMMON_PROBLEMS = [
     title: 'A task did not arrive when I expected it',
     body: 'A task waits while you are standing still or while your audio is paused, so it never starts when you are not walking and listening. It starts as soon as you are moving and your audio is playing again. A task that has already started plays to its end if you stop, unless you turn on End a task when I stop walking, which you can find in Settings, under When I stop walking. You can change how often tasks arrive in Settings, under Your own audio.',
   },
+  // Story help, 2026-12-04: how chapters open (app lib/storyShelf.ts) and the
+  // spoken answers switch (app/settings), matching the privacy page.
+  {
+    title: 'My next story chapter has not opened',
+    body: 'The first chapter opens after your first walk, and each one after that opens as your walks add up, once you have finished the chapter before it. Chapters 1 and 2 are free, and the rest are part of Premium. You need an account to play the story.',
+  },
+  {
+    title: 'Stridemind is not hearing my spoken answers',
+    body: 'Check that Answer out loud is turned on under Story chapters in the app\u2019s Settings, and that Stridemind is allowed to use the microphone in your iPhone Settings. Wearing earbuds or headphones helps. An answer that is not caught is never counted as wrong, and the chapter carries on.',
+  },
+  {
+    title: 'I would rather not answer out loud',
+    body: 'You do not have to. Turn Answer out loud off under Story chapters in the app\u2019s Settings, and the chapters play as ordinary listening. Our privacy policy explains what happens to the sound when it is on.',
+  },
   {
     title: 'I forgot my password',
     body: 'On the sign-in screen, use the password reset option and we will email you a link to choose a new one. The email goes to the address you signed up with, and it is worth checking your spam folder if it does not arrive within a few minutes.',
@@ -102,10 +116,11 @@ export default function SupportPage() {
               >
                 App Store
               </a>
-              , create your account, and put in your earbuds. Choose a stride from the library,
-              press play, and put your phone in your pocket. The narrator takes it from there, and
-              there is nothing to watch or tap during your walk. If you can use a podcast app, you
-              already know how to use Stridemind.
+               and put in your earbuds. You can take your first walk before creating an account.
+              Choose a stride from the Library, press play, and put your phone in your pocket.
+              The voice takes it from there. If you can use a podcast app, you already know how
+              to use Stridemind. On days indoors, open the At home tab in the Library for
+              sessions you can do sitting down or at the kitchen counter.
             </p>
           </div>
         </section>
@@ -161,7 +176,7 @@ export default function SupportPage() {
             </h2>
             <div className="space-y-5">
               {COMMON_PROBLEMS.map((item) => (
-                <div key={item.title} className="bg-white rounded-3xl p-7 border border-brand-light shadow-sm">
+                <div key={item.title} className="card p-7">
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{item.body}</p>
                 </div>
@@ -180,7 +195,7 @@ export default function SupportPage() {
             </p>
             <a
               href="mailto:appstridemind@gmail.com"
-              className="inline-flex items-center justify-center bg-brand text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-brand-dark transition-colors mt-3"
+              className="btn btn-sage text-base mt-3"
             >
               appstridemind@gmail.com
             </a>

@@ -99,11 +99,26 @@ export default function AboutPage() {
               physiotherapy clinics and university labs.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Stridemind is my attempt to close that gap: audio-guided sessions that give your
-              mind its work through your earphones while you walk, with your eyes up and your
-              phone in your pocket. It is built for adults 55 and over, and every design choice
-              in it, from the calm narration to the monthly check-in, follows from respect for
-              the people using it.
+              Stridemind is my attempt to close that gap. A calm voice gives your mind its work
+              through your earphones while you walk, with your eyes up and your phone in your
+              pocket. It is built for adults 55 and over.
+            </p>
+          </div>
+        </section>
+
+        {/* The app today (2026-12-04) */}
+        <section className="bg-brand-light py-20 px-6">
+          <div className="max-w-2xl mx-auto">
+            <span className="eyebrow">The App Today</span>
+            <h2 className="font-display text-4xl text-gray-900 leading-tight mb-5">It has grown into good company.</h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-5">
+              There are guided strides for memory, focus and quick thinking, sessions to do at
+              home, and a way to keep your own podcast or music while short tasks join in.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              There is also a story. Walt, a retired history teacher, travels with June and
+              their dog Biscuit, and your walks carry them from stop to stop. In each chapter
+              you can think along quietly, or answer out loud if you choose to turn that on.
             </p>
           </div>
         </section>
@@ -126,7 +141,7 @@ export default function AboutPage() {
             </div>
             <div className="space-y-5">
               {CLAIM_RULES.map((rule) => (
-                <div key={rule.title} className="bg-brand-muted rounded-3xl p-7 border border-brand-light">
+                <div key={rule.title} className="card p-7">
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{rule.title}</h3>
                   <p className="text-gray-600 leading-relaxed">{rule.body}</p>
                 </div>
@@ -169,7 +184,7 @@ export default function AboutPage() {
             </p>
             <a
               href="mailto:appstridemind@gmail.com"
-              className="inline-flex items-center justify-center bg-brand text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-brand-dark transition-colors"
+              className="btn btn-sage text-base"
             >
               appstridemind@gmail.com
             </a>
