@@ -19,7 +19,7 @@ export const FAQS = [
   },
   {
     q: 'What makes Stridemind different from other brain training apps?',
-    a: 'Most brain training apps are screen-based and sedentary. Stridemind is built for movement, so the cognitive exercises are done while you walk. This dual-task approach targets the attention-and-movement interference that drives many falls, an approach research links to better balance and lower fall risk. It is audio-first, requires no screen interaction during sessions, and is designed for adults 55 and over.',
+    a: 'Most brain training apps are screen-based and sedentary. Stridemind is built for movement, so the cognitive exercises are done while you walk. This dual-task approach targets the attention-and-movement interference that drives many falls, an approach research links to better balance and lower fall risk. It is audio-first, requires no screen interaction during sessions, and is designed for adults who want to age well.',
   },
   // The four own-audio questions are limited to what the device tests showed
   // (docs/own-audio-walks-plan.md in the app repo). Only Apple Podcasts and
