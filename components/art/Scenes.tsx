@@ -10,8 +10,11 @@
 // lab, and one scene per blog post. Rule for new ones: if two pictures could be
 // swapped without anyone noticing, redraw one.
 //
-// People: active adults, never frail, never with a cane, and never grey or white
-// haired (owner, same day: "dont give him grey hair").
+// People: Walt and June from the app (./Cast.tsx), with Biscuit where a dog
+// fits, switched between pictures, headphones on when they are out walking or
+// doing a session (owner, same day: "redo the actual man... to be walt or june
+// switch it up. with headphones in if its appropriate"). Never frail, never with
+// a cane, never grey haired ("dont give him grey hair").
 //
 // WHY SVG, NOT PHOTOS OR AI IMAGES: no licensing, a few kilobytes, sharp on any
 // screen, and stock photos of smiling seniors are the "wellness app" look this
@@ -22,6 +25,7 @@
 // under prefers-reduced-motion.
 
 import type { ReactNode } from 'react';
+import { Biscuit, BiscuitLying, Cast } from './Cast';
 
 export const ART = {
   cream: '#FBF5E9',
@@ -57,96 +61,9 @@ export const ART = {
 
 const TEXT_FONT = 'var(--font-sans), system-ui, sans-serif';
 
-// ---------- people ----------
-
-type FigureProps = {
-  x: number;
-  y: number;
-  s?: number;
-  jacket?: string;
-  jacketShade?: string;
-  hair?: string;
-  flip?: boolean;
-  headphones?: boolean;
-};
-
-function Head({ hair, headphones }: { hair: string; headphones?: boolean }) {
-  return (
-    <>
-      <rect x={-4} y={-131} width={9} height={10} fill={ART.skinShade} />
-      <circle cx={2} cy={-141} r={13} fill={ART.skin} />
-      <circle cx={15} cy={-139} r={3.2} fill={ART.skin} />
-      <path d="M-11 -137 C-14 -152 -2 -159 10 -155 C15 -153 16 -149 14 -147 C8 -148 2 -147 -1 -143 C-3 -139 -5 -135 -7 -131 C-9 -132 -10 -134 -11 -137 Z" fill={hair} />
-      {headphones && (
-        <>
-          <path d="M-9 -148 C-6 -158 10 -160 14 -150" stroke={ART.shoe} strokeWidth={3} fill="none" strokeLinecap="round" />
-          <ellipse cx={-1} cy={-140} rx={4.5} ry={6.5} fill={ART.shoe} />
-        </>
-      )}
-    </>
-  );
-}
+// ---------- small things ----------
 
 const limb = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
-
-/** Mid-stride, facing right, feet at (x, y), about 160 units tall at s=1. */
-export function Walker({
-  x,
-  y,
-  s = 1,
-  jacket = ART.teal,
-  jacketShade = ART.tealDark,
-  hair = ART.hairBrown,
-  flip,
-  headphones,
-}: FigureProps) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      <path d="M-4 -112 L-19 -95 L-24 -78" stroke={jacketShade} strokeWidth={10} {...limb} />
-      <circle cx={-25} cy={-75} r={5} fill={ART.skinShade} />
-      <path d="M-2 -68 L-9 -36 L-20 -6" stroke={ART.navyDark} strokeWidth={13} {...limb} />
-      <ellipse cx={-17} cy={-3} rx={11} ry={5} fill={ART.shoe} />
-      <path d="M2 -68 L12 -38 L20 -7" stroke={ART.navy} strokeWidth={13} {...limb} />
-      <ellipse cx={25} cy={-3} rx={11} ry={5} fill={ART.shoe} />
-      <rect x={-15} y={-124} width={31} height={62} rx={13} fill={jacket} />
-      <path d="M5 -112 L17 -93 L25 -78" stroke={jacketShade} strokeWidth={10} {...limb} />
-      <circle cx={26} cy={-75} r={5} fill={ART.skin} />
-      <Head hair={hair} headphones={headphones} />
-    </g>
-  );
-}
-
-/** On the left leg, right foot lifted behind, both hands forward on a support. */
-function OneLegFigure({ x, y, s = 1, jacket = ART.honey, jacketShade = ART.honeyDark, hair = ART.hairBrown }: FigureProps) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-3 -112 L18 -102 L40 -98" stroke={jacketShade} strokeWidth={10} {...limb} />
-      <circle cx={43} cy={-98} r={5} fill={ART.skinShade} />
-      <path d="M-2 -68 L-6 -38 L-30 -44" stroke={ART.navyDark} strokeWidth={13} {...limb} />
-      <ellipse cx={-34} cy={-44} rx={6} ry={9} fill={ART.shoe} />
-      <path d="M2 -68 L4 -36 L2 -7" stroke={ART.navy} strokeWidth={13} {...limb} />
-      <ellipse cx={8} cy={-3} rx={11} ry={5} fill={ART.shoe} />
-      <rect x={-15} y={-124} width={31} height={62} rx={13} fill={jacket} />
-      <path d="M5 -112 L24 -100 L44 -94" stroke={jacketShade} strokeWidth={10} {...limb} />
-      <circle cx={47} cy={-94} r={5} fill={ART.skin} />
-      <Head hair={hair} />
-    </g>
-  );
-}
-
-/** Seated at a table, facing right, waist up; (x, y) is the waist. */
-function SeatedFigure({ x, y, s = 1, jacket = ART.teal, jacketShade = ART.tealDark, hair = ART.hairBrown, flip }: FigureProps) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      <rect x={-15} y={-124} width={31} height={66} rx={13} fill={jacket} />
-      <path d="M5 -110 L22 -84 L42 -70" stroke={jacketShade} strokeWidth={10} {...limb} />
-      <circle cx={45} cy={-69} r={5} fill={ART.skin} />
-      <Head hair={hair} />
-    </g>
-  );
-}
-
-// ---------- small things ----------
 
 function Tree({ x, y, s = 1, color = ART.sage }: { x: number; y: number; s?: number; color?: string }) {
   return (
@@ -336,7 +253,7 @@ export function BrainGamesScene() {
 /** Balance: one-leg stand at the kitchen counter, counting down in sevens. */
 export function BalanceScene() {
   return (
-    <Frame title="An adult standing on one leg in a sunny kitchen, both hands resting on the counter, counting down in sevens">
+    <Frame title="A woman with headphones on standing on one leg in a sunny kitchen, both hands resting on the counter, counting down in sevens">
       <rect width={480} height={400} fill={ART.wall} />
       <rect x={56} y={58} width={150} height={128} rx={10} fill="#EEF5E6" />
       <circle cx={160} cy={104} r={22} fill={ART.sun} />
@@ -345,13 +262,13 @@ export function BalanceScene() {
       <path d="M131 58 V186 M56 122 H206" stroke={ART.card} strokeWidth={6} />
       <rect x={44} y={186} width={174} height={10} rx={4} fill={ART.counterTop} />
       <rect y={340} width={480} height={60} fill={ART.floor} />
-      <rect x={286} y={226} width={194} height={114} fill={ART.wood} />
-      <rect x={278} y={214} width={210} height={16} rx={4} fill={ART.counterTop} />
-      <path d="M330 248 H372 M420 248 H462" stroke={ART.trunk} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
-      <rect x={430} y={186} width={26} height={28} rx={5} fill={ART.honey} />
-      <path d="M443 186 C436 166 424 160 418 162 M443 186 C446 164 456 156 464 158 M443 186 V160" stroke={ART.forest} strokeWidth={5} fill="none" strokeLinecap="round" />
-      <OneLegFigure x={236} y={342} s={1.18} />
-      <Card x={66} y={232} w={120} h={56} rotate={-4} float={0.5}>
+      <rect x={266} y={248} width={214} height={92} fill={ART.wood} />
+      <rect x={258} y={238} width={230} height={14} rx={4} fill={ART.counterTop} />
+      <path d="M318 276 H362 M414 276 H458" stroke={ART.trunk} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+      <rect x={430} y={210} width={26} height={28} rx={5} fill={ART.honey} />
+      <path d="M443 210 C436 190 424 184 418 186 M443 210 C446 188 456 180 464 182 M443 210 V184" stroke={ART.forest} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <Cast kind="june" pose="oneLeg" headphones x={222} y={340} s={0.225} />
+      <Card x={40} y={220} w={120} h={56} rotate={-4} float={0.5}>
         <Label x={60} y={36} size={19} weight={700} anchor="middle" color={ART.teal}>93 · 86 · 79</Label>
       </Card>
     </Frame>
@@ -414,7 +331,7 @@ export function TransferScene() {
 /** Fall risk: the Timed Up and Go laid out in a room, someone walking the line. */
 export function FallRiskScene() {
   return (
-    <Frame title="The Timed Up and Go test in a room: a chair, someone walking along a ten-foot line toward a turning cone, and a stopwatch">
+    <Frame title="The Timed Up and Go test in a room: a chair, a man walking along a ten-foot line toward a turning cone, and a stopwatch">
       <rect width={480} height={400} fill={ART.wall} />
       <rect y={300} width={480} height={100} fill={ART.floor} />
       <g transform="translate(36 300)">
@@ -426,7 +343,7 @@ export function FallRiskScene() {
       </g>
       <path d="M134 342 H408" stroke={ART.card} strokeWidth={4} strokeDasharray="10 10" strokeLinecap="round" />
       <Prints x={156} y={342} opacity={0.4} />
-      <Walker x={276} y={346} s={0.95} jacket={ART.sage} jacketShade="#5E9150" hair={ART.hairBlack} />
+      <Cast kind="walt" x={272} y={344} s={0.185} />
       <path d="M420 346 L436 300 L452 346 Z" fill={ART.honey} />
       <rect x={426} y={318} width={20} height={7} fill={ART.card} />
       <rect x={412} y={344} width={48} height={7} rx={3} fill={ART.honeyDark} />
@@ -448,45 +365,39 @@ export function FallRiskScene() {
   );
 }
 
-/** For families: a talk over tea at the kitchen table, walking shoes waiting by the wall. */
+/** For families: a talk over tea at the kitchen table, Biscuit underneath, walking shoes waiting by the wall. */
 export function FamilyScene() {
   return (
-    <Frame title="A parent and their grown child talking over cups of tea at the kitchen table in the evening, a pair of headphones between them and walking shoes waiting by the wall">
+    <Frame title="Two people talking over cups of tea at the kitchen table in the evening, their dog lying under the table, a pair of headphones between them and walking shoes waiting by the wall">
       <rect width={480} height={400} fill="#F3E6D3" />
-      <rect y={330} width={480} height={70} fill={ART.floor} />
+      <rect y={340} width={480} height={60} fill={ART.floor} />
       {/* evening window */}
-      <rect x={366} y={64} width={96} height={118} rx={8} fill="#F5C9A0" />
-      <circle cx={414} cy={150} r={20} fill="#EE9A4A" />
-      <path d="M366 160 Q410 142 462 156 V182 H366 Z" fill="#C7CF9F" />
-      <rect x={366} y={64} width={96} height={118} rx={8} fill="none" stroke={ART.card} strokeWidth={7} />
-      <path d="M414 64 V182" stroke={ART.card} strokeWidth={5} />
+      <rect x={366} y={40} width={96} height={108} rx={8} fill="#F5C9A0" />
+      <circle cx={414} cy={118} r={20} fill="#EE9A4A" />
+      <path d="M366 126 Q410 108 462 122 V148 H366 Z" fill="#C7CF9F" />
+      <rect x={366} y={40} width={96} height={108} rx={8} fill="none" stroke={ART.card} strokeWidth={7} />
+      <path d="M414 40 V148" stroke={ART.card} strokeWidth={5} />
       {/* hanging lamp */}
-      <line x1={232} y1={0} x2={232} y2={86} stroke={ART.ink} strokeWidth={3} />
-      <circle cx={232} cy={118} r={70} fill="#FCE9B8" opacity={0.45} />
-      <path d="M204 112 L214 86 H250 L260 112 Z" fill={ART.honey} />
-      {/* chairs and legs, then people, then the table in front of them */}
-      <rect x={104} y={214} width={10} height={116} rx={4} fill={ART.woodDark} />
-      <rect x={104} y={284} width={62} height={9} rx={4} fill={ART.woodDark} />
-      <rect x={156} y={290} width={8} height={40} fill={ART.woodDark} />
-      <rect x={356} y={214} width={10} height={116} rx={4} fill={ART.woodDark} />
-      <rect x={302} y={284} width={64} height={9} rx={4} fill={ART.woodDark} />
-      <rect x={304} y={290} width={8} height={40} fill={ART.woodDark} />
-      <path d="M140 280 L182 286 L184 326" stroke={ART.navy} strokeWidth={13} {...limb} />
-      <ellipse cx={192} cy={328} rx={11} ry={5} fill={ART.shoe} />
-      <path d="M326 280 L284 286 L282 326" stroke={ART.navy} strokeWidth={13} {...limb} />
-      <ellipse cx={274} cy={328} rx={11} ry={5} fill={ART.shoe} />
-      <SeatedFigure x={140} y={334} s={1} jacket={ART.honey} jacketShade={ART.honeyDark} hair={ART.hairAuburn} />
-      <SeatedFigure x={326} y={334} s={1.05} flip jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairBlack} />
-      <rect x={96} y={266} width={276} height={14} rx={5} fill={ART.woodDark} />
-      <rect x={116} y={280} width={12} height={50} fill={ART.woodDark} />
-      <rect x={340} y={280} width={12} height={50} fill={ART.woodDark} />
-      <Mug x={200} y={266} />
-      <Mug x={272} y={266} color="#DDEBD3" />
-      <path d="M224 266 A12 12 0 0 1 248 266" stroke={ART.navy} strokeWidth={4} fill="none" />
-      <ellipse cx={224} cy={263} rx={4} ry={5} fill={ART.navyDark} />
-      <ellipse cx={248} cy={263} rx={4} ry={5} fill={ART.navyDark} />
-      <Shoe x={392} y={340} />
-      <Shoe x={418} y={346} color={ART.tealDark} />
+      <line x1={240} y1={0} x2={240} y2={76} stroke={ART.ink} strokeWidth={3} />
+      <circle cx={240} cy={108} r={70} fill="#FCE9B8" opacity={0.45} />
+      <path d="M212 102 L222 76 H258 L268 102 Z" fill={ART.honey} />
+      {/* chair backs and seats behind them */}
+      <rect x={88} y={214} width={11} height={126} rx={4} fill={ART.woodDark} />
+      <rect x={88} y={290} width={58} height={9} rx={4} fill={ART.woodDark} />
+      <rect x={381} y={214} width={11} height={126} rx={4} fill={ART.woodDark} />
+      <rect x={334} y={290} width={58} height={9} rx={4} fill={ART.woodDark} />
+      <Cast kind="june" pose="sit" holding="cup" x={112} y={340} s={0.24} />
+      <Cast kind="walt" pose="sit" holding="cup" flip x={368} y={340} s={0.24} smile={0.9} />
+      <BiscuitLying x={234} y={338} s={0.16} />
+      {/* the table in front of their knees */}
+      <rect x={150} y={262} width={180} height={12} rx={5} fill={ART.woodDark} />
+      <rect x={162} y={274} width={10} height={66} fill={ART.woodDark} />
+      <rect x={308} y={274} width={10} height={66} fill={ART.woodDark} />
+      <path d="M228 262 A12 12 0 0 1 252 262" stroke={ART.navy} strokeWidth={4} fill="none" />
+      <ellipse cx={228} cy={259} rx={4} ry={5} fill={ART.navyDark} />
+      <ellipse cx={252} cy={259} rx={4} ry={5} fill={ART.navyDark} />
+      <Shoe x={404} y={350} />
+      <Shoe x={428} y={358} color={ART.tealDark} />
     </Frame>
   );
 }
@@ -611,7 +522,7 @@ function StreetBanner() {
       <rect x={720} y={70} width={8} height={160} fill={ART.ink} />
       <rect x={700} y={60} width={48} height={60} rx={8} fill={ART.ink} />
       <circle cx={724} cy={90} r={14} fill="#F08A4B" />
-      <Walker x={640} y={276} s={1.05} jacket={ART.honey} jacketShade={ART.honeyDark} hair={ART.hairBrown} />
+      <Cast kind="walt" holding="phone" x={636} y={276} s={0.19} />
       <Card x={474} y={38} w={150} h={76} rotate={-4} float={0.3}>
         <rect x={20} y={16} width={26} height={44} rx={6} fill={ART.navy} />
         <path d="M54 22 q8 16 0 32 M64 16 q12 22 0 44" stroke={ART.honey} strokeWidth={3} fill="none" strokeLinecap="round" />
@@ -671,14 +582,15 @@ function BalanceAloneBanner() {
     <>
       <rect width={600} height={300} fill={ART.wall} />
       <rect y={262} width={600} height={38} fill={ART.floor} />
-      <rect x={346} y={178} width={254} height={84} fill={ART.wood} />
-      <rect x={338} y={168} width={262} height={14} rx={4} fill={ART.counterTop} />
-      <OneLegFigure x={300} y={264} s={0.95} jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairAuburn} />
+      <rect x={340} y={186} width={260} height={76} fill={ART.wood} />
+      <rect x={332} y={176} width={268} height={14} rx={4} fill={ART.counterTop} />
+      <Cast kind="walt" pose="oneLeg" x={300} y={262} s={0.19} />
       <rect x={600} width={600} height={300} fill="#EEF5E6" />
       <path d="M600 200 Q760 160 920 190 T1200 180 V300 H600 Z" fill={ART.hillMid} />
       <path d="M600 262 C760 246 960 258 1200 250 V300 H600 Z" fill={ART.path} />
       <Tree x={1110} y={210} s={1.1} />
-      <Walker x={860} y={280} s={1} jacket={ART.honey} jacketShade={ART.honeyDark} hair={ART.hairBlack} headphones />
+      <Cast kind="june" headphones x={850} y={280} s={0.19} phase={2.2} />
+      <Biscuit x={952} y={280} s={0.15} />
       <Card x={920} y={40} w={150} h={58} float={0.4}>
         <Label x={75} y={38} size={21} weight={700} anchor="middle" color={ART.teal}>93 · 86</Label>
       </Card>
@@ -710,7 +622,7 @@ function DualTaskBanner() {
       ))}
       <path d="M640 92 C760 92 800 120 850 150" stroke={ART.teal} strokeWidth={3} strokeDasharray="2 10" fill="none" strokeLinecap="round" />
       <path d="M700 232 C780 232 810 210 850 190" stroke={ART.forest} strokeWidth={3} strokeDasharray="2 10" fill="none" strokeLinecap="round" />
-      <Walker x={930} y={286} s={1.12} jacket={ART.forest} jacketShade="#11492A" hair={ART.hairBrown} headphones />
+      <Cast kind="walt" headphones x={926} y={286} s={0.2} />
       <Tree x={1110} y={250} s={1.2} />
     </>
   );
@@ -737,7 +649,8 @@ function OffScreenBanner() {
       {[420, 530, 640, 750].map((px, i) => (
         <Prints key={px} x={px} y={262} opacity={0.25 + i * 0.1} gap={20} />
       ))}
-      <Walker x={880} y={272} s={1.05} jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairAuburn} headphones />
+      <Cast kind="june" headphones x={870} y={272} s={0.19} />
+      <Biscuit x={972} y={272} s={0.15} phase={2.4} />
     </>
   );
 }
@@ -748,7 +661,7 @@ const POST_BANNERS: Record<string, { title: string; Scene: () => React.JSX.Eleme
     Scene: AudiobookBanner,
   },
   'why-do-older-adults-fall': {
-    title: 'Someone walking toward a crossing while a phone rings and pulls their attention away',
+    title: 'A man walking toward a crossing, looking down at his ringing phone instead of the curb',
     Scene: StreetBanner,
   },
   'help-a-parent-lower-fall-risk': {
@@ -756,15 +669,15 @@ const POST_BANNERS: Record<string, { title: string; Scene: () => React.JSX.Eleme
     Scene: FridgeBanner,
   },
   'why-balance-training-alone-isnt-enough': {
-    title: 'Two halves: balance practised standing still at a kitchen counter, and balance needed on a walk while counting down',
+    title: 'Two halves: a man practising balance standing still at a kitchen counter, and a woman with headphones and her dog needing balance on a walk while counting down',
     Scene: BalanceAloneBanner,
   },
   'what-is-dual-task-training': {
-    title: 'Two lanes, words to remember above and footsteps below, joining in one person walking',
+    title: 'Two lanes, words to remember above and footsteps below, joining in one man walking with headphones on',
     Scene: DualTaskBanner,
   },
   'brain-training-off-the-screen': {
-    title: 'A phone left face down on a park bench, with footsteps leading away to someone out on a walk',
+    title: 'A phone left face down on a park bench, with footsteps leading away to a woman with headphones out on a walk with her dog',
     Scene: OffScreenBanner,
   },
 };
