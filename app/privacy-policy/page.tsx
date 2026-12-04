@@ -16,9 +16,16 @@ export const metadata: Metadata = {
 // Google Play joins Apple as a payment processor, and the deletion steps link
 // to /delete-account, which Play requires. Mirror any change here into the
 // legacy privacy-policy.html at the repo root: GitHub Pages still serves it.
+// 2026-12-04: spoken answers shipped in the story chapters, so the microphone,
+// the phone's own speech service, the ElevenLabs backup and the saved words of
+// unmatched answers are described here. Checked against the app's code
+// (lib/storyPlayer.ts, app/chapter.tsx, the audio engine, migrations 063/064).
+// WHY it says the microphone stays on for the whole chapter: it does, with
+// only the moments around each question turned into words. WHY it does not say
+// recognition is always on the phone: some phones use their maker's servers.
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="November 20, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 4, 2026">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your
@@ -67,6 +74,27 @@ export default function PrivacyPolicy() {
             name you give there stays on your phone until you create an account.
           </li>
           <li>
+            <strong>Spoken answers (optional):</strong> in story chapters you can choose to answer Walt and June&apos;s questions out loud. Stridemind uses your phone&apos;s microphone for this only if you turn it on and give your permission. The microphone stays on while a chapter plays, and the app listens for your answer in the few seconds around each question.
+            <p className="mt-2">
+              Your phone&apos;s speech recognition turns your answer into words. This often happens on the phone itself, but on some phones the speech service run by Apple, Google or your phone&apos;s maker may process the audio on its own servers.
+            </p>
+            <p className="mt-2">
+              When your phone cannot make out an answer, the app sends that one short recording over an encrypted connection, through our server, to a company called ElevenLabs, which turns it into text. This can happen with any question in a chapter. The words the question expects may be sent along with it. We do not send ElevenLabs your name, email address or account details. A recording can also pick up other sounds or voices near you.
+            </p>
+            <p className="mt-2">
+              Neither the app nor our server keeps recordings of your voice. A recording is held briefly in temporary storage on your phone and is then deleted. If the app closes unexpectedly, anything left over is deleted the next time a chapter starts.
+            </p>
+            <p className="mt-2">
+              When a question has expected answers and the app cannot match what it heard to one of them, we save the words it heard, along with the chapter, the question, the type of phone and the app version, so we can get better at understanding answers. These words are saved without your name or account. We do not save what you say to open questions about yourself.
+            </p>
+            <p className="mt-2">
+              You can turn spoken answers off at any time in the app&apos;s Settings, or by turning off microphone access for Stridemind in your phone&apos;s settings.
+            </p>
+          </li>
+          <li>
+            <strong>Story chapters and replies:</strong> we save the chapters you finish to your account, along with which chapters you answered out loud and the replies you tap to Walt and June&apos;s questions after a walk. Your replies and your chapter scores are also recorded with your app usage data.
+          </li>
+          <li>
             <strong>Subscription status:</strong> whether you have an active premium subscription,
             managed through RevenueCat.
           </li>
@@ -98,6 +126,8 @@ export default function PrivacyPolicy() {
           <li>To display your training history and progress inside the app.</li>
           <li>To calculate your weekly training progress toward your goal.</li>
           <li>To show how your check-in results change over time on your Progress screen.</li>
+          <li>To tell whether Stridemind heard your spoken answer correctly, and to carry the story on from what you said.</li>
+          <li>To improve how Stridemind understands spoken answers.</li>
           <li>To manage your account and subscription status.</li>
           <li>To find and fix problems, and to learn which parts of the app people use.</li>
           <li>
@@ -162,6 +192,21 @@ export default function PrivacyPolicy() {
             </a>
           </li>
           <li>
+            <strong>Speech recognition on your phone</strong>: spoken answers are first turned into words by the speech service that comes with your phone, from Apple, Google or your phone&apos;s maker, under that company&apos;s privacy policy.{' '}
+            <a href="https://www.apple.com/legal/privacy/" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
+              Apple Privacy Policy
+            </a>{' '}
+            <a href="https://policies.google.com/privacy" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
+              Google Privacy Policy
+            </a>
+          </li>
+          <li>
+            <strong>ElevenLabs</strong>: turns speech into text. It is used only if you have turned on spoken answers and your phone could not make out an answer.{' '}
+            <a href="https://elevenlabs.io/privacy-policy" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
+              ElevenLabs Privacy Policy
+            </a>
+          </li>
+          <li>
             <strong>Sign in with Apple and Google Sign-In</strong>: optional ways to create an
             account. If you use one, Apple or Google tells us your name and email address and
             confirms it is you.
@@ -206,7 +251,7 @@ export default function PrivacyPolicy() {
       <LegalSection title="Data Retention">
         <p>
           Your data is retained for as long as your account is active. If you delete your account,
-          your personal data is deleted within 30 days.
+          your personal data is deleted within 30 days. The saved words from answers the app could not match are not linked to your account, so deleting your account does not remove them.
         </p>
         <p>
           You can delete your account yourself in the app under Settings, then Account, then

@@ -9,6 +9,7 @@ import { POSTS, sortedPosts } from './blog/posts';
 const HOME_UPDATED = '2026-11-02'; // own-audio section added
 const SCIENCE_UPDATED = '2026-10-17'; // added Ercan Yildiz 2024 and Cazzolli 2026 meta-analyses
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
+const PRIVACY_UPDATED = '2026-12-04'; // spoken answers, ElevenLabs, story replies
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing
 const FAMILIES_UPDATED = '2026-11-02'; // own-audio walks mentioned
 const ABOUT_UPDATED = '2026-07-17'; // page launched
@@ -100,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: 'https://stridemind.app/privacy-policy',
-      lastModified: utc(LEGAL_UPDATED),
+      lastModified: utc(PRIVACY_UPDATED),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
