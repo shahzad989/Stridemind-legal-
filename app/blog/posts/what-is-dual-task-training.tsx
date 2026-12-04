@@ -1,18 +1,31 @@
-import { BlogPost, P, H2, UL, Callout, Finding, Sources, TextLink } from './shared';
+import { WOLLESEN_2017 } from '@/lib/citations';
+import { BlogPost, P, H2, H3, UL, Callout, Finding, Sources, TextLink } from './shared';
 
 // The evergreen definitional post. It targets the plain question "what is
 // dual-task training" that both search and answer engines get asked, so the
 // lead paragraph is a self-contained definition an AI can lift verbatim.
 // Safety guidance is deliberately practical, not medical: the site's hard
 // rule is wellness framing, never medical device territory.
+//
+// WHY the title and the exercise section (2026-12-04): keyword data (DataForSEO,
+// US) showed "dual task training" and "dual task exercises" at about 210
+// searches a month each, every month, while the "walking and brain games"
+// phrasings had none worth measuring. So this existing post was sharpened for
+// those two searches instead of building new pages. Some of those searchers are
+// therapists, hence one line for them and no clinical advice beyond it.
+// The exercises add a thinking task to ordinary walking or to the one-leg stand
+// already on /balance-exercises-for-seniors; counts and holds stay on that page,
+// where they are sourced. No FAQPage markup here: the root layout already emits
+// one on every page.
 function Content() {
   return (
     <>
       <P>
         Dual-task training means doing a thinking exercise and a physical activity at the same
         time, most often walking while your mind works on something like recalling numbers or
-        holding a short list in memory. This guide explains what it is, why researchers study it
-        so much in adults over 55, and how to try it for yourself.
+        holding a short list in memory. This guide explains what dual-task training is, why
+        researchers study it so much in adults over 55, and which dual-task exercises you can try
+        for yourself.
       </P>
 
       <H2>You already dual-task every day</H2>
@@ -38,7 +51,7 @@ function Content() {
         us do one thing at a time.
       </P>
 
-      <H2>What the training looks like</H2>
+      <H2>What dual-task training looks like</H2>
       <P>
         Dual-task training simply practices the combination on purpose. You walk, and while you
         walk, you give your mind a specific job. In research studies and in practice, that job
@@ -77,6 +90,48 @@ function Content() {
         and on our <TextLink href="/science">science page</TextLink>.
       </P>
 
+      <H2>Dual-task exercises you can try</H2>
+      <P>
+        Here are four simple dual-task exercises. For the walking ones, pick a familiar, even
+        route. For the standing one, stay beside a kitchen counter you can hold. If you feel
+        unsteady at any point, stop the thinking task and take hold of something or just walk.
+      </P>
+
+      <H3>1. Count backwards as you walk</H3>
+      <UL>
+        <li>Walk at your usual, comfortable pace.</li>
+        <li>Start at 50 and take away three, saying each answer out loud.</li>
+        <li>If you lose your place, pick any number and carry on.</li>
+      </UL>
+
+      <H3>2. Name things in a group</H3>
+      <UL>
+        <li>Choose a group, such as animals, fruit or towns.</li>
+        <li>Name one every few steps without repeating yourself.</li>
+        <li>To make it harder, go through the alphabet, one name for each letter.</li>
+      </UL>
+
+      <H3>3. Carry a short list</H3>
+      <UL>
+        <li>Before you set off, say four grocery items to yourself.</li>
+        <li>Walk for a minute or two while you keep them in mind.</li>
+        <li>Say them back in order, and later try them in reverse.</li>
+      </UL>
+
+      <H3>4. Stand on one leg and spell</H3>
+      <UL>
+        <li>Face the counter and rest your fingertips on it.</li>
+        <li>Lift one foot a little way off the floor and hold it for a few seconds.</li>
+        <li>While you hold it, spell a short word backwards, then change legs.</li>
+      </UL>
+
+      <P>
+        If you would like to practice the moves on their own first, our page of{' '}
+        <TextLink href="/balance-exercises-for-seniors">balance exercises for seniors</TextLink>{' '}
+        gives step-by-step instructions. If you are a physical or occupational therapist, you are
+        welcome to adapt these to the person in front of you.
+      </P>
+
       <H2>How to try it safely</H2>
       <P>
         You can experiment with dual-task walking on your own. A few sensible ground rules make it
@@ -94,6 +149,27 @@ function Content() {
         And a note that matters: dual-task training is a wellness practice, not medical care. If
         you have had recent falls or a condition that affects your balance, talk with your doctor
         about what is right for you.
+      </P>
+
+      <H2>Common questions about dual-task training</H2>
+      <H3>What is an example of a dual-task exercise?</H3>
+      <P>
+        Counting backwards while you walk is a classic one. Your legs have one job and your mind
+        has another, and you practice doing both together.
+      </P>
+      <H3>How often should you do dual-task training?</H3>
+      <P>
+        The studies do not follow one schedule. In a 2016 trial, older adults at high risk of
+        falling trained on a treadmill three times a week for six weeks, and a 2017 trial of
+        older adults living independently ran for 12 weeks. A sensible way to begin is a few
+        minutes during a walk you already take.
+      </P>
+      <H3>Is dual-task training the same as playing brain games?</H3>
+      <P>
+        Not quite. A brain game asks your mind to work on its own, while dual-task training asks
+        it to work as your body is moving too. Our{' '}
+        <TextLink href="/brain-games-for-seniors">brain games for seniors</TextLink> are a good
+        source of thinking tasks you can try sitting down first and then take on a walk.
       </P>
 
       <H2>Where Stridemind fits in</H2>
@@ -116,6 +192,7 @@ function Content() {
           'Khan MJ, et al. A Systematic Review Exploring the Theories Underlying the Improvement of Balance and Reduction in Falls Following Dual-Task Training among Older Adults. International Journal of Environmental Research and Public Health, 2022, 19, 16890.',
           'Khan MJ, et al. Effectiveness of dual-task exercise in improving balance and preventing falls among older adults: systematic review with meta-analysis and meta-regression. European Geriatric Medicine, 2025.',
           'Mirelman A, et al. Addition of a non-immersive virtual reality component to treadmill training to reduce fall risk in older adults (V-TIME): a randomised controlled trial. The Lancet, 2016.',
+          WOLLESEN_2017.reference,
         ]}
       />
     </>
@@ -124,11 +201,11 @@ function Content() {
 
 export const post: BlogPost = {
   slug: 'what-is-dual-task-training',
-  title: 'What Is Dual-Task Training? A Plain-English Guide for Adults 55+',
+  title: 'What Is Dual-Task Training? Dual-Task Exercises to Try',
   description:
-    'Dual-task training means giving your mind a job while you walk. A plain explanation of how it works, why it matters after 55, and how to start.',
+    'What dual-task training is, why it matters after 55, and four simple dual-task exercises you can try safely, on a walk or beside your kitchen counter.',
   datePublished: '2026-07-13',
-  dateModified: '2026-07-13',
-  readingMinutes: 5,
+  dateModified: '2026-12-04',
+  readingMinutes: 7,
   Content,
 };

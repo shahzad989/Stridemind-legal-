@@ -43,6 +43,12 @@ export function H2({ children }: { children: ReactNode }) {
   );
 }
 
+// Sub-headings under an H2, for a post that lists named exercises or questions:
+// a screen reader can jump between them, which bold paragraphs don't allow.
+export function H3({ children }: { children: ReactNode }) {
+  return <h3 className="font-display text-xl text-gray-900 leading-snug mt-8 mb-2">{children}</h3>;
+}
+
 export function UL({ children }: { children: ReactNode }) {
   return <ul className="list-disc pl-6 space-y-2 mb-5 text-lg text-gray-700 leading-relaxed">{children}</ul>;
 }
