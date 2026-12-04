@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { POSTS, sortedPosts } from './posts';
-import { TrailBanner } from '@/components/art/Scenes';
+import { sortedPosts } from './posts';
+import { PostBanner } from '@/components/art/Scenes';
 import { formatPostDate } from './posts/shared';
 
 export const metadata: Metadata = {
@@ -87,7 +87,7 @@ export default function BlogIndexPage() {
                     page it opens match. */}
                 <div className="overflow-hidden">
                   <div className="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
-                    <TrailBanner variant={POSTS.indexOf(post)} uid={post.slug} title="" className="" />
+                    <PostBanner slug={post.slug} decorative className="" />
                   </div>
                 </div>
                 <div className="p-8">

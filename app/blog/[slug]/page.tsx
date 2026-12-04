@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPost, sortedPosts, POSTS } from '../posts';
 import { formatPostDate } from '../posts/shared';
-import { TrailBanner } from '@/components/art/Scenes';
+import { PostBanner } from '@/components/art/Scenes';
 
 // Next 15+ delivers params as a Promise; both consumers below await it.
 interface Props {
@@ -127,12 +127,10 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </header>
 
-        {/* Each post gets the same trail at a different hour (variant = its place
-            in POSTS, so it never changes once published): a picture per article
-            without stock photography. */}
+        {/* Each post has its own drawn scene of what it is about (Scenes.tsx). */}
         <div className="bg-white px-6 pb-10">
           <div className="max-w-3xl mx-auto">
-            <TrailBanner variant={POSTS.indexOf(post)} title="A walker with headphones on a trail through rolling hills" />
+            <PostBanner slug={post.slug} />
           </div>
         </div>
 

@@ -1,48 +1,43 @@
-// Hand-drawn scene illustrations for the content pages' heroes and the blog.
+// Hand-drawn pictures for the content pages' heroes and the blog posts.
 //
-// WHY (owner, 2026-12-03: "add pictures and make the new pages more engaging,
-// change all pages that are pretty unengaging"): every content page opened with
-// the same centred text block on white, then alternating green and white bands of
-// text, so nothing on screen said "walking" or "thinking" before the reader had
-// to read. Each page now opens on one picture that carries its idea: the games
-// floating above a walk, the hand on the counter, the score that may or may not
-// leave the phone, the parent and grown child walking together, the research
-// becoming a path.
+// WHY (owner, 2026-12-03): the content pages opened on centred text only. The
+// first round of drawings fixed that with ONE hills-and-path landscape reused
+// everywhere, and the owner rejected it: "the pictures are basically the same...
+// they should be different and relevant". So every picture here is its own
+// scene, built from what that page is about, with its own setting and viewpoint:
+// a games table seen from above, a kitchen counter, the screen against everyday
+// life, the test room, a kitchen-table talk, a desk at night, a walkway in a gait
+// lab, and one scene per blog post. Rule for new ones: if two pictures could be
+// swapped without anyone noticing, redraw one.
 //
-// WHY SVG, NOT PHOTOS OR AI IMAGES: no licensing, a few kilobytes each, sharp on
-// every screen, and the same walker appears on every page, so the site feels
-// like one place. Stock photos of smiling seniors are exactly the "wellness app"
-// look the audience distrusts. One warm palette (honey, sage, teal, cream) with
-// the brand green as the anchor; flat shapes, no outlines, no gradients beyond a
-// soft sky, so the drawings stay calm.
+// People: active adults, never frail, never with a cane, and never grey or white
+// haired (owner, same day: "dont give him grey hair").
 //
-// The walker is always an adult with grey hair, dressed for a walk, with
-// headphones on outdoor scenes because that is how Stridemind is used. Never
-// frail, never using a cane: the audience is active, and the pictures must say
-// "capable", not "at risk".
+// WHY SVG, NOT PHOTOS OR AI IMAGES: no licensing, a few kilobytes, sharp on any
+// screen, and stock photos of smiling seniors are the "wellness app" look this
+// audience distrusts. One palette (honey, sage, teal, cream, brand green), flat
+// shapes, no outlines.
 //
-// Motion: only the floating cards drift (art-float in globals.css), slowly, and
-// not at all under prefers-reduced-motion.
+// Motion: only floating cards drift (art-float in globals.css), and not at all
+// under prefers-reduced-motion.
 
 import type { ReactNode } from 'react';
 
 export const ART = {
-  sky: '#FBF5E9',
-  skyLow: '#F1F6E8',
+  cream: '#FBF5E9',
   sun: '#F2B544',
   sunHalo: '#FBE3AE',
-  hillFar: '#DDEBD3',
   hillMid: '#BFD9AE',
   hillNear: '#9CC48A',
   path: '#EFE1C3',
-  pathEdge: '#E4D2AC',
   forest: '#166534',
   sage: '#7FB069',
   trunk: '#8A6A4B',
   skin: '#E6B793',
   skinShade: '#D29F7B',
-  hairGrey: '#CFCAC2',
-  hairDark: '#4A3B33',
+  hairBrown: '#5A3E2B',
+  hairBlack: '#2E2622',
+  hairAuburn: '#8A4B2E',
   navy: '#2B3A55',
   navyDark: '#1F2B40',
   shoe: '#3A3A3A',
@@ -55,11 +50,14 @@ export const ART = {
   inkSoft: '#6B7280',
   wall: '#F6EEDF',
   floor: '#D9C3A0',
-  counter: '#C9A27A',
+  wood: '#C9A27A',
+  woodDark: '#A67F58',
   counterTop: '#EDE6DA',
 } as const;
 
 const TEXT_FONT = 'var(--font-sans), system-ui, sans-serif';
+
+// ---------- people ----------
 
 type FigureProps = {
   x: number;
@@ -78,7 +76,6 @@ function Head({ hair, headphones }: { hair: string; headphones?: boolean }) {
       <rect x={-4} y={-131} width={9} height={10} fill={ART.skinShade} />
       <circle cx={2} cy={-141} r={13} fill={ART.skin} />
       <circle cx={15} cy={-139} r={3.2} fill={ART.skin} />
-      {/* hair: cap over the top and back of the head */}
       <path d="M-11 -137 C-14 -152 -2 -159 10 -155 C15 -153 16 -149 14 -147 C8 -148 2 -147 -1 -143 C-3 -139 -5 -135 -7 -131 C-9 -132 -10 -134 -11 -137 Z" fill={hair} />
       {headphones && (
         <>
@@ -90,53 +87,66 @@ function Head({ hair, headphones }: { hair: string; headphones?: boolean }) {
   );
 }
 
-/** A walker mid-stride, facing right, feet at (x, y), about 160 units tall at s=1. */
+const limb = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+
+/** Mid-stride, facing right, feet at (x, y), about 160 units tall at s=1. */
 export function Walker({
   x,
   y,
   s = 1,
   jacket = ART.teal,
   jacketShade = ART.tealDark,
-  hair = ART.hairGrey,
+  hair = ART.hairBrown,
   flip,
   headphones,
 }: FigureProps) {
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      {/* back arm and back leg sit behind the body */}
-      <path d="M-4 -112 L-19 -95 L-24 -78" stroke={jacketShade} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-4 -112 L-19 -95 L-24 -78" stroke={jacketShade} strokeWidth={10} {...limb} />
       <circle cx={-25} cy={-75} r={5} fill={ART.skinShade} />
-      <path d="M-2 -68 L-9 -36 L-20 -6" stroke={ART.navyDark} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-2 -68 L-9 -36 L-20 -6" stroke={ART.navyDark} strokeWidth={13} {...limb} />
       <ellipse cx={-17} cy={-3} rx={11} ry={5} fill={ART.shoe} />
-      <path d="M2 -68 L12 -38 L20 -7" stroke={ART.navy} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2 -68 L12 -38 L20 -7" stroke={ART.navy} strokeWidth={13} {...limb} />
       <ellipse cx={25} cy={-3} rx={11} ry={5} fill={ART.shoe} />
       <rect x={-15} y={-124} width={31} height={62} rx={13} fill={jacket} />
-      <path d="M5 -112 L17 -93 L25 -78" stroke={jacketShade} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 -112 L17 -93 L25 -78" stroke={jacketShade} strokeWidth={10} {...limb} />
       <circle cx={26} cy={-75} r={5} fill={ART.skin} />
       <Head hair={hair} headphones={headphones} />
     </g>
   );
 }
 
-/** Standing on the left leg, right foot lifted behind, both hands forward on a support. */
-function OneLegFigure({ x, y, s = 1, jacket = ART.honey, jacketShade = ART.honeyDark, hair = ART.hairGrey }: FigureProps) {
+/** On the left leg, right foot lifted behind, both hands forward on a support. */
+function OneLegFigure({ x, y, s = 1, jacket = ART.honey, jacketShade = ART.honeyDark, hair = ART.hairBrown }: FigureProps) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-3 -112 L18 -102 L40 -98" stroke={jacketShade} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-3 -112 L18 -102 L40 -98" stroke={jacketShade} strokeWidth={10} {...limb} />
       <circle cx={43} cy={-98} r={5} fill={ART.skinShade} />
-      {/* lifted leg, knee bent, foot behind */}
-      <path d="M-2 -68 L-6 -38 L-30 -44" stroke={ART.navyDark} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-2 -68 L-6 -38 L-30 -44" stroke={ART.navyDark} strokeWidth={13} {...limb} />
       <ellipse cx={-34} cy={-44} rx={6} ry={9} fill={ART.shoe} />
-      {/* standing leg */}
-      <path d="M2 -68 L4 -36 L2 -7" stroke={ART.navy} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2 -68 L4 -36 L2 -7" stroke={ART.navy} strokeWidth={13} {...limb} />
       <ellipse cx={8} cy={-3} rx={11} ry={5} fill={ART.shoe} />
       <rect x={-15} y={-124} width={31} height={62} rx={13} fill={jacket} />
-      <path d="M5 -112 L24 -100 L44 -94" stroke={jacketShade} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 -112 L24 -100 L44 -94" stroke={jacketShade} strokeWidth={10} {...limb} />
       <circle cx={47} cy={-94} r={5} fill={ART.skin} />
       <Head hair={hair} />
     </g>
   );
 }
+
+/** Seated at a table, facing right, waist up; (x, y) is the waist. */
+function SeatedFigure({ x, y, s = 1, jacket = ART.teal, jacketShade = ART.tealDark, hair = ART.hairBrown, flip }: FigureProps) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <rect x={-15} y={-124} width={31} height={66} rx={13} fill={jacket} />
+      <path d="M5 -110 L22 -84 L42 -70" stroke={jacketShade} strokeWidth={10} {...limb} />
+      <circle cx={45} cy={-69} r={5} fill={ART.skin} />
+      <Head hair={hair} />
+    </g>
+  );
+}
+
+// ---------- small things ----------
 
 function Tree({ x, y, s = 1, color = ART.sage }: { x: number; y: number; s?: number; color?: string }) {
   return (
@@ -149,14 +159,51 @@ function Tree({ x, y, s = 1, color = ART.sage }: { x: number; y: number; s?: num
   );
 }
 
-/** White card with a soft shadow; content drawn inside in local coordinates. */
+/** A pair of shoe prints seen from above, toes pointing right. */
+function Prints({ x, y, color = ART.forest, opacity = 0.55, gap = 28 }: { x: number; y: number; color?: string; opacity?: number; gap?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} opacity={opacity} fill={color}>
+      <ellipse cx={6} cy={-gap / 2} rx={10} ry={6.5} />
+      <ellipse cx={-10} cy={-gap / 2} rx={6} ry={5} />
+      <ellipse cx={46} cy={gap / 2} rx={10} ry={6.5} />
+      <ellipse cx={30} cy={gap / 2} rx={6} ry={5} />
+    </g>
+  );
+}
+
+function Mug({ x, y, color = ART.card, steam = true }: { x: number; y: number; color?: string; steam?: boolean }) {
+  // (x, y) = bottom centre of the mug, side view
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M9 -17 a7 7 0 0 1 0 12" stroke={color} strokeWidth={4} fill="none" />
+      <rect x={-11} y={-24} width={22} height={24} rx={5} fill={color} />
+      {steam && (
+        <path d="M-4 -30 c-4 -5 4 -8 0 -14 M5 -30 c-4 -5 4 -8 0 -14" stroke={ART.inkSoft} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.4} />
+      )}
+    </g>
+  );
+}
+
+function Shoe({ x, y, color = ART.teal }: { x: number; y: number; color?: string }) {
+  // walking shoe, side view, (x, y) = heel on the floor
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 0 V-18 C0 -24 8 -26 14 -22 L24 -14 C34 -10 46 -10 50 -4 V0 Z" fill={color} />
+      <rect x={-1} y={-4} width={53} height={6} rx={3} fill={ART.card} />
+      <path d="M16 -18 l6 -4 M20 -14 l6 -4" stroke={ART.card} strokeWidth={2} strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** Card with a soft shadow; content drawn inside in local coordinates. */
 function Card({
   x,
   y,
   w,
   h,
   rotate = 0,
-  float = 0,
+  float,
+  fill = ART.card,
   children,
 }: {
   x: number;
@@ -165,15 +212,19 @@ function Card({
   h: number;
   rotate?: number;
   float?: number;
-  children: ReactNode;
+  fill?: string;
+  children?: ReactNode;
 }) {
+  const body = (
+    <>
+      <rect x={2} y={5} width={w} height={h} rx={12} fill="#000" opacity={0.08} />
+      <rect width={w} height={h} rx={12} fill={fill} />
+      {children}
+    </>
+  );
   return (
     <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <g className="art-float" style={{ animationDelay: `${float}s` }}>
-        <rect x={2} y={5} width={w} height={h} rx={14} fill="#000" opacity={0.07} />
-        <rect width={w} height={h} rx={14} fill={ART.card} />
-        {children}
-      </g>
+      {float === undefined ? body : <g className="art-float" style={{ animationDelay: `${float}s` }}>{body}</g>}
     </g>
   );
 }
@@ -194,28 +245,6 @@ function Label({ x, y, size = 15, weight = 600, color = ART.ink, anchor = 'start
   );
 }
 
-function Landscape({ sunX = 388, sunY = 92, id }: { sunX?: number; sunY?: number; id: string }) {
-  return (
-    <>
-      <defs>
-        <linearGradient id={`sky-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={ART.sky} />
-          <stop offset="1" stopColor={ART.skyLow} />
-        </linearGradient>
-      </defs>
-      <rect width={480} height={400} fill={`url(#sky-${id})`} />
-      <circle cx={sunX} cy={sunY} r={52} fill={ART.sunHalo} opacity={0.7} />
-      <circle cx={sunX} cy={sunY} r={32} fill={ART.sun} />
-      <path d="M0 248 Q110 205 230 236 T480 222 V400 H0 Z" fill={ART.hillFar} />
-      <path d="M0 292 Q140 250 290 284 T480 272 V400 H0 Z" fill={ART.hillMid} />
-      {/* the path narrows toward the horizon */}
-      <path d="M120 400 C190 352 330 336 298 298 C282 278 318 262 352 256 L366 258 C338 266 312 280 326 298 C356 338 262 362 250 400 Z" fill={ART.path} />
-      <path d="M0 352 Q90 330 150 360 L120 400 H0 Z" fill={ART.hillNear} />
-      <path d="M480 340 Q400 330 330 372 L310 400 H480 Z" fill={ART.hillNear} />
-    </>
-  );
-}
-
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   return (
     <svg viewBox="0 0 480 400" role="img" aria-label={title} className="w-full h-auto rounded-[2rem] shadow-xl shadow-green-900/10">
@@ -225,54 +254,100 @@ function Frame({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+// ---------- page scenes ----------
+
+/** Brain games: the games on a kitchen table, seen from above. */
 export function BrainGamesScene() {
   return (
-    <Frame title="An older adult walking a country path with headphones on, while a shopping list, a countdown and letter tiles float above like the games being played">
-      <Landscape id="games" />
-      <Tree x={78} y={300} s={1.1} />
-      <Tree x={420} y={292} s={0.8} color={ART.hillNear} />
-      <Walker x={232} y={372} s={1.05} headphones />
-      <Card x={34} y={40} w={150} h={104} rotate={-5} float={0}>
-        <Label x={16} y={28} size={13} color={ART.inkSoft} weight={600}>The market list</Label>
-        <Label x={16} y={54} size={16}>Apples</Label>
-        <Label x={16} y={76} size={16}>Bread</Label>
-        <Label x={16} y={96} size={16} color={ART.inkSoft}>Cheese…</Label>
-        <path d="M124 48 l5 5 l10 -11 M124 70 l5 5 l10 -11" stroke={ART.forest} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <Frame title="A kitchen table seen from above with the games laid out: a market list on a notepad, letter tiles, a countdown card, coins for making change, a mug of coffee and a pair of headphones">
+      <rect width={480} height={400} fill="#E2B97F" />
+      {[58, 140, 222, 304, 372].map((gy, i) => (
+        <path key={gy} d={`M0 ${gy} C160 ${gy + (i % 2 ? 8 : -8)} 320 ${gy + (i % 2 ? -6 : 6)} 480 ${gy}`} stroke="#CFA265" strokeWidth={3} fill="none" opacity={0.6} />
+      ))}
+      {/* notepad */}
+      <g transform="translate(36 44) rotate(-7)">
+        <rect x={3} y={6} width={170} height={200} rx={6} fill="#000" opacity={0.1} />
+        <rect width={170} height={200} rx={6} fill="#FFFDF6" />
+        <rect width={170} height={20} rx={6} fill={ART.teal} />
+        <line x1={30} y1={20} x2={30} y2={200} stroke="#F2A7A7" strokeWidth={2} />
+        <Label x={40} y={48} size={14} color={ART.inkSoft}>Market list</Label>
+        <Label x={40} y={82} size={18}>Apples</Label>
+        <Label x={40} y={112} size={18}>Bread</Label>
+        <Label x={40} y={142} size={18}>Cheese</Label>
+        <Label x={40} y={172} size={18} color="#B8B3AA">Eggs…</Label>
+        <path d="M128 74 l5 5 l10 -11 M128 104 l5 5 l10 -11" stroke={ART.forest} strokeWidth={3} {...limb} />
+      </g>
+      {/* letter tiles */}
+      {(
+        [
+          ['W', 238, 40, 6],
+          ['O', 294, 54, -5],
+          ['R', 350, 38, 8],
+          ['D', 300, 112, -10],
+        ] as const
+      ).map(([ch, tx, ty, rot]) => (
+        <Card key={ch} x={tx} y={ty} w={48} h={48} rotate={rot} fill="#F8EBCB">
+          <Label x={24} y={33} size={24} weight={700} anchor="middle" color={ART.ink}>{ch}</Label>
+        </Card>
+      ))}
+      {/* pencil */}
+      <g transform="translate(452 54) rotate(108)">
+        <rect x={0} y={-6} width={92} height={12} fill={ART.honey} />
+        <rect x={-12} y={-6} width={12} height={12} rx={3} fill="#E89A9A" />
+        <path d="M92 -6 L110 0 L92 6 Z" fill="#F3D9B1" />
+        <path d="M104 -2 L110 0 L104 2 Z" fill={ART.ink} />
+      </g>
+      {/* countdown card */}
+      <Card x={252} y={182} w={162} h={58} rotate={3} float={0.8}>
+        <Label x={81} y={38} size={21} weight={700} anchor="middle" color={ART.teal}>100 · 97 · 94</Label>
       </Card>
-      <Card x={206} y={30} w={128} h={58} rotate={4} float={1.6}>
-        <Label x={64} y={37} size={20} weight={700} anchor="middle" color={ART.teal}>100 · 97 · 94</Label>
-      </Card>
-      <Card x={196} y={118} w={44} h={44} rotate={-8} float={0.8}>
-        <Label x={22} y={30} size={22} weight={700} anchor="middle" color={ART.honeyDark}>A</Label>
-      </Card>
-      <Card x={250} y={126} w={44} h={44} rotate={3} float={2.2}>
-        <Label x={22} y={30} size={22} weight={700} anchor="middle" color={ART.honeyDark}>B</Label>
-      </Card>
-      <Card x={302} y={114} w={44} h={44} rotate={9} float={1.2}>
-        <Label x={22} y={30} size={22} weight={700} anchor="middle" color={ART.honeyDark}>C</Label>
-      </Card>
+      {/* coins */}
+      {(
+        [
+          [92, 318, '#E9C46A'],
+          [128, 342, '#CFD4DA'],
+          [70, 356, '#CFD4DA'],
+        ] as const
+      ).map(([cx, cy, c]) => (
+        <g key={cx}>
+          <circle cx={cx + 2} cy={cy + 3} r={19} fill="#000" opacity={0.1} />
+          <circle cx={cx} cy={cy} r={19} fill={c} />
+          <circle cx={cx} cy={cy} r={13} fill="none" stroke="#fff" strokeWidth={2} opacity={0.5} />
+        </g>
+      ))}
+      {/* headphones */}
+      <g transform="translate(262 330)">
+        <path d="M-56 4 A56 56 0 0 1 56 4" stroke={ART.navy} strokeWidth={10} fill="none" strokeLinecap="round" />
+        <ellipse cx={-56} cy={16} rx={15} ry={21} fill={ART.navyDark} />
+        <ellipse cx={56} cy={16} rx={15} ry={21} fill={ART.navyDark} />
+      </g>
+      {/* mug from above */}
+      <g transform="translate(424 330)">
+        <rect x={30} y={-9} width={22} height={18} rx={8} fill="#F4F1EA" />
+        <circle r={38} fill="#000" opacity={0.08} cx={2} cy={4} />
+        <circle r={38} fill="#F4F1EA" />
+        <circle r={29} fill="#6B4226" />
+        <ellipse cx={-9} cy={-10} rx={9} ry={5} fill="#8A5A38" />
+      </g>
     </Frame>
   );
 }
 
+/** Balance: one-leg stand at the kitchen counter, counting down in sevens. */
 export function BalanceScene() {
   return (
-    <Frame title="An older adult standing on one leg in a sunny kitchen, both hands resting on the counter, counting down in sevens">
+    <Frame title="An adult standing on one leg in a sunny kitchen, both hands resting on the counter, counting down in sevens">
       <rect width={480} height={400} fill={ART.wall} />
-      {/* window with the morning outside */}
-      <rect x={56} y={58} width={150} height={128} rx={10} fill={ART.skyLow} />
+      <rect x={56} y={58} width={150} height={128} rx={10} fill="#EEF5E6" />
       <circle cx={160} cy={104} r={22} fill={ART.sun} />
       <path d="M56 160 Q110 132 206 150 V186 H56 Z" fill={ART.hillMid} />
       <rect x={56} y={58} width={150} height={128} rx={10} fill="none" stroke={ART.card} strokeWidth={8} />
       <path d="M131 58 V186 M56 122 H206" stroke={ART.card} strokeWidth={6} />
       <rect x={44} y={186} width={174} height={10} rx={4} fill={ART.counterTop} />
-      {/* floor */}
       <rect y={340} width={480} height={60} fill={ART.floor} />
-      {/* counter */}
-      <rect x={286} y={226} width={194} height={114} fill={ART.counter} />
+      <rect x={286} y={226} width={194} height={114} fill={ART.wood} />
       <rect x={278} y={214} width={210} height={16} rx={4} fill={ART.counterTop} />
       <path d="M330 248 H372 M420 248 H462" stroke={ART.trunk} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
-      {/* plant on the counter */}
       <rect x={430} y={186} width={26} height={28} rx={5} fill={ART.honey} />
       <path d="M443 186 C436 166 424 160 418 162 M443 186 C446 164 456 156 464 158 M443 186 V160" stroke={ART.forest} strokeWidth={5} fill="none" strokeLinecap="round" />
       <OneLegFigure x={236} y={342} s={1.18} />
@@ -283,91 +358,89 @@ export function BalanceScene() {
   );
 }
 
+/** Brain training apps: the score on the screen against the things of everyday life. */
 export function TransferScene() {
   return (
-    <Frame title="A phone showing a game score on the left, and on the right a walker on a real path, with a question of whether the gains on the screen carry over">
-      <Landscape id="transfer" sunX={410} sunY={80} />
-      <Tree x={440} y={300} s={0.9} />
-      <Walker x={300} y={368} s={1} headphones />
-      {/* the phone */}
-      <g transform="translate(34 56) rotate(-6)">
-        <rect x={3} y={8} width={150} height={270} rx={26} fill="#000" opacity={0.08} />
-        <rect width={150} height={270} rx={26} fill={ART.navyDark} />
-        <rect x={10} y={14} width={130} height={242} rx={18} fill="#334766" />
-        <Label x={75} y={50} size={13} anchor="middle" color="#AFC0DA" weight={600}>Level 12</Label>
-        <Label x={75} y={82} size={28} anchor="middle" color={ART.card} weight={700}>9,840</Label>
+    <Frame title="Two halves: on the left a phone showing a game score, on the right everyday life, a shopping basket, house keys and a calendar, with a dotted bridge and a question mark between them">
+      <rect width={240} height={400} fill={ART.navy} />
+      <rect x={240} width={240} height={400} fill={ART.cream} />
+      <Label x={120} y={42} size={14} anchor="middle" color="#AFC0DA">On the screen</Label>
+      <Label x={360} y={42} size={14} anchor="middle" color={ART.inkSoft}>In everyday life</Label>
+      {/* phone */}
+      <g transform="translate(52 74)">
+        <rect width={136} height={252} rx={24} fill={ART.navyDark} />
+        <rect x={9} y={12} width={118} height={228} rx={16} fill="#3D5275" />
+        <Label x={68} y={48} size={13} anchor="middle" color="#AFC0DA">Level 12</Label>
+        <Label x={68} y={80} size={27} anchor="middle" color={ART.card} weight={700}>9,840</Label>
         {[0, 1, 2].map((r) =>
           [0, 1, 2].map((c) => (
-            <rect
-              key={`${r}-${c}`}
-              x={24 + c * 36}
-              y={104 + r * 36}
-              width={28}
-              height={28}
-              rx={7}
-              fill={(r + c) % 3 === 0 ? ART.honey : (r + c) % 3 === 1 ? ART.teal : '#5A6E8F'}
-            />
+            <rect key={`${r}${c}`} x={22 + c * 32} y={100 + r * 32} width={26} height={26} rx={7} fill={(r + c) % 3 === 0 ? ART.honey : (r + c) % 3 === 1 ? ART.teal : '#5A6E8F'} />
           )),
         )}
+        <rect x={34} y={208} width={68} height={10} rx={5} fill="#5A6E8F" />
       </g>
-      {/* does it travel? */}
-      <path d="M190 190 C222 168 248 172 268 196" stroke={ART.inkSoft} strokeWidth={3} strokeDasharray="2 9" fill="none" strokeLinecap="round" />
-      <Card x={206} y={122} w={50} h={50} rotate={6} float={1}>
-        <Label x={25} y={35} size={28} weight={700} anchor="middle" color={ART.forest}>?</Label>
+      {/* basket */}
+      <g transform="translate(372 196)">
+        <path d="M-40 -34 C-40 -80 40 -80 40 -34" stroke={ART.honeyDark} strokeWidth={6} fill="none" />
+        <ellipse cx={-14} cy={-40} rx={22} ry={13} fill="#D9A15B" />
+        <circle cx={14} cy={-38} r={12} fill="#D9534F" />
+        <circle cx={30} cy={-42} r={11} fill={ART.sage} />
+        <path d="M-52 -36 H52 L42 10 H-42 Z" fill={ART.honey} />
+        <path d="M-46 -20 H46 M-44 -4 H44" stroke={ART.honeyDark} strokeWidth={3} />
+      </g>
+      {/* keys */}
+      <g transform="translate(296 290) rotate(-20)">
+        <circle r={14} fill="none" stroke={ART.inkSoft} strokeWidth={4} />
+        <rect x={10} y={-4} width={44} height={9} rx={4} fill="#C9B26B" />
+        <path d="M44 5 v8 M50 5 v6" stroke="#C9B26B" strokeWidth={4} />
+        <rect x={-6} y={10} width={9} height={40} rx={4} fill={ART.inkSoft} />
+      </g>
+      {/* calendar */}
+      <g transform="translate(382 252) rotate(5)">
+        <rect x={2} y={4} width={76} height={80} rx={8} fill="#000" opacity={0.08} />
+        <rect width={76} height={80} rx={8} fill={ART.card} />
+        <rect width={76} height={20} rx={8} fill={ART.teal} />
+        {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect key={`${r}${c}`} x={9 + c * 16} y={30 + r * 16} width={10} height={10} rx={2} fill={r === 1 && c === 2 ? ART.forest : '#E5E7EB'} />))}
+      </g>
+      {/* does it carry over? */}
+      <path d="M176 150 C214 92 268 92 312 128" stroke={ART.honey} strokeWidth={4} strokeDasharray="2 10" fill="none" strokeLinecap="round" />
+      <Card x={218} y={74} w={46} h={46} rotate={6} float={1}>
+        <Label x={23} y={33} size={27} weight={700} anchor="middle" color={ART.forest}>?</Label>
       </Card>
     </Frame>
   );
 }
 
+/** Fall risk: the Timed Up and Go laid out in a room, someone walking the line. */
 export function FallRiskScene() {
   return (
-    <Frame title="A chair, a ten-foot line on the floor marked with footsteps, a turning cone and a stopwatch: the Timed Up and Go test laid out in a room">
+    <Frame title="The Timed Up and Go test in a room: a chair, someone walking along a ten-foot line toward a turning cone, and a stopwatch">
       <rect width={480} height={400} fill={ART.wall} />
       <rect y={300} width={480} height={100} fill={ART.floor} />
-      {/* chair with arms */}
-      <g transform="translate(48 300)">
+      <g transform="translate(36 300)">
         <rect x={0} y={-150} width={14} height={150} rx={4} fill={ART.trunk} />
-        <rect x={0} y={-64} width={86} height={14} rx={4} fill={ART.trunk} />
         <rect x={72} y={-64} width={12} height={64} rx={4} fill={ART.trunk} />
         <rect x={0} y={-150} width={14} height={90} rx={6} fill={ART.honeyDark} />
         <rect x={4} y={-74} width={82} height={14} rx={6} fill={ART.honey} />
         <rect x={0} y={-100} width={78} height={10} rx={5} fill={ART.trunk} />
       </g>
-      {/* the walking line and footprints */}
-      <path d="M140 342 H408" stroke={ART.card} strokeWidth={4} strokeDasharray="10 10" strokeLinecap="round" />
-      {[170, 222, 274, 326].map((fx, i) => (
-        <g key={fx} transform={`translate(${fx} ${i % 2 === 0 ? 326 : 358})`} opacity={0.5}>
-          {/* a shoe print seen from above, toes to the right */}
-          <ellipse cx={6} cy={0} rx={10} ry={6.5} fill={ART.forest} />
-          <ellipse cx={-10} cy={0} rx={6} ry={5} fill={ART.forest} />
-        </g>
-      ))}
-      {/* turning cone */}
+      <path d="M134 342 H408" stroke={ART.card} strokeWidth={4} strokeDasharray="10 10" strokeLinecap="round" />
+      <Prints x={156} y={342} opacity={0.4} />
+      <Walker x={276} y={346} s={0.95} jacket={ART.sage} jacketShade="#5E9150" hair={ART.hairBlack} />
       <path d="M420 346 L436 300 L452 346 Z" fill={ART.honey} />
       <rect x={426} y={318} width={20} height={7} fill={ART.card} />
       <rect x={412} y={344} width={48} height={7} rx={3} fill={ART.honeyDark} />
-      <Label x={274} y={384} size={14} anchor="middle" color={ART.inkSoft} weight={600}>about 10 feet</Label>
-      {/* stopwatch */}
-      <g transform="translate(330 140)">
+      <Label x={272} y={384} size={14} anchor="middle" color={ART.inkSoft}>about 10 feet</Label>
+      <g transform="translate(380 112)">
         <g className="art-float" style={{ animationDelay: '0.6s' }}>
-          <rect x={-10} y={-82} width={20} height={16} rx={4} fill={ART.teal} />
-          <circle r={68} fill="#000" opacity={0.06} cx={3} cy={6} />
-          <circle r={68} fill={ART.teal} />
-          <circle r={56} fill={ART.card} />
+          <rect x={-9} y={-72} width={18} height={14} rx={4} fill={ART.teal} />
+          <circle r={60} fill="#000" opacity={0.06} cx={3} cy={6} />
+          <circle r={60} fill={ART.teal} />
+          <circle r={49} fill={ART.card} />
           {Array.from({ length: 12 }).map((_, i) => (
-            <line
-              key={i}
-              x1={0}
-              y1={-48}
-              x2={0}
-              y2={i % 3 === 0 ? -40 : -44}
-              stroke={ART.inkSoft}
-              strokeWidth={i % 3 === 0 ? 3 : 2}
-              strokeLinecap="round"
-              transform={`rotate(${i * 30})`}
-            />
+            <line key={i} x1={0} y1={-42} x2={0} y2={i % 3 === 0 ? -34 : -38} stroke={ART.inkSoft} strokeWidth={i % 3 === 0 ? 3 : 2} strokeLinecap="round" transform={`rotate(${i * 30})`} />
           ))}
-          <line x1={0} y1={0} x2={22} y2={-30} stroke={ART.honeyDark} strokeWidth={4} strokeLinecap="round" />
+          <line x1={0} y1={0} x2={20} y2={-26} stroke={ART.honeyDark} strokeWidth={4} strokeLinecap="round" />
           <circle r={5} fill={ART.ink} />
         </g>
       </g>
@@ -375,119 +448,344 @@ export function FallRiskScene() {
   );
 }
 
+/** For families: a talk over tea at the kitchen table, walking shoes waiting by the wall. */
 export function FamilyScene() {
   return (
-    <Frame title="An older parent and their grown child walking side by side along a path on a sunny morning">
-      <Landscape id="family" sunX={96} sunY={96} />
-      <Tree x={410} y={290} s={1.15} />
-      <Tree x={40} y={318} s={0.85} color={ART.hillNear} />
-      <Walker x={208} y={374} s={1.04} jacket={ART.honey} jacketShade={ART.honeyDark} headphones />
-      <Walker x={286} y={366} s={1.1} jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairDark} />
+    <Frame title="A parent and their grown child talking over cups of tea at the kitchen table in the evening, a pair of headphones between them and walking shoes waiting by the wall">
+      <rect width={480} height={400} fill="#F3E6D3" />
+      <rect y={330} width={480} height={70} fill={ART.floor} />
+      {/* evening window */}
+      <rect x={366} y={64} width={96} height={118} rx={8} fill="#F5C9A0" />
+      <circle cx={414} cy={150} r={20} fill="#EE9A4A" />
+      <path d="M366 160 Q410 142 462 156 V182 H366 Z" fill="#C7CF9F" />
+      <rect x={366} y={64} width={96} height={118} rx={8} fill="none" stroke={ART.card} strokeWidth={7} />
+      <path d="M414 64 V182" stroke={ART.card} strokeWidth={5} />
+      {/* hanging lamp */}
+      <line x1={232} y1={0} x2={232} y2={86} stroke={ART.ink} strokeWidth={3} />
+      <circle cx={232} cy={118} r={70} fill="#FCE9B8" opacity={0.45} />
+      <path d="M204 112 L214 86 H250 L260 112 Z" fill={ART.honey} />
+      {/* chairs and legs, then people, then the table in front of them */}
+      <rect x={104} y={214} width={10} height={116} rx={4} fill={ART.woodDark} />
+      <rect x={104} y={284} width={62} height={9} rx={4} fill={ART.woodDark} />
+      <rect x={156} y={290} width={8} height={40} fill={ART.woodDark} />
+      <rect x={356} y={214} width={10} height={116} rx={4} fill={ART.woodDark} />
+      <rect x={302} y={284} width={64} height={9} rx={4} fill={ART.woodDark} />
+      <rect x={304} y={290} width={8} height={40} fill={ART.woodDark} />
+      <path d="M140 280 L182 286 L184 326" stroke={ART.navy} strokeWidth={13} {...limb} />
+      <ellipse cx={192} cy={328} rx={11} ry={5} fill={ART.shoe} />
+      <path d="M326 280 L284 286 L282 326" stroke={ART.navy} strokeWidth={13} {...limb} />
+      <ellipse cx={274} cy={328} rx={11} ry={5} fill={ART.shoe} />
+      <SeatedFigure x={140} y={334} s={1} jacket={ART.honey} jacketShade={ART.honeyDark} hair={ART.hairAuburn} />
+      <SeatedFigure x={326} y={334} s={1.05} flip jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairBlack} />
+      <rect x={96} y={266} width={276} height={14} rx={5} fill={ART.woodDark} />
+      <rect x={116} y={280} width={12} height={50} fill={ART.woodDark} />
+      <rect x={340} y={280} width={12} height={50} fill={ART.woodDark} />
+      <Mug x={200} y={266} />
+      <Mug x={272} y={266} color="#DDEBD3" />
+      <path d="M224 266 A12 12 0 0 1 248 266" stroke={ART.navy} strokeWidth={4} fill="none" />
+      <ellipse cx={224} cy={263} rx={4} ry={5} fill={ART.navyDark} />
+      <ellipse cx={248} cy={263} rx={4} ry={5} fill={ART.navyDark} />
+      <Shoe x={392} y={340} />
+      <Shoe x={418} y={346} color={ART.tealDark} />
     </Frame>
   );
 }
 
+/** About: one person's desk at night, papers, a lamp and the app taking shape. */
 export function StoryScene() {
   return (
-    <Frame title="An open notebook whose pages turn into a path winding into the hills, with a walker heading out along it">
-      <Landscape id="story" />
-      <Tree x={70} y={292} s={0.95} />
-      <Walker x={330} y={292} s={0.62} headphones />
-      {/* the notebook the path comes out of */}
-      <g transform="translate(240 392)">
-        <path d="M-200 0 L-186 -78 C-130 -92 -60 -86 0 -64 C60 -86 130 -92 186 -78 L200 0 Z" fill="#000" opacity={0.06} />
-        <path d="M-196 -6 L-182 -84 C-128 -96 -58 -90 0 -70 L0 -6 C-60 -24 -130 -24 -196 -6 Z" fill={ART.card} />
-        <path d="M196 -6 L182 -84 C128 -96 58 -90 0 -70 L0 -6 C60 -24 130 -24 196 -6 Z" fill="#FAF7F1" />
-        {[-58, -46, -34].map((ly) => (
-          <path key={ly} d={`M-160 ${ly + 4} C-110 ${ly - 6} -60 ${ly - 4} -24 ${ly + 6}`} stroke={ART.pathEdge} strokeWidth={3} fill="none" strokeLinecap="round" />
-        ))}
-        {[-58, -46, -34].map((ly) => (
-          <path key={`r${ly}`} d={`M24 ${ly + 6} C60 ${ly - 4} 110 ${ly - 6} 160 ${ly + 4}`} stroke={ART.pathEdge} strokeWidth={3} fill="none" strokeLinecap="round" />
-        ))}
-        <path d="M0 -70 V-6" stroke={ART.pathEdge} strokeWidth={2} />
+    <Frame title="A desk at night under a lamp: a stack of research journals, notes pinned to the wall, a mug, and a laptop showing the first screen of the app">
+      <rect width={480} height={400} fill="#26344D" />
+      <rect x={320} y={50} width={128} height={118} rx={8} fill="#18233A" />
+      <circle cx={400} cy={92} r={16} fill="#F4EBD0" />
+      <circle cx={407} cy={87} r={14} fill="#18233A" />
+      {[[340, 70], [362, 132], [428, 140], [346, 112], [432, 64]].map(([sx, sy]) => (
+        <circle key={`${sx}${sy}`} cx={sx} cy={sy} r={2} fill="#F4EBD0" />
+      ))}
+      <rect x={320} y={50} width={128} height={118} rx={8} fill="none" stroke="#3A4A66" strokeWidth={6} />
+      {/* notes on the wall */}
+      <Card x={40} y={60} w={58} h={58} rotate={-5} fill="#F5D98B">
+        <path d="M10 20 H46 M10 32 H40 M10 44 H34" stroke={ART.honeyDark} strokeWidth={3} strokeLinecap="round" />
+      </Card>
+      <Card x={110} y={84} w={58} h={58} rotate={4} fill="#CFE3C2">
+        <path d="M10 20 H46 M10 32 H44 M10 44 H30" stroke={ART.forest} strokeWidth={3} strokeLinecap="round" opacity={0.6} />
+      </Card>
+      {/* lamp light, then the desk */}
+      <path d="M146 194 L182 178 L330 292 H96 Z" fill="#FCE9B8" opacity={0.2} />
+      <rect x={0} y={292} width={480} height={108} fill="#5C4431" />
+      <rect x={0} y={284} width={480} height={14} fill={ART.trunk} />
+      <ellipse cx={74} cy={285} rx={26} ry={6} fill={ART.ink} />
+      <path d="M74 284 L104 204 L148 168" stroke={ART.ink} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {/* shade, opening toward the desk */}
+      <g transform="translate(160 178) rotate(-28)">
+        <path d="M-14 -16 H14 L26 12 H-26 Z" fill={ART.honey} />
       </g>
+      {/* laptop with the app's walk ring */}
+      <rect x={188} y={194} width={128} height={86} rx={8} fill={ART.navyDark} />
+      <rect x={195} y={201} width={114} height={72} rx={4} fill="#07101E" />
+      <circle cx={252} cy={237} r={22} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={5} />
+      <circle cx={252} cy={237} r={22} fill="none" stroke="#8FC27E" strokeWidth={5} strokeDasharray="138" strokeDashoffset="50" strokeLinecap="round" transform="rotate(-90 252 237)" />
+      <path d="M176 280 H328 L320 290 H184 Z" fill="#3A4A66" />
+      {/* journals */}
+      <rect x={350} y={262} width={100} height={22} rx={3} fill={ART.teal} />
+      <rect x={358} y={242} width={88} height={20} rx={3} fill={ART.honey} />
+      <rect x={346} y={224} width={96} height={18} rx={3} fill={ART.sage} />
+      <rect x={366} y={204} width={84} height={20} rx={3} fill="#E9E2D2" />
+      <Mug x={150} y={286} color="#DDEBD3" />
     </Frame>
   );
 }
 
+/** Science: a walkway in a gait lab, footsteps measured while the mind counts. */
 export function ResearchScene() {
   return (
-    <Frame title="A walker on a path with headphones, below a stack of research papers and a magnifying glass looking at a rising chart">
-      <Landscape id="research" sunX={66} sunY={218} />
-      <Tree x={430} y={296} s={0.9} />
-      <Walker x={250} y={372} s={1} headphones />
-      <Card x={250} y={34} w={170} h={128} rotate={5} float={0.4}>
-        <rect x={16} y={18} width={92} height={8} rx={4} fill={ART.inkSoft} opacity={0.5} />
-        <rect x={16} y={34} width={130} height={6} rx={3} fill={ART.inkSoft} opacity={0.25} />
+    <Frame title="A measured walkway seen from above with footsteps along it, a thought bubble counting down in sevens, and a small chart: walking studied while thinking">
+      <rect width={480} height={400} fill="#1E3346" />
+      <rect x={24} y={244} width={432} height={104} rx={12} fill="#2F4F66" />
+      {Array.from({ length: 15 }).map((_, i) => (
+        <line key={i} x1={44 + i * 28} y1={244} x2={44 + i * 28} y2={i % 5 === 0 ? 262 : 254} stroke="#7FA3BD" strokeWidth={2} />
+      ))}
+      {[60, 160, 260, 360].map((px, i) => (
+        <Prints key={px} x={px} y={300} color="#8FC27E" opacity={0.9 - i * 0.15} gap={34} />
+      ))}
+      <Label x={240} y={378} size={13} anchor="middle" color="#7FA3BD">each step, measured</Label>
+      <Card x={40} y={64} w={196} h={68} float={0}>
+        <Label x={98} y={44} size={24} weight={700} anchor="middle" color={ART.teal}>100 · 93 · 86</Label>
+      </Card>
+      <circle cx={96} cy={160} r={10} fill={ART.card} />
+      <circle cx={84} cy={188} r={6} fill={ART.card} />
+      <Card x={290} y={48} w={154} h={142} rotate={4} float={1.2}>
+        <path d="M22 116 H136 M22 116 V24" stroke={ART.inkSoft} strokeWidth={2} opacity={0.6} />
         {[0, 1, 2, 3].map((b) => (
-          <rect key={b} x={26 + b * 32} y={108 - (b + 1) * 13} width={20} height={(b + 1) * 13} rx={4} fill={b === 3 ? ART.forest : ART.sage} />
+          <rect key={b} x={34 + b * 26} y={110 - (b + 1) * 18} width={16} height={(b + 1) * 18} rx={3} fill={b === 3 ? ART.forest : ART.sage} />
         ))}
       </Card>
-      <Card x={60} y={60} w={140} h={96} rotate={-6} float={1.4}>
-        <rect x={16} y={20} width={84} height={8} rx={4} fill={ART.inkSoft} opacity={0.5} />
-        {[38, 52, 66].map((ly) => (
-          <rect key={ly} x={16} y={ly} width={108} height={6} rx={3} fill={ART.inkSoft} opacity={0.25} />
-        ))}
-        <rect x={16} y={80} width={60} height={6} rx={3} fill={ART.inkSoft} opacity={0.25} />
-      </Card>
-      <g transform="translate(372 150) rotate(-35)">
-        <circle r={30} fill={ART.card} opacity={0.35} />
-        <circle r={30} fill="none" stroke={ART.honeyDark} strokeWidth={8} />
-        <rect x={-6} y={32} width={12} height={46} rx={6} fill={ART.honeyDark} />
-      </g>
     </Frame>
   );
 }
 
+// ---------- blog banners: one scene per post ----------
+
+function AudiobookBanner() {
+  // the audiobook pauses for a short task, then carries on
+  const bars = Array.from({ length: 64 }, (_, i) => 18 + Math.round(Math.abs(Math.sin(i * 1.7) * 38 + Math.sin(i * 0.6) * 22)));
+  return (
+    <>
+      <rect width={1200} height={300} fill={ART.cream} />
+      <g transform="translate(150 140)">
+        <path d="M-74 20 A74 74 0 0 1 74 20" stroke={ART.navy} strokeWidth={16} fill="none" strokeLinecap="round" />
+        <rect x={-96} y={6} width={40} height={74} rx={18} fill={ART.teal} />
+        <rect x={56} y={6} width={40} height={74} rx={18} fill={ART.teal} />
+      </g>
+      {bars.map((h, i) => {
+        const bx = 300 + i * 12;
+        if ((bx > 560 && bx < 820) || bx > 960) return null;
+        return <rect key={i} x={bx} y={150 - h / 2} width={6} height={h} rx={3} fill={ART.hillMid} />;
+      })}
+      <Card x={580} y={108} w={220} h={84} float={0.5}>
+        <Label x={110} y={36} size={14} anchor="middle" color={ART.inkSoft}>The story pauses</Label>
+        <Label x={110} y={64} size={20} weight={700} anchor="middle" color={ART.teal}>Name three rivers.</Label>
+      </Card>
+      <g transform="translate(1080 170)">
+        <path d="M-90 30 L-84 -50 C-50 -58 -20 -54 0 -40 L0 40 C-24 28 -56 26 -90 30 Z" fill={ART.card} />
+        <path d="M90 30 L84 -50 C50 -58 20 -54 0 -40 L0 40 C24 28 56 26 90 30 Z" fill="#F4EEE1" />
+        <path d="M-70 -26 C-48 -32 -26 -30 -12 -22 M-70 -8 C-48 -14 -26 -12 -12 -4 M12 -22 C26 -30 48 -32 70 -26 M12 -4 C26 -12 48 -14 70 -8" stroke="#D8CCB4" strokeWidth={3} fill="none" strokeLinecap="round" />
+      </g>
+    </>
+  );
+}
+
+function StreetBanner() {
+  // why falls happen: stepping toward a crossing while a phone rings
+  return (
+    <>
+      <rect width={1200} height={300} fill="#EAF3F6" />
+      <rect x={0} y={60} width={150} height={170} fill="#D9E4E8" />
+      <rect x={170} y={100} width={120} height={130} fill="#CFDDE2" />
+      {[0, 1, 2].map((r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={22 + c * 60} y={86 + r * 46} width={34} height={28} rx={3} fill="#F4F8FA" />))}
+      <Tree x={380} y={226} s={1.1} />
+      <rect y={226} width={760} height={74} fill="#D9D4CA" />
+      <rect x={740} y={222} width={24} height={78} fill="#C3BDB1" />
+      <rect x={764} y={236} width={436} height={64} fill="#5C6470" />
+      {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={800 + i * 62} y={252} width={36} height={40} fill="#F4F4F2" opacity={0.9} />)}
+      <rect x={720} y={70} width={8} height={160} fill={ART.ink} />
+      <rect x={700} y={60} width={48} height={60} rx={8} fill={ART.ink} />
+      <circle cx={724} cy={90} r={14} fill="#F08A4B" />
+      <Walker x={640} y={276} s={1.05} jacket={ART.honey} jacketShade={ART.honeyDark} hair={ART.hairBrown} />
+      <Card x={474} y={38} w={150} h={76} rotate={-4} float={0.3}>
+        <rect x={20} y={16} width={26} height={44} rx={6} fill={ART.navy} />
+        <path d="M54 22 q8 16 0 32 M64 16 q12 22 0 44" stroke={ART.honey} strokeWidth={3} fill="none" strokeLinecap="round" />
+        <Label x={86} y={46} size={18} weight={700} color={ART.ink}>Ring!</Label>
+      </Card>
+      <path d="M300 268 l10 -6 l2 10 Z M520 286 l9 -7 l3 10 Z" fill={ART.honeyDark} opacity={0.6} />
+    </>
+  );
+}
+
+function FridgeBanner() {
+  // helping a parent: a walk planned together, on the fridge door
+  return (
+    <>
+      <rect width={1200} height={300} fill="#F3E6D3" />
+      <rect y={270} width={1200} height={30} fill={ART.floor} />
+      <rect x={300} y={-20} width={280} height={290} rx={18} fill="#FAFAF7" />
+      <rect x={300} y={120} width={280} height={4} fill="#E4E2DC" />
+      <rect x={548} y={30} width={10} height={70} rx={5} fill="#D4D1C9" />
+      <rect x={548} y={150} width={10} height={70} rx={5} fill="#D4D1C9" />
+      <Card x={330} y={34} w={190} h={74} rotate={-3} fill="#FFF7DC">
+        <circle cx={95} cy={4} r={7} fill="#D9534F" />
+        <Label x={95} y={36} size={17} weight={700} anchor="middle" color={ART.ink}>Walk together</Label>
+        <Label x={95} y={58} size={14} anchor="middle" color={ART.inkSoft}>Tuesday, 10 am</Label>
+      </Card>
+      <Card x={348} y={146} w={88} h={100} rotate={5}>
+        <rect x={8} y={8} width={72} height={64} rx={4} fill="#DDEBD3" />
+        <circle cx={58} cy={26} r={8} fill={ART.sun} />
+        <path d="M8 60 Q40 40 80 56 V72 H8 Z" fill={ART.hillNear} />
+        <circle cx={44} cy={4} r={6} fill={ART.teal} />
+      </Card>
+      <Card x={462} y={160} w={76} h={60} rotate={-6} fill="#CFE3C2">
+        <path d="M14 22 H62 M14 34 H54 M14 46 H40" stroke={ART.forest} strokeWidth={3} strokeLinecap="round" opacity={0.6} />
+      </Card>
+      <g transform="translate(700 56)">
+        <rect x={3} y={5} width={170} height={170} rx={10} fill="#000" opacity={0.07} />
+        <rect width={170} height={170} rx={10} fill={ART.card} />
+        <rect width={170} height={36} rx={10} fill={ART.teal} />
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2, 3, 4, 5, 6].map((c) => (
+            <rect key={`${r}${c}`} x={12 + c * 22} y={50 + r * 28} width={14} height={14} rx={3} fill={(r === 1 && c === 1) || (r === 2 && c === 4) ? ART.forest : '#E5E7EB'} />
+          )),
+        )}
+      </g>
+      <Shoe x={960} y={272} />
+      <Shoe x={1010} y={276} color={ART.honey} />
+      <path d="M140 270 V196" stroke={ART.forest} strokeWidth={5} fill="none" />
+      <rect x={110} y={240} width={60} height={34} rx={6} fill={ART.honey} />
+      <path d="M140 222 C120 206 108 190 114 176 M140 208 C160 194 172 180 168 168" stroke={ART.forest} strokeWidth={5} fill="none" strokeLinecap="round" />
+    </>
+  );
+}
+
+function BalanceAloneBanner() {
+  // balance practised standing still indoors, versus balance needed on a walk
+  return (
+    <>
+      <rect width={600} height={300} fill={ART.wall} />
+      <rect y={262} width={600} height={38} fill={ART.floor} />
+      <rect x={346} y={178} width={254} height={84} fill={ART.wood} />
+      <rect x={338} y={168} width={262} height={14} rx={4} fill={ART.counterTop} />
+      <OneLegFigure x={300} y={264} s={0.95} jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairAuburn} />
+      <rect x={600} width={600} height={300} fill="#EEF5E6" />
+      <path d="M600 200 Q760 160 920 190 T1200 180 V300 H600 Z" fill={ART.hillMid} />
+      <path d="M600 262 C760 246 960 258 1200 250 V300 H600 Z" fill={ART.path} />
+      <Tree x={1110} y={210} s={1.1} />
+      <Walker x={860} y={280} s={1} jacket={ART.honey} jacketShade={ART.honeyDark} hair={ART.hairBlack} headphones />
+      <Card x={920} y={40} w={150} h={58} float={0.4}>
+        <Label x={75} y={38} size={21} weight={700} anchor="middle" color={ART.teal}>93 · 86</Label>
+      </Card>
+      <circle cx={912} cy={112} r={8} fill={ART.card} />
+      <circle cx={898} cy={130} r={5} fill={ART.card} />
+      <rect x={596} width={8} height={300} fill={ART.card} />
+    </>
+  );
+}
+
+function DualTaskBanner() {
+  // two lanes, thinking and stepping, joining in one walker
+  return (
+    <>
+      <rect width={1200} height={300} fill={ART.cream} />
+      {(
+        [
+          ['apples', 120, 48],
+          ['bread', 300, 66],
+          ['cheese', 470, 44],
+        ] as const
+      ).map(([w, cx, cy], i) => (
+        <Card key={w} x={cx} y={cy} w={130} h={50} rotate={i % 2 ? 3 : -3} float={i * 0.7}>
+          <Label x={65} y={33} size={19} weight={700} anchor="middle" color={ART.teal}>{w}</Label>
+        </Card>
+      ))}
+      {[120, 240, 360, 480, 600].map((px, i) => (
+        <Prints key={px} x={px} y={232} opacity={0.3 + i * 0.1} gap={30} />
+      ))}
+      <path d="M640 92 C760 92 800 120 850 150" stroke={ART.teal} strokeWidth={3} strokeDasharray="2 10" fill="none" strokeLinecap="round" />
+      <path d="M700 232 C780 232 810 210 850 190" stroke={ART.forest} strokeWidth={3} strokeDasharray="2 10" fill="none" strokeLinecap="round" />
+      <Walker x={930} y={286} s={1.12} jacket={ART.forest} jacketShade="#11492A" hair={ART.hairBrown} headphones />
+      <Tree x={1110} y={250} s={1.2} />
+    </>
+  );
+}
+
+function OffScreenBanner() {
+  // the phone left face down on a bench, footprints heading off on a walk
+  return (
+    <>
+      <rect width={1200} height={300} fill="#E9F2EC" />
+      <path d="M0 210 Q300 180 600 205 T1200 196 V300 H0 Z" fill={ART.hillMid} />
+      <Tree x={60} y={214} s={1.3} />
+      <Tree x={1000} y={206} s={1.2} />
+      <Tree x={1120} y={214} s={1.45} color={ART.hillNear} />
+      <rect x={430} y={60} width={8} height={170} fill={ART.ink} />
+      <path d="M418 60 H450 L444 44 H424 Z" fill={ART.ink} />
+      <circle cx={434} cy={70} r={8} fill={ART.sunHalo} />
+      <rect x={130} y={196} width={230} height={14} rx={5} fill={ART.woodDark} />
+      <rect x={130} y={150} width={230} height={12} rx={5} fill={ART.woodDark} />
+      <rect x={130} y={168} width={230} height={12} rx={5} fill={ART.woodDark} />
+      <rect x={146} y={210} width={10} height={44} fill={ART.ink} />
+      <rect x={334} y={210} width={10} height={44} fill={ART.ink} />
+      <rect x={220} y={188} width={60} height={10} rx={4} fill={ART.navyDark} />
+      {[420, 530, 640, 750].map((px, i) => (
+        <Prints key={px} x={px} y={262} opacity={0.25 + i * 0.1} gap={20} />
+      ))}
+      <Walker x={880} y={272} s={1.05} jacket={ART.teal} jacketShade={ART.tealDark} hair={ART.hairAuburn} headphones />
+    </>
+  );
+}
+
+const POST_BANNERS: Record<string, { title: string; Scene: () => React.JSX.Element }> = {
+  'why-not-just-an-audiobook': {
+    title: 'Headphones and an open book, with the audiobook paused for a short spoken task: name three rivers',
+    Scene: AudiobookBanner,
+  },
+  'why-do-older-adults-fall': {
+    title: 'Someone walking toward a crossing while a phone rings and pulls their attention away',
+    Scene: StreetBanner,
+  },
+  'help-a-parent-lower-fall-risk': {
+    title: 'A fridge door with a note saying walk together on Tuesday at 10 am, a calendar with walk days marked, and walking shoes by the wall',
+    Scene: FridgeBanner,
+  },
+  'why-balance-training-alone-isnt-enough': {
+    title: 'Two halves: balance practised standing still at a kitchen counter, and balance needed on a walk while counting down',
+    Scene: BalanceAloneBanner,
+  },
+  'what-is-dual-task-training': {
+    title: 'Two lanes, words to remember above and footsteps below, joining in one person walking',
+    Scene: DualTaskBanner,
+  },
+  'brain-training-off-the-screen': {
+    title: 'A phone left face down on a park bench, with footsteps leading away to someone out on a walk',
+    Scene: OffScreenBanner,
+  },
+};
+
 /**
- * Wide strip for blog posts: the same landscape at a different hour per post, so
- * each article has its own picture without stock photos. `variant` picks the hour.
+ * The picture for one blog post. `decorative` hides it from screen readers (the
+ * blog index cards, where the post title sits right below). An unknown slug gets
+ * nothing rather than a generic picture, so a new post is noticed and drawn.
  */
-export function TrailBanner({
-  variant = 0,
-  title,
-  uid,
-  className = 'rounded-3xl',
-}: {
-  variant?: number;
-  /** Empty title = decorative (hidden from screen readers), as on the blog cards. */
-  title: string;
-  /** Unique per page: the blog index shows several banners sharing a variant. */
-  uid?: string;
-  className?: string;
-}) {
-  const gid = `banner-sky-${uid ?? variant}`;
-  const hours = [
-    { sky: ART.sky, low: ART.skyLow, sun: ART.sun, halo: ART.sunHalo, sunX: 980, sunY: 70, far: ART.hillFar, mid: ART.hillMid, jacket: ART.teal, shade: ART.tealDark },
-    { sky: '#EAF3F6', low: '#F4F8EC', sun: '#F6CF6B', halo: '#FBEBC0', sunX: 620, sunY: 52, far: '#D3E6CF', mid: '#B3D3A4', jacket: ART.honey, shade: ART.honeyDark },
-    { sky: '#FBE9D7', low: '#F7EFE0', sun: '#EE9A4A', halo: '#F8CFA4', sunX: 260, sunY: 96, far: '#E2DEC4', mid: '#C7CF9F', jacket: ART.forest, shade: '#11492A' },
-  ];
-  const h = hours[Math.abs(variant) % hours.length];
-  const walkerX = [420, 760, 560][Math.abs(variant) % 3];
+export function PostBanner({ slug, decorative, className = 'rounded-3xl' }: { slug: string; decorative?: boolean; className?: string }) {
+  const banner = POST_BANNERS[slug];
+  if (!banner) return null;
   return (
     <svg
       viewBox="0 0 1200 300"
       className={`w-full h-auto ${className}`}
       preserveAspectRatio="xMidYMid slice"
-      {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}
+      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': banner.title })}
     >
-      {title && <title>{title}</title>}
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={h.sky} />
-          <stop offset="1" stopColor={h.low} />
-        </linearGradient>
-      </defs>
-      <rect width={1200} height={300} fill={`url(#${gid})`} />
-      <circle cx={h.sunX} cy={h.sunY} r={54} fill={h.halo} opacity={0.75} />
-      <circle cx={h.sunX} cy={h.sunY} r={32} fill={h.sun} />
-      <path d="M0 190 Q200 140 420 176 T840 160 T1200 170 V300 H0 Z" fill={h.far} />
-      <path d="M0 232 Q260 196 520 226 T1000 214 T1200 222 V300 H0 Z" fill={h.mid} />
-      <path d="M0 268 C300 250 520 262 760 254 C940 248 1080 256 1200 252 V300 H0 Z" fill={ART.path} />
-      <Tree x={150} y={238} s={1.1} />
-      <Tree x={1060} y={226} s={0.95} />
-      <Tree x={1110} y={236} s={0.7} color={ART.hillNear} />
-      <Walker x={walkerX} y={282} s={0.95} jacket={h.jacket} jacketShade={h.shade} headphones />
+      {!decorative && <title>{banner.title}</title>}
+      <banner.Scene />
     </svg>
   );
 }
