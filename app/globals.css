@@ -58,9 +58,21 @@
     animation: fade-in-right 0.8s ease-out both;
   }
 
+  /* Illustration cards drift a few pixels, slowly, so the hero pictures feel
+     alive without anything darting around (components/art/Scenes.tsx). */
+  @keyframes art-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .art-float {
+    animation: art-float 6s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-up,
-    .animate-fade-in-right {
+    .animate-fade-in-right,
+    .art-float {
       animation: none;
     }
   }

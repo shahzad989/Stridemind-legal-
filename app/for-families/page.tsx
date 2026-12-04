@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { FamilyScene } from '@/components/art/Scenes';
 
 export const metadata: Metadata = {
   title: 'For Families — Stridemind: Fall Prevention',
@@ -120,23 +122,16 @@ export default function ForFamiliesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <div className="pt-24">
-        {/* Hero */}
-        <section className="bg-white py-16 px-6 border-b border-gray-100">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-              For Families
-            </span>
-            <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              You want them safe. They want to stay themselves.
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
+        {/* Hero: the page's idea as a picture beside the opening answer. The
+            paragraph still stands alone as a complete answer if lifted out. */}
+        <PageHero badge="For Families" title="You want them safe. They want to stay themselves." art={<FamilyScene />}>
+          <p>
               If you are here because a parent has slowed down, started reaching for the wall on
               the stairs, or already had a fall, this page is for you. Here is what the research
               says actually lowers fall risk, and how to offer help without taking anything away
               from them.
-            </p>
-          </div>
-        </section>
+          </p>
+        </PageHero>
 
         {/* Evidence */}
         <section className="bg-brand-muted py-20 px-6">

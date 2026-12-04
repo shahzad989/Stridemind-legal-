@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EGM_2025, EVIDENCE_LAST_VERIFIED, VTIME_2016 } from '@/lib/citations';
+import PageHero from '@/components/PageHero';
+import { FallRiskScene } from '@/components/art/Scenes';
 
 // WHY THIS PAGE EXISTS
 // "What is a dual-task gait assessment", "fall risk screening test", "timed up
@@ -169,24 +171,17 @@ export default function FallRiskScreeningPage() {
       ))}
 
       <div className="pt-24">
-        {/* Hero */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
-          <div className="max-w-3xl mx-auto">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-              A Plain-Language Guide
-            </span>
-            <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              Fall risk assessment: what the tests measure and what the scores mean
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
+        {/* Hero: the page's idea as a picture beside the opening answer. The
+            paragraph still stands alone as a complete answer if lifted out. */}
+        <PageHero badge="A Plain-Language Guide" title="Fall risk assessment: what the tests measure and what the scores mean" art={<FallRiskScene />}>
+          <p>
               A fall risk screening is a short set of questions and simple physical tests that
               estimate how likely someone is to fall in the coming year. It usually takes about 15
               minutes, needs nothing more than a chair and a stopwatch, and is done by a doctor,
               nurse, or physical therapist. This page explains what each test measures, what a
               dual-task version adds, and what the result can and cannot tell you.
-            </p>
-          </div>
-        </section>
+          </p>
+        </PageHero>
 
         {/* Important framing, placed early on purpose */}
         <section className="bg-amber-50 py-12 px-6 border-b border-amber-200">

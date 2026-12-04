@@ -3,6 +3,8 @@
 import { motion, useInView, type Variants } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { ResearchScene } from '@/components/art/Scenes';
 import {
   BARBAN_2017,
   CAZZOLLI_2026,
@@ -206,29 +208,15 @@ export default function ScienceContent() {
           page's real job is to answer the question people actually ask about
           the method, so the H1 is now that question and the product comes
           second. */}
-      <section className="bg-white py-20 px-6 border-b border-gray-100">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-              Peer-Reviewed Evidence
-            </span>
-            <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              Does dual-task training actually prevent falls?
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Walking while giving your mind something to do is one of the more replicated
-              ideas in fall prevention research. This page sets out what the trials found
-              and how strong each finding is. Stridemind is
-              built on this method, and every figure below is quoted with the studies it
-              came from.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero badge="Peer-Reviewed Evidence" title="Does dual-task training actually prevent falls?" art={<ResearchScene />}>
+        <p>
+          Walking while giving your mind something to do is one of the more replicated
+          ideas in fall prevention research. This page sets out what the trials found
+          and how strong each finding is. Stridemind is
+          built on this method, and every figure below is quoted with the studies it
+          came from.
+        </p>
+      </PageHero>
 
       {/* Animated stats */}
       <section className="bg-brand-muted py-16 px-6 border-b border-brand-light">

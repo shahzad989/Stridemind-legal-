@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { StoryScene } from '@/components/art/Scenes';
 
 export const metadata: Metadata = {
   title: 'About — Stridemind: Fall Prevention',
@@ -68,21 +70,14 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="pt-24">
-        {/* Hero */}
-        <section className="bg-white py-16 px-6 border-b border-gray-100">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-              About
-            </span>
-            <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              Why Stridemind exists
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
+        {/* Hero: the page's idea as a picture beside the opening answer. The
+            paragraph still stands alone as a complete answer if lifted out. */}
+        <PageHero badge="About" title="Why Stridemind exists" art={<StoryScene />}>
+          <p>
               Stridemind began with a gap that made no sense: decades of clinical research on a
               training method that works, and no practical way for anyone outside a lab to use it.
-            </p>
-          </div>
-        </section>
+          </p>
+        </PageHero>
 
         {/* Story */}
         <section className="bg-brand-muted py-20 px-6">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { sortedPosts } from './posts';
+import { POSTS, sortedPosts } from './posts';
+import { TrailBanner } from '@/components/art/Scenes';
 import { formatPostDate } from './posts/shared';
 
 export const metadata: Metadata = {
@@ -80,8 +81,16 @@ export default function BlogIndexPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="block bg-white rounded-2xl border border-brand-light shadow-sm p-8 hover:shadow-md hover:border-brand/30 transition-all"
+                className="group block bg-white rounded-2xl border border-brand-light shadow-sm overflow-hidden hover:shadow-md hover:border-brand/30 transition-all"
               >
+                {/* Same picture as the article's own banner, so the card and the
+                    page it opens match. */}
+                <div className="overflow-hidden">
+                  <div className="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+                    <TrailBanner variant={POSTS.indexOf(post)} uid={post.slug} title="" className="" />
+                  </div>
+                </div>
+                <div className="p-8">
                 <p className="text-sm text-gray-500 mb-3">
                   {formatPostDate(post.datePublished)} · {post.readingMinutes} minute read
                 </p>
@@ -95,6 +104,7 @@ export default function BlogIndexPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </span>
+                </div>
               </Link>
             ))}
           </div>

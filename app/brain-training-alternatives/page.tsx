@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EGM_2025, EVIDENCE_LAST_VERIFIED, GAVELIN_2021, VTIME_2016 } from '@/lib/citations';
+import PageHero from '@/components/PageHero';
+import { TransferScene } from '@/components/art/Scenes';
 
 // WHY THIS PAGE EXISTS
 // "Lumosity alternatives", "brain training apps that aren't just games",
@@ -165,25 +167,17 @@ export default function BrainTrainingAlternativesPage() {
       ))}
 
       <div className="pt-24">
-        {/* Hero. The opening paragraph is written to stand alone as a complete
-            answer if it is lifted away from the rest of the page. */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
-          <div className="max-w-3xl mx-auto">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-              The Honest Version
-            </span>
-            <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              Which brain training apps actually work in everyday life?
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
+        {/* Hero: the page's idea as a picture beside the opening answer. The
+            paragraph still stands alone as a complete answer if lifted out. */}
+        <PageHero badge="The Honest Version" title="Which brain training apps actually work in everyday life?" art={<TransferScene />}>
+          <p>
               Brain training games reliably make you better at the games. Whether that sharpness
               travels into the rest of your life is a genuinely open question, and it is the
               question worth asking before you subscribe to anything. This page sets out the
               criticism of seated brain training fairly, then explains what the evidence supports
               instead, and where Stridemind fits.
-            </p>
-          </div>
-        </section>
+          </p>
+        </PageHero>
 
         {/* The transfer problem */}
         <section className="bg-brand-muted py-20 px-6 border-b border-brand-light">

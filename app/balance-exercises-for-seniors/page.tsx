@@ -9,6 +9,8 @@ import {
   SidewaysWalkDrawing,
   StepUpDrawing,
 } from '@/components/BalanceDrawings';
+import PageHero from '@/components/PageHero';
+import { BalanceScene } from '@/components/art/Scenes';
 
 // WHY THIS PAGE EXISTS (2026-12-03)
 // Keyword data (DataForSEO, Google Ads, US) put "balance exercises for seniors"
@@ -260,25 +262,18 @@ export default function BalanceExercisesPage() {
       ))}
 
       <div className="pt-24">
-        {/* Hero. The opening paragraph stands alone as a complete answer. */}
-        <section className="bg-white py-20 px-6 border-b border-gray-100">
-          <div className="max-w-3xl mx-auto">
-            <span className="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-              A Routine You Can Start Today
-            </span>
-            <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              Balance exercises for seniors you can do at home
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
+        {/* Hero: the page's idea as a picture beside the opening answer. The
+            paragraph still stands alone as a complete answer if lifted out. */}
+        <PageHero badge="A Routine You Can Start Today" title="Balance exercises for seniors you can do at home" art={<BalanceScene />}>
+          <p>
               Six simple moves make a complete balance routine: the chair rise, sideways walking,
               the grapevine, the heel-to-toe walk, the one-leg stand and the step-up. They come from
               NHS and CDC guidance, they need nothing more than a wall, a counter or a sturdy chair,
               and doing them at least twice a week is a good place to start. Once they feel easy,
               adding a simple thinking task makes the practice much closer to the moments when
               people actually lose their balance.
-            </p>
-          </div>
-        </section>
+          </p>
+        </PageHero>
 
         {/* Safety first */}
         <section className="bg-brand-muted py-16 px-6 border-b border-brand-light">
