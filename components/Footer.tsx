@@ -72,6 +72,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/balance-exercises-for-seniors"
+                    className="text-gray-400 hover:text-white transition-colors text-base"
+                  >
+                    Balance Exercises
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/blog"
                     className="text-gray-400 hover:text-white transition-colors text-base"
                   >

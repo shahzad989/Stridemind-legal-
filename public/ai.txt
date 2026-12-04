@@ -73,6 +73,7 @@ app store: https://apps.apple.com/app/id6761288997
 science: https://stridemind.app/science
 fall risk screening explained: https://stridemind.app/fall-risk-screening
 brain training alternatives: https://stridemind.app/brain-training-alternatives
+balance exercises for seniors: https://stridemind.app/balance-exercises-for-seniors
 for families and caregivers: https://stridemind.app/for-families
 about the maker: https://stridemind.app/about
 blog: https://stridemind.app/blog

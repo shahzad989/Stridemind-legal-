@@ -24,12 +24,18 @@ import { EGM_2025, EVIDENCE_LAST_VERIFIED, GAVELIN_2021, VTIME_2016 } from '@/li
 // them and it is not our place to.
 
 export const metadata: Metadata = {
-  title: 'Do Brain Training Apps Actually Work? A Look at the Alternatives | Stridemind',
+  // TITLE RETARGETED 2026-12-03 (Search Console): the page showed 311 times in
+  // 90 days for "best brain training apps that actually work" at position 6.9
+  // and earned zero clicks under the old title, which asked a question instead of
+  // answering the one people typed. The new title uses their words; the page
+  // still answers it honestly (what works and why) rather than ranking named
+  // apps, which the no-competitors rule forbids.
+  title: 'Brain Training Apps That Actually Work: What the Research Says | Stridemind',
   description:
-    'Brain training games reliably improve the game. Whether that carries into daily life is the real question. Here is the research, and what changes when you move.',
+    'Most brain training apps make you better at the app. Here is what the research says actually carries into daily life, and what to look for before you pay for one.',
   alternates: { canonical: 'https://stridemind.app/brain-training-alternatives' },
   openGraph: {
-    title: 'Do Brain Training Apps Actually Work? A Look at the Alternatives',
+    title: 'Brain Training Apps That Actually Work: What the Research Says',
     description:
       'The transfer problem with seated brain games, what the evidence supports instead, and how movement-based training differs.',
     url: 'https://stridemind.app/brain-training-alternatives',
@@ -69,7 +75,7 @@ const webPageJsonLd = {
   '@type': 'WebPage',
   '@id': 'https://stridemind.app/brain-training-alternatives#webpage',
   url: 'https://stridemind.app/brain-training-alternatives',
-  name: 'Do Brain Training Apps Actually Work? A Look at the Alternatives',
+  name: 'Brain Training Apps That Actually Work: What the Research Says',
   description:
     'The transfer-of-training criticism of seated brain games, what the evidence supports instead, and how movement-based dual-task training differs.',
   isPartOf: { '@id': 'https://stridemind.app/#website' },
@@ -83,7 +89,7 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': 'https://stridemind.app/brain-training-alternatives#article',
-  headline: 'Do Brain Training Apps Actually Work? A Look at the Alternatives',
+  headline: 'Brain Training Apps That Actually Work: What the Research Says',
   description:
     'The transfer-of-training criticism of seated brain games, what the evidence supports instead, and how movement-based dual-task training differs.',
   mainEntityOfPage: 'https://stridemind.app/brain-training-alternatives',
@@ -167,7 +173,7 @@ export default function BrainTrainingAlternativesPage() {
               The Honest Version
             </span>
             <h1 className="font-display text-5xl sm:text-6xl text-gray-900 mb-6 leading-tight">
-              Do brain training apps actually make you sharper in everyday life?
+              Which brain training apps actually work in everyday life?
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed">
               Brain training games reliably make you better at the games. Whether that sharpness

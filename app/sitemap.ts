@@ -14,7 +14,8 @@ const FAMILIES_UPDATED = '2026-11-02'; // own-audio walks mentioned
 const ABOUT_UPDATED = '2026-07-17'; // page launched
 const SUPPORT_UPDATED = '2026-11-02'; // own-audio troubleshooting added
 const SCREENING_UPDATED = '2026-08-22'; // page launched
-const ALTERNATIVES_UPDATED = '2026-08-22'; // page launched
+const ALTERNATIVES_UPDATED = '2026-12-03'; // title and heading retargeted to the searched phrase
+const BALANCE_UPDATED = '2026-12-03'; // page launched
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
@@ -55,6 +56,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://stridemind.app/brain-training-alternatives',
       lastModified: utc(ALTERNATIVES_UPDATED),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://stridemind.app/balance-exercises-for-seniors',
+      lastModified: utc(BALANCE_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
