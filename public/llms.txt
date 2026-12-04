@@ -6,7 +6,7 @@ Stridemind is an iOS app built on dual-task walking training, designed to help r
 
 ## Who It's For
 
-Stridemind is built for adults aged 55 and older who want to stay sharp, move confidently, and reduce their risk of falls. It is particularly suited for active agers, older adults in fall prevention programs, and anyone looking to maintain cognitive health through movement-based training.
+Stridemind is built for adults who want to stay sharp, move confidently, and reduce their risk of falls. It is particularly suited for active agers, older adults in fall prevention programs, and anyone looking to maintain cognitive health through movement-based training.
 
 ## Walking With Your Own Audio
 
@@ -68,7 +68,7 @@ of falling as they age.
   - Why Do Older Adults Fall? The Causes, Explained in Plain English (https://stridemind.app/blog/why-do-older-adults-fall)
   - How to Help a Parent Lower Their Risk of Falling, Without Taking Over (https://stridemind.app/blog/help-a-parent-lower-fall-risk)
   - Why Balance Training Alone Isn't Enough (https://stridemind.app/blog/why-balance-training-alone-isnt-enough)
-  - What Is Dual-Task Training? A Plain-English Guide for Adults 55+ (https://stridemind.app/blog/what-is-dual-task-training)
+  - What Is Dual-Task Training? Dual-Task Exercises to Try (https://stridemind.app/blog/what-is-dual-task-training)
   - Brain Training Works Better Off the Screen (https://stridemind.app/blog/brain-training-off-the-screen)
 - App Store (https://apps.apple.com/app/id6761288997): Download Stridemind for iPhone.
 - FAQ (https://stridemind.app/#faq): Answers on platform support, session length, pricing, safety, and cancellation.

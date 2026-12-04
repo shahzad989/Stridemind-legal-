@@ -24,7 +24,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
-              Walks that give your mind something to do, made for adults 55 and over. Built on clinical research linking dual-task training to better balance and lower fall risk.
+              Walks that give your mind something to do, made for adults who want to age well. Built on clinical research linking dual-task training to better balance and lower fall risk.
             </p>
           </div>
 

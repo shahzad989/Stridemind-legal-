@@ -7,7 +7,7 @@ import { formatPostDate } from './posts/shared';
 export const metadata: Metadata = {
   title: 'Blog — Stridemind: Brain & Balance',
   description:
-    'Plain-language articles on dual-task training, walking, balance, and staying sharp after 55, grounded in peer-reviewed research.',
+    'Plain-language articles on dual-task training, walking, balance, and staying sharp as you age, grounded in peer-reviewed research.',
   alternates: {
     canonical: 'https://stridemind.app/blog',
     types: { 'application/rss+xml': 'https://stridemind.app/feed.xml' },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Stridemind Blog',
     description:
-      'Plain-language articles on dual-task training, walking, balance, and staying sharp after 55.',
+      'Plain-language articles on dual-task training, walking, balance, and staying sharp as you age.',
     url: 'https://stridemind.app/blog',
     // See app/science/page.tsx: the root OG image does not cascade here.
     images: [{ url: 'https://stridemind.app/opengraph-image', width: 1200, height: 630 }],
@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
     name: 'The Stridemind Blog',
     url: 'https://stridemind.app/blog',
     description:
-      'Plain-language articles on dual-task training, walking, balance, and staying sharp after 55.',
+      'Plain-language articles on dual-task training, walking, balance, and staying sharp as you age.',
     publisher: { '@id': 'https://stridemind.app/#organization' },
     blogPost: posts.map((post) => ({
       '@type': 'BlogPosting',
@@ -64,7 +64,7 @@ export default function BlogIndexPage() {
               Notes on walking and thinking
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed">
-              Plain-language articles on dual-task training, balance, and staying sharp after 55.
+              Plain-language articles on dual-task training, balance, and staying sharp as you age.
               Everything here is grounded in the peer-reviewed research you can read on our{' '}
               <Link href="/science" className="text-brand font-medium underline underline-offset-2 hover:text-brand-dark transition-colors">
                 science page

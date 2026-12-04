@@ -101,7 +101,7 @@ export default function AboutPage() {
             <p className="text-lg text-gray-700 leading-relaxed">
               Stridemind is my attempt to close that gap. A calm voice gives your mind its work
               through your earphones while you walk, with your eyes up and your phone in your
-              pocket. It is built for adults 55 and over.
+              pocket. It is built for adults who want to age well.
             </p>
           </div>
         </section>

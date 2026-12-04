@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Stridemind: Brain & Balance',
     short_name: 'Stridemind',
     description:
-      'Audio-guided dual-task walking for adults 55 and over, built on clinical research linking dual-task training to better balance and lower fall risk.',
+      'Audio-guided dual-task walking for adults, built on clinical research linking dual-task training to better balance and lower fall risk.',
     start_url: '/',
     display: 'browser',
     background_color: '#ffffff',

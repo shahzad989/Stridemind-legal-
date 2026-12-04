@@ -69,7 +69,7 @@ function Content() {
       <H2>Why walking is the natural place to do this</H2>
       <P>
         If simultaneous training wins, the practical question becomes where to fit it. Walking is
-        the answer hiding in plain sight. It is the physical activity most adults over 55 already
+        the answer hiding in plain sight. It is the physical activity most adults already
         do, it needs no equipment, and it happens in the real conditions your brain actually needs
         to handle: uneven pavement, background noise, other people.
       </P>

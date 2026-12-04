@@ -86,7 +86,7 @@ export const FAQS = [
   },
   {
     q: "I'm not very tech-savvy. Is it hard to use?",
-    a: 'Stridemind was designed specifically for adults 55 and over. You press play, put your phone in your pocket, and listen. There is no screen to watch during your walk. If you can use a podcast app, you can use Stridemind.',
+    a: 'Stridemind was designed specifically for adults who want to age well. You press play, put your phone in your pocket, and listen. There is no screen to watch during your walk. If you can use a podcast app, you can use Stridemind.',
   },
   {
     q: "What's the difference between free and premium?",

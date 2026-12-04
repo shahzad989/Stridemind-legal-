@@ -54,7 +54,7 @@ export default function Hero() {
               <p className="hero-description text-xl text-gray-600 leading-relaxed mb-10 max-w-xl">
                 Put in your earbuds and walk, and Stridemind gives your mind something good to do,
                 with Walt and June for company. A short monthly check-in shows your progress. Built on peer-reviewed
-                dual-task research and made for adults 55 and over.
+                dual-task research and made for adults who want to age well.
               </p>
             </FadeUp>
 

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
   // Kept under 160 characters so search and answer engines show it untruncated.
   description:
-    'Audio-guided dual-task walking for adults 55 and over, built on clinical research linking dual-task training to better balance and lower fall risk.',
+    'Audio-guided dual-task walking for adults, built on clinical research linking dual-task training to better balance and lower fall risk.',
   metadataBase: new URL('https://stridemind.app'),
   // Child pages that set alternates.canonical replace this whole object
   // (Next merges metadata shallowly), so the blog pages redeclare the feed
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
     description:
-      'Cognitive dual-task training designed for adults 55+. Backed by a 44-study meta-analysis.',
+      'Cognitive dual-task training designed for adults. Backed by a 44-study meta-analysis.',
     url: 'https://stridemind.app',
     siteName: 'Stridemind: Brain & Balance',
     type: 'website',
@@ -68,7 +68,7 @@ const jsonLd = {
       url: 'https://stridemind.app',
       name: 'Stridemind: Brain & Balance',
       description:
-        'Audio-guided dual-task walking training to reduce fall risk and improve cognition in adults 55+.',
+        'Audio-guided dual-task walking training to reduce fall risk and improve cognition in adults.',
       publisher: { '@id': 'https://stridemind.app/#organization' },
       // No SearchAction here on purpose: the site has no search, and schema
       // pointing at a nonexistent search endpoint is a structured-data error.
@@ -106,7 +106,7 @@ const jsonLd = {
       author: { '@id': 'https://stridemind.app/#organization' },
       installUrl: 'https://apps.apple.com/app/id6761288997',
       description:
-        'Stridemind uses dual-task walking training, combining audio-guided cognitive exercises with physical movement, to support balance and cognition in adults 55+. Users can walk with their own podcast, audiobook or music, which pauses or lowers every few minutes for a short thinking task. Backed by a 2025 meta-analysis of 44 studies with 2,782 participants.',
+        'Stridemind uses dual-task walking training, combining audio-guided cognitive exercises with physical movement, to support balance and cognition in adults. Users can walk with their own podcast, audiobook or music, which pauses or lowers every few minutes for a short thinking task. Backed by a 2025 meta-analysis of 44 studies with 2,782 participants.',
       // The download itself is free (freemium with a premium subscription), so
       // a price-0 offer leads; the paid offers mirror StrideMind.storekit and
       // Pricing.tsx and must change in the same breath as App Store pricing.

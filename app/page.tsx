@@ -94,7 +94,7 @@ const howToSchema = {
   '@type': 'HowTo',
   name: 'How to Do Dual-Task Walking Training with Stridemind',
   description:
-    'Dual-task walking training combines a cognitive challenge with physical walking to improve balance and reduce fall risk in adults 55+. Follow these steps to get started with Stridemind.',
+    'Dual-task walking training combines a cognitive challenge with physical walking to improve balance and reduce fall risk in adults. Follow these steps to get started with Stridemind.',
   step: [
     {
       '@type': 'HowToStep',

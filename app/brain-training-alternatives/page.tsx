@@ -64,7 +64,7 @@ const QA = [
   },
   {
     q: 'How is Stridemind different from Lumosity, Elevate, or BrainHQ?',
-    a: 'Those are seated, screen-based products where you look at a device and respond by tapping. Stridemind is audio-only and designed to be used while you walk, so the thinking happens at the same time as the movement rather than instead of it. It is built for adults 55 and over, and its aim is fall risk and everyday steadiness rather than game scores.',
+    a: 'Those are seated, screen-based products where you look at a device and respond by tapping. Stridemind is audio-only and designed to be used while you walk, so the thinking happens at the same time as the movement rather than instead of it. It is built for adults who want to age well, and its aim is fall risk and everyday steadiness rather than game scores.',
   },
   {
     q: 'Does Stridemind claim to prevent dementia?',
@@ -151,7 +151,7 @@ const COMPARISON = [
   {
     dimension: 'Who it is designed for',
     seated: 'General audiences, often skewing younger.',
-    stridemind: 'Adults 55 and over, in pacing, voice, and session length.',
+    stridemind: 'Adults who want to age well, in pacing, voice, and session length.',
   },
 ];
 

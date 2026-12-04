@@ -8,7 +8,7 @@ import { motion, type Variants } from 'framer-motion';
 const AUDIENCES = [
   {
     Icon: Users,
-    title: 'Adults 55 and over',
+    title: 'Adults who want to age well',
     description:
       'Stridemind makes cognitive training a natural part of your daily walk. There is no gym, no screen to watch while you move, and no pressure to perform.',
   },

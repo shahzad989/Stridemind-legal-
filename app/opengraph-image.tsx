@@ -95,7 +95,7 @@ export default function Image() {
             fontFamily: 'sans-serif',
           }}
         >
-          Audio-guided dual-task training for adults 55+
+          Audio-guided dual-task training for adults
         </div>
 
         {/* Bottom brand */}

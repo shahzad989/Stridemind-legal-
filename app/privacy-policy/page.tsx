@@ -395,7 +395,7 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Children">
         <p>
-          Stridemind is designed for adults 55 and older. We do not knowingly collect data from
+          Stridemind is designed for adults. We do not knowingly collect data from
           anyone under the age of 13 (or a higher age if required by your local law).
         </p>
       </LegalSection>

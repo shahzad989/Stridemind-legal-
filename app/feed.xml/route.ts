@@ -38,7 +38,7 @@ export function GET() {
   <channel>
     <title>The Stridemind Blog</title>
     <link>https://stridemind.app/blog</link>
-    <description>Plain-language articles on dual-task training, walking, balance, and staying sharp after 55.</description>
+    <description>Plain-language articles on dual-task training, walking, balance, and staying sharp as you age.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(`${newest.dateModified}T00:00:00Z`).toUTCString()}</lastBuildDate>
     <atom:link href="https://stridemind.app/feed.xml" rel="self" type="application/rss+xml"/>

@@ -24,7 +24,7 @@ function Content() {
         Dual-task training means doing a thinking exercise and a physical activity at the same
         time, most often walking while your mind works on something like recalling numbers or
         holding a short list in memory. This guide explains what dual-task training is, why
-        researchers study it so much in adults over 55, and which dual-task exercises you can try
+        researchers study it so much in older adults, and which dual-task exercises you can try
         for yourself.
       </P>
 
@@ -203,7 +203,7 @@ export const post: BlogPost = {
   slug: 'what-is-dual-task-training',
   title: 'What Is Dual-Task Training? Dual-Task Exercises to Try',
   description:
-    'What dual-task training is, why it matters after 55, and four simple dual-task exercises you can try safely, on a walk or beside your kitchen counter.',
+    'What dual-task training is, why it matters as you age, and four simple dual-task exercises you can try safely, on a walk or beside your kitchen counter.',
   datePublished: '2026-07-13',
   dateModified: '2026-12-04',
   readingMinutes: 7,
