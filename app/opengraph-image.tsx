@@ -113,7 +113,7 @@ export default function Image() {
           </span>
           <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 24 }}>•</span>
           <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: 20, fontFamily: 'sans-serif' }}>
-            Free to download on iOS
+            Free on iPhone and Android
           </span>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Stridemind is an iOS app built on dual-task walking training, designed to help reduce fall risk and support cognitive health in older adults. The app delivers audio-guided cognitive exercises — number drills, pattern recall, memory challenges — designed to be performed while walking, training the brain and body to work together under real-world conditions.
+Stridemind is an iPhone and Android app built on dual-task walking training, designed to help reduce fall risk and support cognitive health in older adults. The app delivers audio-guided cognitive exercises — number drills, pattern recall, memory challenges — designed to be performed while walking, training the brain and body to work together under real-world conditions.
 
 ## Who It's For
 
@@ -33,14 +33,14 @@ Learn more, including where the evidence is weaker: https://stridemind.app/scien
 
 ## Key Facts
 
-- Platform: iOS only (iPhone)
+- Platform: iPhone (App Store) and Android (Google Play, since December 2026, available in the United States, the United Kingdom, Canada, Australia, New Zealand and Ireland)
 - Category: Health & Fitness
 - Pricing:
   - Free to download, with nine free guided strides, two free home sessions, story chapters 1 and 2, the first walk with your own audio, the monthly check-in, progress tracking, history, and weekly goal
   - Premium (every walk with your own audio, the full stride library, all nine home sessions and all eight story chapters): $9.99/month or $79.99/year (save ~33%)
   - No free trial; nothing starts billing without the user choosing it
 - Language: English
-- Requires: iPhone running iOS 15.1 or later
+- Requires: iPhone running iOS 15.1 or later, or an Android phone running Android 7.0 or later
 
 ## Who Built This
 
@@ -71,6 +71,7 @@ of falling as they age.
   - What Is Dual-Task Training? Dual-Task Exercises to Try (https://stridemind.app/blog/what-is-dual-task-training)
   - Brain Training Works Better Off the Screen (https://stridemind.app/blog/brain-training-off-the-screen)
 - App Store (https://apps.apple.com/app/id6761288997): Download Stridemind for iPhone.
+- Google Play (https://play.google.com/store/apps/details?id=com.ibrzsh.stridemind): Download Stridemind for Android.
 - FAQ (https://stridemind.app/#faq): Answers on platform support, session length, pricing, safety, and cancellation.
 - Privacy Policy (https://stridemind.app/privacy-policy): What data the app collects and how it is used.
 - Terms of Service (https://stridemind.app/terms-of-service): The terms that govern use of the app.

@@ -104,7 +104,7 @@ function Content() {
         double duty, training your mind and your body to work together the way real life demands.
       </P>
       <P>
-        That is the idea <TextLink href="https://apps.apple.com/app/id6761288997">Stridemind</TextLink> is
+        That is the idea <TextLink href="/">Stridemind</TextLink> is
         built on. Each stride is an audio session of five to fifteen minutes that gives your mind a
         job while you walk, with your phone in your pocket and your eyes on the path. If you are
         new to the concept, our plain-English guide to{' '}

@@ -54,7 +54,10 @@ app/
   terms-of-service/page.tsx → Terms of service (uses LegalLayout)
 
 components/
-  Nav.tsx                   → Fixed top nav — logo + App Store CTA, mobile hamburger
+  Nav.tsx                   → Fixed top nav — logo + one store CTA picked by device (lib/useDevicePlatform.ts;
+                              "Get the app" → /#download on computers), mobile menu shows both stores
+  StoreButtons.tsx          → App Store + Google Play pair used by EVERY download CTA
+  StoreIcons.tsx            → AppleIcon + GooglePlayIcon, the only copies
   Footer.tsx
   StickyCTA.tsx             → Mobile-only sticky download bar after hero scroll
   LegalLayout.tsx           → Shared wrapper for legal pages + LegalSection export
@@ -104,9 +107,12 @@ The short version (the file is canonical): calm, kind, explanatory narrator. Com
   the monthly check-in, Progress, history, and weekly goal are FREE in the app; there is
   NO free trial; "personalized difficulty", "session analytics", and "offline mode" are
   not app features. Prices ($9.99/mo, $79.99/yr) must match `StrideMind.storekit` in the
-  app repo; if App Store pricing changes, change them here in the same breath.
+  app repo, and the Google Play base plans carry the same prices; if either store's pricing
+  changes, change them here in the same breath.
 - The app's sessions are **"strides", never "protocols"** — in copy, FAQ, and JSON-LD schemas.
-- The app is **iPhone-only** (no iPad build, no Android yet). Never claim otherwise.
+- The app is on **iPhone and Android phones** (no iPad build). Android went live on Google Play
+  2026-12-05, only in the countries in `PLAY_COUNTRIES` (`lib/stores.ts`). Never say iPhone-only,
+  and never claim iPad or other countries.
 - Never add testimonials, reviews, ratings, or "most popular" style social proof until they
   come from real, verifiable users. Fabricated testimonial/social-proof components were
   deleted twice (2026-04 from the page, 2026-06 the files); do not recreate them.
@@ -118,10 +124,11 @@ The short version (the file is canonical): calm, kind, explanatory narrator. Com
   `.html` copies. The privacy policy must reflect the app's real data flows: Supabase
   account/usage data, cognitive check-in results, session motion (pedometer) data,
   RevenueCat subscription status. These are App Store compliance documents.
-- The live App Store URL is `https://apps.apple.com/app/id6761288997`. Every download
-  link on the site uses it: Nav, Hero, StickyCTA, Pricing, CallToAction, the /science
-  CTA, llms.txt, ai.txt, and the JSON-LD in `app/layout.tsx`. New download links must
-  use this exact URL, never a vanity slug like `/app/stridemind` (that form 404s).
+- Store links live ONLY in `lib/stores.ts` (`APP_STORE_URL`, `PLAY_STORE_URL`); import them,
+  never retype a URL. Every download CTA offers BOTH stores via `components/StoreButtons.tsx`
+  (in-text links: "the App Store and Google Play"). App Store must stay the numeric id form
+  (`/app/id6761288997`; a vanity slug 404s); Play is the bare `?id=com.ibrzsh.stridemind` link.
+  llms.txt and ai.txt are static text and carry both URLs by hand.
 - Hero phone mockup mirrors the app's real Cockpit screen — keep it truthful if the
   Cockpit changes, and never swap in raw screenshots of empty accounts.
 - Blog posts: every research claim must restate the verified citations recorded in

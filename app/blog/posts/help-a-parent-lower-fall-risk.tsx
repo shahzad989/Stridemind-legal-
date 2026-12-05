@@ -1,3 +1,4 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 import { BlogPost, P, H2, UL, Callout, Finding, Sources, TextLink } from './shared';
 
 // The caregiver post. The launch posts all speak to the 55+ walker directly;
@@ -99,8 +100,9 @@ function Content() {
         It turns dual-task training into guided audio sessions called strides. They put in their
         earphones, press play, and walk, while a narrator gives their mind its work. There is no
         screen to watch and nothing to configure, and if they can use a podcast app, they can use
-        this. The app is <TextLink href="https://apps.apple.com/app/id6761288997">free to download</TextLink>{' '}
-        on iPhone, the first strides are free, and a monthly check-in shows them their own
+        this. The app is free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
+        <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>,
+        the first strides are free, and a monthly check-in shows them their own
         progress, which tends to be the part that keeps the habit going.
       </P>
       <P>

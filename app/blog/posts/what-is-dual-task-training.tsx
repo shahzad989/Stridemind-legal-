@@ -1,3 +1,4 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 import { WOLLESEN_2017 } from '@/lib/citations';
 import { BlogPost, P, H2, H3, UL, Callout, Finding, Sources, TextLink } from './shared';
 
@@ -179,8 +180,9 @@ function Content() {
         stays in your pocket and your eyes stay up. Sessions run five to fifteen minutes.
       </Callout>
       <P>
-        The app is <TextLink href="https://apps.apple.com/app/id6761288997">free to download</TextLink>{' '}
-        on iPhone, with a set of free strides plus progress tracking and a monthly check-in
+        The app is free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
+        <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>,
+        with a set of free strides plus progress tracking and a monthly check-in
         included. You can read about what is free and what is premium on our{' '}
         <TextLink href="/#pricing">pricing section</TextLink>, or browse the{' '}
         <TextLink href="/#faq">frequently asked questions</TextLink> if you are wondering about

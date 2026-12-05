@@ -1,3 +1,4 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 import { BlogPost, P, H2, UL, Callout, Finding, Sources, TextLink } from './shared';
 
 // The head-query post: "why do older adults fall" is the question this whole
@@ -111,10 +112,11 @@ function Content() {
 
       <H2>Where Stridemind fits in</H2>
       <P>
-        Stridemind turns dual-task training into guided audio sessions for your iPhone. A narrator
+        Stridemind turns dual-task training into guided audio sessions for your phone. A narrator
         gives your mind its work through your earphones while you walk, so your eyes stay up and
         your phone stays in your pocket. The app is{' '}
-        <TextLink href="https://apps.apple.com/app/id6761288997">free to download</TextLink>, the
+        free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
+        <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>, the
         first strides are free to train with, and most sessions run about four to ten minutes. It is a
         wellness app, not a medical device, so if you have a diagnosed balance condition or a
         recent fall behind you, talk with your physician before starting.

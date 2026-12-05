@@ -6,14 +6,14 @@ import { POSTS, sortedPosts } from './blog/posts';
 // page had just changed; a signal that is always "today" carries no
 // information and erodes trust in the sitemap. Bump the matching constant
 // when a page's content meaningfully changes.
-const HOME_UPDATED = '2026-12-04'; // warm redesign, story and home sessions
+const HOME_UPDATED = '2026-12-05'; // Android on Google Play: both store buttons, FAQ
 const SCIENCE_UPDATED = '2026-10-17'; // added Ercan Yildiz 2024 and Cazzolli 2026 meta-analyses
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
 const PRIVACY_UPDATED = '2026-12-04'; // spoken answers, ElevenLabs, story replies
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing
-const FAMILIES_UPDATED = '2026-12-04'; // story and home sessions
+const FAMILIES_UPDATED = '2026-12-05'; // on iPhone and Android
 const ABOUT_UPDATED = '2026-12-04'; // the app today
-const SUPPORT_UPDATED = '2026-12-04'; // story help
+const SUPPORT_UPDATED = '2026-12-05'; // Android steps for cancel, refunds, permissions
 const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the named tests
 const ALTERNATIVES_UPDATED = '2026-12-03'; // title and heading retargeted to the searched phrase
 const BALANCE_UPDATED = '2026-12-03'; // page launched

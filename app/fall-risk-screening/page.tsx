@@ -334,7 +334,7 @@ export default function FallRiskScreeningPage() {
             </div>
             <p className="text-lg text-gray-700 leading-relaxed">
               Stridemind is one way to practise that at home, between appointments. It is an
-              audio-guided iPhone app that gives your mind a task while you take an ordinary walk.
+              audio-guided app for iPhone and Android that gives your mind a task while you take an ordinary walk.
               It is a wellness app rather than a clinical tool: it does not screen you, score your
               risk, or replace anything on this page. If a screening has flagged something, start
               with the clinician who ran it. The evidence behind the training method, including

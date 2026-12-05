@@ -2,6 +2,8 @@
 
 import { Check, X } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { AppleIcon, GooglePlayIcon } from '@/components/StoreIcons';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 
 // Every claim here is constrained by what the app actually ships:
 // - The monthly check-in, Progress screen, history, and weekly goal are FREE
@@ -9,8 +11,9 @@ import { motion } from 'framer-motion';
 // - There is NO free trial (the app's paywall says "Subscribe Now" on purpose).
 // - "Personalized difficulty", "session analytics", and "offline mode" are not
 //   app features and were removed; do not reintroduce features the app lacks.
-// - Prices match StrideMind.storekit in the app repo ($9.99/mo, $79.99/yr).
-//   If App Store pricing changes, this file must change with it.
+// - Prices match StrideMind.storekit in the app repo ($9.99/mo, $79.99/yr),
+//   and the Google Play base plans carry the same prices (docs/android-launch.md).
+//   If either store's pricing changes, this file must change with it.
 // - The app calls sessions "strides", never "protocols".
 // - One walk with your own audio is free, and it needs no account. Every walk
 //   after that is Premium (owner, 2026-10-30).
@@ -37,11 +40,6 @@ const PREMIUM_FEATURES = [
   { text: 'All eight chapters of the story', included: true },
 ];
 
-const AppleIcon = () => (
-  <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-  </svg>
-);
 
 export default function Pricing() {
   return (
@@ -98,15 +96,29 @@ export default function Pricing() {
               ))}
             </ul>
 
-            <a
-              href="https://apps.apple.com/app/id6761288997"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl border-2 border-gray-300 text-gray-700 font-semibold hover:border-gray-400 transition-colors text-base"
-            >
-              <AppleIcon />
-              Download Free
-            </a>
+            {/* "Download Free" with both marks: the card is narrow, so one
+                button that names no store would hide the choice, and two full
+                store buttons would crowd it. Two half-width buttons keep it. */}
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3.5 rounded-xl border-2 border-gray-300 text-gray-700 font-semibold hover:border-gray-400 transition-colors text-base"
+              >
+                <AppleIcon />
+                App Store
+              </a>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3.5 rounded-xl border-2 border-gray-300 text-gray-700 font-semibold hover:border-gray-400 transition-colors text-base"
+              >
+                <GooglePlayIcon />
+                Google Play
+              </a>
+            </div>
           </motion.div>
 
           {/* Premium */}
@@ -141,17 +153,28 @@ export default function Pricing() {
               ))}
             </ul>
 
-            <a
-              href="https://apps.apple.com/app/id6761288997"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-white text-brand font-bold hover:bg-green-50 transition-colors text-base shadow-lg"
-            >
-              <AppleIcon />
-              Download on the App Store
-            </a>
+            <div className="relative grid grid-cols-2 gap-3">
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3.5 rounded-xl bg-white text-brand font-bold hover:bg-green-50 transition-colors text-base shadow-lg"
+              >
+                <AppleIcon />
+                App Store
+              </a>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3.5 rounded-xl bg-white text-brand font-bold hover:bg-green-50 transition-colors text-base shadow-lg"
+              >
+                <GooglePlayIcon />
+                Google Play
+              </a>
+            </div>
             <p className="text-center text-green-200 text-xs mt-3">
-              Billed through your Apple ID. Cancel anytime in your settings.
+              Billed through the App Store or Google Play. You can cancel anytime in your phone’s settings.
             </p>
           </motion.div>
         </div>

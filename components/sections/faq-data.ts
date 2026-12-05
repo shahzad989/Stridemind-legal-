@@ -6,8 +6,12 @@
 // client component instead breaks the server build (client-module exports
 // become client references the server cannot iterate).
 //
-// Answers are constrained by the app: iPhone-only (no iPad build), strides not
-// protocols, no free trial, and the check-in/Progress/history features are free.
+// Answers are constrained by the app: iPhone and Android phones (no iPad build;
+// Android on Google Play since 2026-12-05, in the countries in lib/stores.ts),
+// strides not protocols, no free trial, and the check-in/Progress/history
+// features are free.
+import { PLAY_COUNTRIES } from '@/lib/stores';
+
 export const FAQS = [
   {
     q: 'What is dual-task walking training?',
@@ -34,7 +38,7 @@ export const FAQS = [
   },
   {
     q: 'Does Stridemind pause my music too?',
-    a: 'Your music gets quieter during a task instead of stopping, and it returns to its usual volume afterward. Podcasts and audiobooks pause completely, because your iPhone treats spoken audio and music differently.',
+    a: 'Your music gets quieter during a task instead of stopping, and it returns to its usual volume afterward. Podcasts and audiobooks pause completely, because your phone treats spoken audio and music differently.',
   },
   {
     q: 'Can Stridemind see what I am listening to?',
@@ -54,11 +58,12 @@ export const FAQS = [
   },
   {
     q: 'Do I need any equipment?',
-    a: 'Only an iPhone and a pair of earphones. There is no wearable to buy, no treadmill, and nothing to set up at home. The training happens on whatever walk you already take, which is deliberate, because a programme that needs equipment is a programme most people stop doing.',
+    a: 'Only a phone, an iPhone or an Android phone, and a pair of earphones. There is no wearable to buy, no treadmill, and nothing to set up at home. The training happens on whatever walk you already take, which is deliberate, because a programme that needs equipment is a programme most people stop doing.',
   },
   {
     q: 'Does it work on Android?',
-    a: 'Stridemind is currently built for iPhone. Android is on our roadmap. Email us at appstridemind@gmail.com and we will let you know when it launches.',
+    // Android 7.0 = minSdk 24 in the app's build (Expo SDK 54 default).
+    a: `Yes. Stridemind is on Google Play for Android phones running Android 7.0 or later, in ${PLAY_COUNTRIES}. If you sign in with the same account on a new phone, your walks and progress come with you.`,
   },
   {
     q: 'Who are Walt, June and Biscuit?',
@@ -98,6 +103,6 @@ export const FAQS = [
   },
   {
     q: 'Can I cancel my subscription?',
-    a: 'Yes. You can cancel anytime through your iPhone Settings, under your Apple ID and Subscriptions. Your access continues until the end of your billing period.',
+    a: 'Yes. On an iPhone, cancel in Settings, under your name and then Subscriptions. On an Android phone, cancel in the Google Play Store app, under your profile picture, then Payments and subscriptions. Your access continues until the end of your billing period.',
   },
 ];

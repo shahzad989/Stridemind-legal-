@@ -1,3 +1,4 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 import { BlogPost, P, H2, Callout, Finding, Sources, TextLink } from './shared';
 import { EGM_2025 } from '@/lib/citations';
 
@@ -67,7 +68,8 @@ function Content() {
         <TextLink href="/blog/what-is-dual-task-training">plain-English guide to dual-task training</TextLink>,
         or see the evidence on our <TextLink href="/science">science page</TextLink>. Your first
         walk with your own audio is free, and Stridemind is{' '}
-        <TextLink href="https://apps.apple.com/app/id6761288997">free to download on the App Store</TextLink>.
+        free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
+        <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>.
       </P>
 
       <Sources items={[EGM_2025.reference]} />

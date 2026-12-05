@@ -8,6 +8,7 @@ import MotionProvider from '@/components/MotionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Script from 'next/script';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 
 // GA4 measurement ID (property created 2026-08-22). Loaded via next/script
 // instead of a raw <script> tag in <head> (Google's default snippet) because
@@ -90,7 +91,7 @@ const jsonLd = {
         '@type': 'ImageObject',
         url: 'https://stridemind.app/app-icon.png',
       },
-      sameAs: ['https://apps.apple.com/app/id6761288997'],
+      sameAs: [APP_STORE_URL, PLAY_STORE_URL],
       contactPoint: {
         '@type': 'ContactPoint',
         email: 'appstridemind@gmail.com',
@@ -101,15 +102,18 @@ const jsonLd = {
       '@type': 'MobileApplication',
       '@id': 'https://stridemind.app/#app',
       name: 'Stridemind: Brain & Balance',
-      operatingSystem: 'iOS',
+      // Both phones since the Google Play launch on 2026-12-05. Google reads a
+      // comma-separated list here; installUrl takes one URL per value.
+      operatingSystem: 'iOS, Android',
       applicationCategory: 'HealthApplication',
       author: { '@id': 'https://stridemind.app/#organization' },
-      installUrl: 'https://apps.apple.com/app/id6761288997',
+      installUrl: [APP_STORE_URL, PLAY_STORE_URL],
       description:
         'Stridemind uses dual-task walking training, combining audio-guided cognitive exercises with physical movement, to support balance and cognition in adults. Users can walk with their own podcast, audiobook or music, which pauses or lowers every few minutes for a short thinking task. Backed by a 2025 meta-analysis of 44 studies with 2,782 participants.',
       // The download itself is free (freemium with a premium subscription), so
       // a price-0 offer leads; the paid offers mirror StrideMind.storekit and
-      // Pricing.tsx and must change in the same breath as App Store pricing.
+      // Pricing.tsx and must change in the same breath as App Store or Google Play pricing
+      // (both stores carry the same prices).
       offers: [
         {
           '@type': 'Offer',
@@ -135,7 +139,7 @@ const jsonLd = {
       // No aggregateRating on purpose: the site's hard rule bans social proof
       // that is not visible and verifiable on the page, and Google treats
       // schema ratings with no on-page evidence as structured-data spam. If
-      // real App Store ratings are ever surfaced on the page itself, the
+      // real store ratings are ever surfaced on the page itself, the
       // rating can return alongside that visible block.
     },
   ],

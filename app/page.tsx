@@ -106,7 +106,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 2,
       name: 'Open Stridemind and choose your walk',
-      text: 'Launch the Stridemind app on your iPhone. You can start a walk with your own podcast, audiobook or music, or choose a guided stride from the Memory, Focus or Quick thinking groups. Put your earphones in before you head out.',
+      text: 'Launch the Stridemind app on your phone. You can start a walk with your own podcast, audiobook or music, or choose a guided stride from the Memory, Focus or Quick thinking groups. Put your earphones in before you head out.',
     },
     {
       '@type': 'HowToStep',
