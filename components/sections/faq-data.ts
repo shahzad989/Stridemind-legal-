@@ -75,7 +75,7 @@ export const FAQS = [
   },
   {
     q: 'Can I use Stridemind if I cannot get out for a walk?',
-    a: 'Yes. There are nine sessions to do at home, sitting down or standing at the kitchen counter. Two of them are free.',
+    a: 'Yes. Striddle, the five daily questions, can be played from your chair, and there are sessions to do sitting down or standing with a table or desk to hold. Striddle and two of the sessions are free.',
   },
   {
     q: 'Do I need wifi or data during my walk?',

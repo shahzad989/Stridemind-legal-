@@ -22,20 +22,29 @@ import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 // per group (app migration 057), two home sessions (lib/homeSessions.ts) and
 // story chapters 1 and 2 (lib/storyShelf.ts). "New programs added every month"
 // was removed because nothing in the app promises it.
+// 2026-12-08 (app migration 078, the free line): free is Striddle, the streak,
+// the training path, chapter 1, one own-audio walk, Walt vs June and two home
+// sessions. The nine free strides became Premium that day.
 const FREE_FEATURES = [
-  { text: 'Nine guided strides, three each for memory, focus and quick thinking', included: true },
+  { text: 'Striddle, five new questions every day', included: true },
+  { text: 'Your training path and your streak', included: true },
+  { text: 'Walt vs June, a game walk you can also play at home', included: true },
   { text: 'Two sessions you can do at home', included: true },
-  { text: 'The first two chapters of the story', included: true },
+  { text: 'The first chapter of the story', included: true },
   { text: 'Your first walk with your own podcast, audiobook or music', included: true },
   { text: 'The monthly check-in and your whole Progress screen', included: true },
   { text: 'Every walk with your own audio', included: false },
-  { text: 'The full stride library, home sessions and story', included: false },
+  { text: 'Practice at your level after Striddle, and every past Striddle', included: false },
+  { text: 'Every game walk, guided walk, home session and chapter', included: false },
 ];
 
 const PREMIUM_FEATURES = [
   { text: 'Everything in Free', included: true },
+  { text: 'Practice rounds at your level after Striddle', included: true },
+  { text: 'Every past Striddle, and a way to repair your streak', included: true },
+  { text: 'Every game walk', included: true },
   { text: 'Every walk with your own podcast, audiobook or music', included: true },
-  { text: 'The full stride library, across every intensity', included: true },
+  { text: 'Every guided walk, across every intensity', included: true },
   { text: 'All nine home sessions', included: true },
   { text: 'All eight chapters of the story', included: true },
 ];

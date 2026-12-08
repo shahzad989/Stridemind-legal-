@@ -1,15 +1,17 @@
 import Link from 'next/link';
-import { Footprints, Armchair, Headphones, BookOpen } from 'lucide-react';
+import { Footprints, Armchair, Headphones, BookOpen, CalendarDays } from 'lucide-react';
 
-// What the app offers today, each line checked against the app on 2026-12-04:
+// What the app offers today, each line checked against the app on 2026-12-08
+// (Striddle, the daily, leads since the owner's reset that day):
 // walk groups (lib/walkGroups.ts), home sessions (lib/homeSessions.ts), own
 // audio, and the story (lib/storyShelf.ts). A server component, so the text is
 // there for search engines and screen readers with nothing hidden.
 const WAYS = [
-  { Icon: Footprints, tint: 'bg-brand-light text-brand-dark', title: 'Guided strides', body: 'Short walks with a calm voice and a task for your mind, grouped into Memory, Focus and Quick thinking.' },
-  { Icon: BookOpen, tint: 'bg-honey-soft text-honey-deep', title: 'The story', body: 'Walt and June take a trip, and your walks carry them along. A new chapter opens as you go.' },
+  { Icon: CalendarDays, tint: 'bg-honey-soft text-honey-deep', title: 'Striddle, every day', body: 'Five new questions a day, the same for everyone, from easy to properly hard. Answer out loud, and watch each skill climb on your training path.' },
+  { Icon: Footprints, tint: 'bg-brand-light text-brand-dark', title: 'Game walks and guided walks', body: 'Walks built around a game with Walt, and guided walks that each work on memory, focus or quick thinking.' },
+  { Icon: BookOpen, tint: 'bg-brand-light text-brand-dark', title: 'The story', body: 'Walt and June take a trip, and your walks carry them along. A new chapter opens as you go.' },
   { Icon: Headphones, tint: 'bg-teal-soft text-teal-deep', title: 'Your own audio', body: 'Keep your podcast, audiobook or music, and a short thinking task joins in every few minutes.' },
-  { Icon: Armchair, tint: 'bg-sand text-gray-800', title: 'At home', body: 'Nine sessions to do sitting down or standing at the kitchen counter, for days when you stay in.' },
+  { Icon: Armchair, tint: 'bg-sand text-gray-800', title: 'At home', body: 'Sessions to do sitting down, or standing with a table or desk to hold, and Striddle from your chair, for days when you stay in.' },
 ];
 
 export default function WaysToTrain() {
