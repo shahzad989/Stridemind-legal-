@@ -41,7 +41,7 @@ const FREE_FEATURES = [
 const PREMIUM_FEATURES = [
   { text: 'Everything in Free', included: true },
   { text: 'Practice rounds at your level after Striddle', included: true },
-  { text: 'Every past Striddle, and a way to repair your streak', included: true },
+  { text: 'Every past Striddle, to play any day you missed', included: true },
   { text: 'Every game walk', included: true },
   { text: 'Every walk with your own podcast, audiobook or music', included: true },
   { text: 'Every guided walk, across every intensity', included: true },
