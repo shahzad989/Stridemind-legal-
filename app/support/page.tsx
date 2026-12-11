@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 // how to cancel, how billing works, and how to reach a human. Every claim is
 // constrained by the app: billing runs through the store the app came from
 // (RevenueCat under the hood, but the user-facing truth is their Apple ID or
-// Google account), there is no free trial, sessions stream audio and need a
+// Google account), the only trial is 7 days on the yearly plan (2026-12-10), sessions stream audio and need a
 // connection, and password reset is email-based.
 // 2026-12-05, Android live on Google Play: every iPhone-only step gained its
 // Android twin. Android paths name the Settings app's Apps list, which is the
@@ -156,8 +156,10 @@ export default function SupportPage() {
                   All billing runs through the store you downloaded Stridemind from: your Apple ID
                   on an iPhone, or your Google account on an Android phone, the same way as any
                   other purchase there.
-                  We never see or store your card details. There is no free trial, so nothing
-                  starts billing unless you chose it yourself.
+                  We never see or store your card details. The yearly plan starts with a 7-day
+                  free trial for new subscribers. If you cancel before the trial ends, you are not
+                  charged, and the app shows the date before you start it. Monthly has no trial, so
+                  nothing starts billing unless you chose it yourself.
                 </p>
               </div>
               <div>

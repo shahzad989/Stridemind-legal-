@@ -8,7 +8,10 @@ import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 // Every claim here is constrained by what the app actually ships:
 // - The monthly check-in, Progress screen, history, and weekly goal are FREE
 //   (deliberate product decision; the paywall never gates measurement).
-// - There is NO free trial (the app's paywall says "Subscribe Now" on purpose).
+// - 2026-12-10 (owner): the yearly plan has a 7-day free trial for new customers,
+//   set up as an introductory offer in both stores. Monthly has no trial. Say
+//   the price after the trial and that cancelling before it ends costs nothing;
+//   the app's paywall states the same terms (app repo lib/trial.ts).
 // - "Personalized difficulty", "session analytics", and "offline mode" are not
 //   app features and were removed; do not reintroduce features the app lacks.
 // - Prices match StrideMind.storekit in the app repo ($9.99/mo, $79.99/yr),
@@ -151,6 +154,9 @@ export default function Pricing() {
                 <span className="text-green-200 mb-2">/month</span>
               </div>
               <p className="text-green-200 mt-1 text-sm">or $79.99 per year, which saves 33%</p>
+              <p className="text-green-100 mt-2 text-sm">
+                The yearly plan starts with a 7-day free trial. Cancel before it ends and you pay nothing.
+              </p>
             </div>
 
             <ul className="space-y-3 mb-8 flex-1 relative">

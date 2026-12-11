@@ -104,8 +104,9 @@ The short version (the file is canonical): calm, kind, explanatory narrator. Com
 
 - `npm run build` must pass before any task is marked done.
 - **Pricing.tsx is truth-constrained** (see the comment block at the top of that file):
-  the monthly check-in, Progress, history, and weekly goal are FREE in the app; there is
-  NO free trial; "personalized difficulty", "session analytics", and "offline mode" are
+  the monthly check-in, Progress, history, and weekly goal are FREE in the app; the ONLY
+  trial is 7 days free on the yearly plan for new subscribers (since 2026-12-10), always
+  stated with the price after it and that cancelling before it ends costs nothing; "personalized difficulty", "session analytics", and "offline mode" are
   not app features. Prices ($9.99/mo, $79.99/yr) must match `StrideMind.storekit` in the
   app repo, and the Google Play base plans carry the same prices; if either store's pricing
   changes, change them here in the same breath.

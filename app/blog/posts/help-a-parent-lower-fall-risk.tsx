@@ -102,7 +102,7 @@ function Content() {
         screen to watch and nothing to configure, and if they can use a podcast app, they can use
         this. The app is free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
         <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>,
-        the first strides are free, and a monthly check-in shows them their own
+        the daily Striddle game is free, and a monthly check-in shows them their own
         progress, which tends to be the part that keeps the habit going.
       </P>
       <P>

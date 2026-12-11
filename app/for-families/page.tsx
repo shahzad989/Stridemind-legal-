@@ -109,8 +109,8 @@ const WHAT_THEY_GET = [
     body: 'Nine sessions can be done at home, sitting down or standing at the kitchen counter. They are an easy place to begin for someone who is not ready to head out.',
   },
   {
-    title: 'Free to start, nothing to cancel',
-    body: 'Nine guided strides, two home sessions and the first two story chapters are free. There is no free trial that quietly turns into a charge, so nothing is billed unless they choose it.',
+    title: 'Free to start, with nothing hidden',
+    body: "Striddle, five new questions every day, is free, along with the Walt vs June game walk, two home sessions and the first chapter of the story. The yearly plan starts with a 7-day free trial, and the app shows the price and the date it ends before they start it, so cancelling in time costs nothing.",
   },
   {
     title: 'Progress they can see',
@@ -283,8 +283,8 @@ export default function ForFamiliesPage() {
             </h2>
             <p className="text-xl text-green-100 mb-9 leading-relaxed">
               The app is free to download on iPhone and Android, there is plenty to try without paying, and
-              there is no trial that turns into a charge. Send them the link, or set it up together on
-              your next visit.
+              the yearly plan's free trial says up front what it costs afterwards. Send them the link, or set
+              it up together on your next visit.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <StoreButtons

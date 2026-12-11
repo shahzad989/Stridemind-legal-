@@ -58,7 +58,7 @@ const CLAIM_RULES = [
   },
   {
     title: 'The website matches the app.',
-    body: 'If a feature is not in the app, it is not on this site. The pricing shown here is the pricing in the App Store and on Google Play, and there is no free trial to forget about, because the app does not have one.',
+    body: 'If a feature is not in the app, it is not on this site. The pricing shown here is the pricing in the App Store and on Google Play, and the one free trial, seven days on the yearly plan, is stated with its price and end date before anyone starts it.',
   },
 ];
 

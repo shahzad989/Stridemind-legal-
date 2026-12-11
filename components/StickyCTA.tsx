@@ -59,7 +59,7 @@ export default function StickyCTA() {
             </span>
           </a>
         )}
-        <p className="text-center text-xs text-gray-500 mt-2">Free to download, and the first strides are free to try.</p>
+        <p className="text-center text-xs text-gray-500 mt-2">Free to download, and Striddle is free every day.</p>
       </div>
     </div>
   );

@@ -8,8 +8,8 @@
 //
 // Answers are constrained by the app: iPhone and Android phones (no iPad build;
 // Android on Google Play since 2026-12-05, in the countries in lib/stores.ts),
-// strides not protocols, no free trial, and the check-in/Progress/history
-// features are free.
+// strides not protocols, a 7-day free trial on the yearly plan only (since
+// 2026-12-10), and the check-in/Progress/history features are free.
 import { PLAY_COUNTRIES } from '@/lib/stores';
 
 export const FAQS = [
@@ -95,7 +95,7 @@ export const FAQS = [
   },
   {
     q: "What's the difference between free and premium?",
-    a: 'Free gives you nine guided strides, two home sessions, the first two story chapters and your first walk with your own audio, plus the monthly check-in, your Progress screen, your history, and your weekly goal. Premium unlocks every walk with your own audio, the full stride library, all nine home sessions and all eight story chapters, for $9.99 per month or $79.99 per year. There is no free trial, so nothing starts billing without you choosing it.',
+    a: "Free gives you Striddle, five new questions every day, along with your training path, your streak, the Walt vs June game walk, two home sessions, the first chapter of the story and your first walk with your own audio, plus the monthly check-in and your whole Progress screen. Premium adds practice at your level, every past Striddle, every game walk and guided walk, every walk with your own audio, all nine home sessions and all eight chapters, for $9.99 per month or $79.99 per year. The yearly plan starts with a 7-day free trial for new subscribers, and if you cancel before it ends, you pay nothing.",
   },
   {
     q: 'Is it safe if I have a balance condition or have had a fall?',

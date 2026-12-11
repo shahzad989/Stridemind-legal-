@@ -70,7 +70,7 @@ export default function Hero() {
 
             <FadeUp delay={0.4}>
               <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-base text-gray-500">
-                {['The first strides are free', 'No equipment beyond earbuds', 'On iPhone and Android'].map((item) => (
+                {['Striddle is free every day', 'No equipment beyond earbuds', 'On iPhone and Android'].map((item) => (
                   <span key={item} className="flex items-center gap-2">
                     <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="#3D6B35" strokeWidth={3} viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />

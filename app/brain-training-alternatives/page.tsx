@@ -376,8 +376,8 @@ export default function BrainTrainingAlternativesPage() {
               Try it on a walk you were taking anyway.
             </h2>
             <p className="text-xl text-green-100 mb-9 leading-relaxed">
-              Stridemind is free to download on iPhone and Android, the first strides are free to train with,
-              and there is no trial that quietly turns into a charge.
+              Stridemind is free to download on iPhone and Android, Striddle is free every day, and
+              the yearly plan starts with a 7-day free trial that you can cancel before it ends and pay nothing.
             </p>
             <StoreButtons buttonClassName="inline-flex items-center gap-2 bg-white text-gray-900 px-8 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg" />
           </div>

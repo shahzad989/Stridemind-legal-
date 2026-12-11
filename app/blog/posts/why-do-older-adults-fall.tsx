@@ -117,7 +117,7 @@ function Content() {
         your phone stays in your pocket. The app is{' '}
         free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
         <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>, the
-        first strides are free to train with, and most sessions run about four to ten minutes. It is a
+        daily Striddle game is free, and most sessions run about four to ten minutes. It is a
         wellness app, not a medical device, so if you have a diagnosed balance condition or a
         recent fall behind you, talk with your physician before starting.
       </P>
