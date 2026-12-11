@@ -23,9 +23,16 @@ export const metadata: Metadata = {
 // WHY it says the microphone stays on for the whole chapter: it does, with
 // only the moments around each question turned into words. WHY it does not say
 // recognition is always on the phone: some phones use their maker's servers.
+// 2026-12-11: the app adds PostHog screen recordings (owner wants to watch how
+// the first Apple Ads users move through the app). App setting: typed fields
+// masked, images shown, no console logs or network calls (app repo
+// lib/posthog.ts). WHY it promises only that typed text is hidden: PostHog may
+// show other on-screen text, such as the name in Home's greeting, so the page
+// must not claim all text is hidden. Apple guideline 2.5.14 wants recording
+// disclosed; this paragraph is that disclosure.
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="December 4, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 11, 2026">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your
@@ -108,8 +115,12 @@ export default function PrivacyPolicy() {
             buttons you tap, which walks you start and finish, and the details of any crash or
             error, including your phone model and system version. For a small share of app
             sessions, the crash service also keeps a short screen recording with all text and
-            images hidden, so we can see where something went wrong. This data is linked to a
-            random account number, not to your name or email address.
+            images hidden, so we can see where something went wrong. We also keep screen
+            recordings of app sessions so we can see how people find their way around Stridemind.
+            Anything you type, such as your email address and password, is hidden in them. The
+            recordings show what is on the screen and where you tap, never your camera or
+            microphone. This data is linked to a random account number, not to your name or email
+            address.
           </li>
           <li>
             <strong>Website analytics:</strong> if you visit stridemind.app in a web browser, we use
@@ -171,7 +182,8 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>PostHog</strong>: app usage analytics. Records which screens and features are
-            used, linked to a random account number.{' '}
+            used, and screen recordings of app sessions with anything you type hidden, linked to a
+            random account number.{' '}
             <a href="https://posthog.com/privacy" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
               PostHog Privacy Policy
             </a>
