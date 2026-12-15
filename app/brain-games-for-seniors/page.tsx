@@ -384,10 +384,14 @@ export default function BrainGamesPage() {
               Where Stridemind fits
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-5">
-              Stridemind plays games like these to you through your headphones while you walk. A calm
-              voice sets each round, gives you time to think, and moves on, so there is nothing to
-              read, tap or keep score of, and your phone stays in your pocket. Walks are grouped by
-              memory, focus and quick thinking, the same way this page is.
+              Stridemind plays games like these to you through your headphones. Every day there is a
+              new Striddle, five spoken questions that are the same for everyone, and you answer on a
+              walk with your phone in your pocket or from your chair. There is nothing to read or tap.
+              You can try three of its questions on our{' '}
+              <Link href="/daily-brain-games" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                daily brain games
+              </Link>{' '}
+              page.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed">
               It is a wellness app, not a medical device. It makes no claim about preventing memory

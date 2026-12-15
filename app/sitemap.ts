@@ -15,9 +15,10 @@ const FAMILIES_UPDATED = '2026-12-05'; // on iPhone and Android
 const ABOUT_UPDATED = '2026-12-04'; // the app today
 const SUPPORT_UPDATED = '2026-12-05'; // Android steps for cancel, refunds, permissions
 const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the named tests
-const ALTERNATIVES_UPDATED = '2026-12-03'; // title and heading retargeted to the searched phrase
+const ALTERNATIVES_UPDATED = '2026-12-14'; // apps named: quick picks and a side-by-side table
 const BALANCE_UPDATED = '2026-12-03'; // page launched
-const BRAIN_GAMES_UPDATED = '2026-12-03'; // page launched
+const BRAIN_GAMES_UPDATED = '2026-12-14'; // Where Stridemind fits: Striddle, link to daily brain games
+const DAILY_GAMES_UPDATED = '2026-12-14'; // page launched
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
@@ -70,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://stridemind.app/brain-games-for-seniors',
       lastModified: utc(BRAIN_GAMES_UPDATED),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://stridemind.app/daily-brain-games',
+      lastModified: utc(DAILY_GAMES_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
     },

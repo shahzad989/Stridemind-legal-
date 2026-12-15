@@ -17,14 +17,22 @@ import StoreButtons from '@/components/StoreButtons';
 // /science. Everything is in the server HTML with nothing behind an animation
 // initial state, which is what both screen readers and answer engines read.
 //
-// ON NAMING COMPETITORS
-// The category criticism here is scientific and applies to seated screen-based
-// training generally, so it is made about the category, not about any one
-// product. The single company-specific fact on the page is the FTC's own
-// published enforcement action against Lumos Labs, stated plainly with the FTC
-// as the source and no editorialising. We do not characterise any competitor's
-// current product, effectiveness, or intentions, because we have not tested
-// them and it is not our place to.
+// ON NAMING COMPETITORS (rule changed by the owner, 2026-12-14)
+// Until 2026-12-14 this page named no products. Search Console then showed it in
+// Google's top five for the questions AI assistants send while researching an
+// answer ("what are the best alternatives to lumosity?" position 4.8, "how do i
+// choose between lumosity and other brain training apps?" 4.5, "best brain
+// training apps that actually work" 5.3), so assistants were reading a page with
+// no app on it to recommend. The owner approved naming the apps ("yes name the
+// apps"). The rules that came with it:
+// - Every statement about another app comes from that company's own website or
+//   its own App Store listing, read 2026-12-14 (APPS below, source in each WHY).
+//   No third-party reviews, no prices (several companies publish none, and store
+//   prices disagree with their own sites), no judgement of whether they work.
+// - "Best for" is what each company says it is for, in our words.
+// - Stridemind is marked as ours wherever it appears, and gets its own "skip it
+//   if" line, so the table is fair enough to be worth citing.
+// - The FTC's 2016 settlement with Lumos Labs stays stated as FTC fact only.
 
 export const metadata: Metadata = {
   // TITLE RETARGETED 2026-12-03 (Search Console): the page showed 311 times in
@@ -35,16 +43,89 @@ export const metadata: Metadata = {
   // apps, which the no-competitors rule forbids.
   title: 'Brain Training Apps That Actually Work: What the Research Says | Stridemind',
   description:
-    'Most brain training apps make you better at the app. Here is what the research says actually carries into daily life, and what to look for before you pay for one.',
+    'What the research says about brain training apps, and a side-by-side of BrainHQ, Lumosity, Elevate, CogniFit, Peak and Stridemind: what each one is best for.',
   alternates: { canonical: 'https://stridemind.app/brain-training-alternatives' },
   openGraph: {
     title: 'Brain Training Apps That Actually Work: What the Research Says',
     description:
-      'The transfer problem with seated brain games, what the evidence supports instead, and how movement-based training differs.',
+      'BrainHQ, Lumosity, Elevate, CogniFit, Peak and Stridemind side by side, and what the research says carries into daily life.',
     url: 'https://stridemind.app/brain-training-alternatives',
     images: [{ url: 'https://stridemind.app/opengraph-image', width: 1200, height: 630 }],
   },
 };
+
+// The side-by-side. Facts per app, read 2026-12-14 on first-party pages only:
+// BrainHQ: brainhq.com and its FAQ ("specialized exercises for memory,
+//   attention, brain speed, people skills, decision-making, and navigation";
+//   free version = "a free exercise every day"; "more than 100 published
+//   research papers", the company's own count).
+// Lumosity: lumosity.com ("takes tasks from the lab and turns them into fun
+//   games", "a fresh set of games each day"; free training program offered).
+// Elevate: its App Store listing by Elevate Labs (focus, memory, speaking,
+//   processing speed, math; "40+ brain training games"; "a 7-day free trial as
+//   well as a basic free version"). elevateapp.com redirected off-site.
+// CogniFit: cognifit.com ("Standardized batteries measuring 20+ cognitive
+//   skills") and its App Store listing (adaptive sessions; free: "one full
+//   training session and one skill training").
+// Peak: its App Store listing by Synaptic Labs ("45+ games covering six
+//   categories", "Coffee Break" in "under five minutes", "basic version for
+//   free or upgrade to Pro").
+// Re-check these before changing a word; never add a price or a verdict.
+type AppRow = {
+  name: string;
+  ours?: boolean;
+  bestFor: string;
+  howYouPlay: string;
+  free: string;
+};
+
+const APPS: AppRow[] = [
+  {
+    name: 'Stridemind',
+    ours: true,
+    bestFor: 'A daily brain game with no screen, played on a walk or in a chair.',
+    howYouPlay: 'A voice asks five questions a day (Striddle). You answer out loud or in your head, phone in your pocket.',
+    free: 'Striddle every day, free.',
+  },
+  {
+    name: 'BrainHQ',
+    bestFor: 'Exercises built around brain speed and attention, with the most published research behind it (over 100 papers, by the company’s count).',
+    howYouPlay: 'On-screen exercises that get harder as you improve.',
+    free: 'One free exercise every day.',
+  },
+  {
+    name: 'Lumosity',
+    bestFor: 'A short, varied set of games each day for memory, attention and problem solving.',
+    howYouPlay: 'On-screen games based on lab tasks.',
+    free: 'A free version is offered.',
+  },
+  {
+    name: 'Elevate',
+    bestFor: 'Everyday word and math skills: vocabulary, speaking, reading and mental math.',
+    howYouPlay: 'A personalized workout of 3 to 5 on-screen games a day, from 40+.',
+    free: 'A basic free version, and a 7-day free trial.',
+  },
+  {
+    name: 'CogniFit',
+    bestFor: 'Measuring a wide range of thinking skills, then training them.',
+    howYouPlay: 'On-screen assessments and games that adapt to how you do.',
+    free: 'One full training session and one skill training.',
+  },
+  {
+    name: 'Peak',
+    bestFor: 'Lots of variety in short bursts, including a workout under five minutes.',
+    howYouPlay: '45+ on-screen games in six categories.',
+    free: 'A basic version is free; Pro unlocks everything.',
+  },
+];
+
+const QUICK_PICKS = [
+  { label: 'Best screen-free pick', pick: 'Stridemind (ours)', why: 'Everything is spoken, so you can play with your eyes up, on a walk or from your chair.' },
+  { label: 'Most published research', pick: 'BrainHQ', why: 'The company counts over 100 published papers on its exercises.' },
+  { label: 'Best for words and mental math', pick: 'Elevate', why: 'Its games focus on vocabulary, speaking, reading and math.' },
+  { label: 'Best for measuring your skills', pick: 'CogniFit', why: 'It offers assessments of 20+ thinking skills alongside training.' },
+  { label: 'Best for a quick daily set of games', pick: 'Lumosity or Peak', why: 'Both build a short daily workout from a large library of games.' },
+];
 
 const QA = [
   {
@@ -65,7 +146,7 @@ const QA = [
   },
   {
     q: 'How is Stridemind different from Lumosity, Elevate, or BrainHQ?',
-    a: 'Those are seated, screen-based products where you look at a device and respond by tapping. Stridemind is audio-only and designed to be used while you walk, so the thinking happens at the same time as the movement rather than instead of it. It is built for adults who want to age well, and its aim is fall risk and everyday steadiness rather than game scores.',
+    a: 'Those are screen-based apps where you look at the phone and tap. Stridemind is spoken: a voice asks the questions, and you answer out loud or in your head, so it works with the phone in your pocket. Its daily game, Striddle, is five questions a day, the same for everyone. Played on a walk, the thinking happens at the same time as the movement, which is the combination the research favours.',
   },
   {
     q: 'Does Stridemind claim to prevent dementia?',
@@ -106,6 +187,18 @@ const articleJsonLd = {
   citation: [EGM_2025.reference, GAVELIN_2021.reference, VTIME_2016.reference],
 };
 
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Brain training apps compared',
+  itemListElement: APPS.map((app, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: app.name,
+    description: `Best for: ${app.bestFor} Free: ${app.free}`,
+  })),
+};
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -142,7 +235,7 @@ const COMPARISON = [
   {
     dimension: 'How you respond',
     seated: 'Tapping or clicking, so your hands and eyes are occupied.',
-    stridemind: 'Thinking the answer. Nothing is tapped, and the phone stays in your pocket.',
+    stridemind: 'Saying the answer out loud or thinking it. Nothing is tapped, and the phone stays in your pocket.',
   },
   {
     dimension: 'What it is measured against',
@@ -159,7 +252,7 @@ const COMPARISON = [
 export default function BrainTrainingAlternativesPage() {
   return (
     <>
-      {[webPageJsonLd, articleJsonLd, breadcrumbJsonLd, faqJsonLd].map((schema, i) => (
+      {[webPageJsonLd, articleJsonLd, itemListJsonLd, breadcrumbJsonLd, faqJsonLd].map((schema, i) => (
         <script
           key={i}
           type="application/ld+json"
@@ -172,13 +265,89 @@ export default function BrainTrainingAlternativesPage() {
             paragraph still stands alone as a complete answer if lifted out. */}
         <PageHero badge="The Honest Version" title="Which brain training apps actually work in everyday life?" art={<TransferScene />}>
           <p>
-              Brain training games reliably make you better at the games. Whether that sharpness
-              travels into the rest of your life is a genuinely open question, and it is the
-              question worth asking before you subscribe to anything. This page sets out the
-              criticism of seated brain training fairly, then explains what the evidence supports
-              instead, and where Stridemind fits.
+              In short: BrainHQ has the most published research behind it, Lumosity and Peak
+              suit a quick daily set of games, Elevate leans toward words and mental math,
+              CogniFit toward measuring your skills, and Stridemind (ours) is the screen-free one,
+              a daily brain game you play out loud on a walk or in a chair. All of them make you
+              better at their games. Whether that carries into the rest of your life is the
+              question worth asking before you subscribe, and the research on it is below.
           </p>
         </PageHero>
+
+        {/* Side by side. Near the top on purpose: answer engines and skimming
+            readers take the quick picks and the table first. */}
+        <section id="compare" className="bg-canvas py-20 px-6 border-b border-gray-100">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display text-4xl text-gray-900 mb-4 leading-tight">
+              Brain training apps side by side.
+            </h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
+              What each app is for and what you can do free, taken from each company&rsquo;s own
+              website or App Store listing in December 2026. Stridemind is ours, so we have marked
+              it. We have not tested whether any of these apps, ours included, improves everyday
+              life; that question is the rest of this page. You can try three questions from
+              Stridemind&rsquo;s daily game on our{' '}
+              <Link href="/daily-brain-games" className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                daily brain games
+              </Link>{' '}
+              page.
+            </p>
+
+            <div className="grid gap-3 sm:grid-cols-2 mb-10">
+              {QUICK_PICKS.map((q) => (
+                <div key={q.label} className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+                  <p className="text-sm font-semibold text-brand uppercase tracking-wider mb-1">{q.label}</p>
+                  <p className="text-xl font-bold text-gray-900 mb-2">{q.pick}</p>
+                  <p className="text-gray-600 leading-relaxed">{q.why}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse bg-white rounded-3xl overflow-hidden shadow-sm">
+                <thead>
+                  <tr className="bg-gray-50">
+                    {['App', 'Best for', 'How you play', 'Free version'].map((h) => (
+                      <th key={h} className="text-left p-4 text-sm font-bold text-gray-700 border-b border-gray-200">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {APPS.map((app) => (
+                    <tr key={app.name} className={`border-b border-gray-100 last:border-0 ${app.ours ? 'bg-brand-muted' : ''}`}>
+                      <td className="p-4 text-sm font-semibold text-gray-900 align-top whitespace-nowrap">
+                        {app.name}
+                        {app.ours && <span className="block text-xs font-semibold text-brand">Ours</span>}
+                      </td>
+                      <td className="p-4 text-sm text-gray-700 leading-relaxed align-top">{app.bestFor}</td>
+                      <td className="p-4 text-sm text-gray-600 leading-relaxed align-top">{app.howYouPlay}</td>
+                      <td className="p-4 text-sm text-gray-600 leading-relaxed align-top">{app.free}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 mt-8">
+              <div className="bg-white rounded-3xl p-6 border-l-4 border-brand">
+                <p className="text-lg text-gray-800 leading-relaxed">
+                  <span className="font-semibold">Skip the screen-based apps</span> if you want to
+                  train away from a screen, or while your body is busy. Every one of them needs you
+                  to look at the phone and tap.
+                </p>
+              </div>
+              <div className="bg-white rounded-3xl p-6 border-l-4 border-gray-300">
+                <p className="text-lg text-gray-800 leading-relaxed">
+                  <span className="font-semibold">Skip Stridemind</span> if you enjoy visual puzzles
+                  or want to compare your scores with other people. Everything in it is spoken, and
+                  you never need to look at the screen to play.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* The transfer problem */}
         <section className="bg-brand-muted py-20 px-6 border-b border-brand-light">

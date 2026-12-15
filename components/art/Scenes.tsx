@@ -702,3 +702,54 @@ export function PostBanner({ slug, decorative, className = 'rounded-3xl' }: { sl
     </svg>
   );
 }
+
+/**
+ * Daily brain games (2026-12-14): Striddle on a morning walk. Walt on a quiet
+ * pavement at sunrise, headphones in, phone in his pocket, with today's five
+ * drawn the way the app shows them: five stops, two answered, the third being
+ * asked. WHY this picture: it says the page's one idea (a daily brain game you
+ * hear, not look at) without a screen anywhere in it, and no other page has a
+ * sunrise street.
+ */
+export function StriddleScene() {
+  return (
+    <Frame title="Sunrise on a quiet street. Walt walks with headphones in and his phone in his pocket while a voice asks question three of today's five; above him five stops, the first two ticked">
+      <rect width={480} height={400} fill="#FCE9C8" />
+      <circle cx={392} cy={238} r={70} fill={ART.sunHalo} />
+      <circle cx={392} cy={238} r={42} fill={ART.sun} />
+      {/* rooftops */}
+      <path d="M0 250 V196 L40 168 L80 196 V250 Z" fill="#E8C9A0" />
+      <rect x={96} y={204} width={70} height={46} fill="#DDBB90" />
+      <path d="M90 206 L131 176 L172 206 Z" fill="#C99E73" />
+      <path d="M300 250 V210 L336 186 L372 210 V250 Z" fill="#E8C9A0" opacity={0.85} />
+      <rect x={0} y={250} width={480} height={150} fill={ART.hillNear} />
+      <path d="M0 318 C140 300 340 300 480 318 V400 H0 Z" fill={ART.path} />
+      <Tree x={432} y={262} s={0.9} />
+      <Tree x={210} y={256} s={0.7} color={ART.hillNear} />
+      <Prints x={40} y={352} />
+      <Cast kind="walt" headphones x={196} y={352} s={0.2} />
+      {/* today's five, as the app draws them */}
+      <g transform="translate(40 36)">
+        <path d="M14 20 H322" stroke={ART.card} strokeWidth={6} strokeLinecap="round" opacity={0.9} />
+        {[0, 1, 2, 3, 4].map((i) => {
+          const cx = 14 + i * 77;
+          const done = i < 2;
+          const now = i === 2;
+          return (
+            <g key={i}>
+              <circle cx={cx} cy={20} r={now ? 18 : 14} fill={done ? ART.forest : now ? ART.honey : ART.card} />
+              {done && <path d={`M${cx - 6} 20 l4 4 l8 -9`} stroke={ART.card} strokeWidth={3.5} {...limb} />}
+              {now && <Label x={cx} y={26} size={16} weight={700} anchor="middle" color={ART.card}>3</Label>}
+            </g>
+          );
+        })}
+      </g>
+      {/* the question, heard not read */}
+      <Card x={250} y={94} w={196} h={78} rotate={-3} float={0.6}>
+        <Label x={18} y={30} size={13} color={ART.inkSoft}>Question 3 of 5</Label>
+        <Label x={18} y={56} size={17}>A riddle for you…</Label>
+      </Card>
+      <path d="M262 176 C250 196 244 206 236 214" stroke={ART.honey} strokeWidth={4} strokeDasharray="2 9" strokeLinecap="round" fill="none" />
+    </Frame>
+  );
+}
