@@ -7,7 +7,7 @@ import { POSTS, sortedPosts } from './blog/posts';
 // information and erodes trust in the sitemap. Bump the matching constant
 // when a page's content meaningfully changes.
 const HOME_UPDATED = '2026-12-05'; // Android on Google Play: both store buttons, FAQ
-const SCIENCE_UPDATED = '2026-10-17'; // added Ercan Yildiz 2024 and Cazzolli 2026 meta-analyses
+const SCIENCE_UPDATED = '2026-12-14'; // app section rewritten for Striddle, training path, own audio, home sessions, check-in
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
 const PRIVACY_UPDATED = '2026-12-04'; // spoken answers, ElevenLabs, story replies
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing

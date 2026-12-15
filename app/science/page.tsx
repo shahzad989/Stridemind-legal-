@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Does Dual-Task Training Prevent Falls? What 44 Trials Found',
     description:
-      '44 trials, 2,782 participants, and an honest account of where the evidence is weaker. The research behind dual-task training for adults 55+.',
+      '44 trials, 2,782 participants, and an honest account of where the evidence is weaker. The research behind dual-task training, and how Stridemind puts it into practice.',
     url: 'https://stridemind.app/science',
     type: 'article',
     modifiedTime: EVIDENCE_LAST_VERIFIED,
@@ -57,7 +57,7 @@ const articleSchema = {
   '@id': 'https://stridemind.app/science#article',
   headline: 'Does Dual-Task Training Prevent Falls? What 44 Trials Found',
   description:
-    'The clinical evidence for dual-task walking training as fall prevention in adults 55+, with the effect sizes, the study counts behind each figure, and the limits of the research.',
+    'The clinical evidence for dual-task walking training as fall prevention in older adults, with the effect sizes, the study counts behind each figure, and the limits of the research.',
   mainEntityOfPage: 'https://stridemind.app/science',
   dateModified: EVIDENCE_LAST_VERIFIED,
   author: {

@@ -114,12 +114,23 @@ const MECHANISM = [
 ];
 
 // --- How Stridemind applies it ---
-
+//
+// WHY REWRITTEN (2026-12-14): the old four cards ("Structured strides",
+// "Progressive difficulty", "Designed for 55+") described the app before
+// Striddle, the training path, own audio, home sessions and the check-in
+// existed, and one carried an age number, which user-facing copy no longer
+// does. Each card now names a real part of the app and, where it fits, the
+// research idea above it serves. Wording mirrors the homepage's WaysToTrain
+// and MonthlyCheckin sections so the two pages describe one app. Claims stay
+// on the method ("the kind of comparison researchers use"), never on an
+// outcome the app itself has been shown to produce.
 const APP_FEATURES = [
-  { label: 'Audio-first', detail: 'No screen interaction during sessions, so your eyes stay up and your phone stays in your pocket' },
-  { label: 'Structured strides', detail: 'Each session targets a specific combination of thinking and movement demand' },
-  { label: 'Progressive difficulty', detail: 'Strides raise the mental load as you get more comfortable' },
-  { label: 'Designed for 55+', detail: 'Pacing, voice clarity, and session length built for the people who will use it' },
+  { label: 'Striddle, every day', detail: 'Five new questions a day, the same for everyone. You answer out loud while you walk, or from your chair. They are meant to take real thought, because the task has to compete for your attention to count as dual-task training.' },
+  { label: 'Your training path', detail: 'Each kind of question is its own skill with ten levels. A level only goes up, and harder questions arrive as you get the easier ones right, so the challenge keeps pace with you.' },
+  { label: 'Game walks and guided walks', detail: 'Walks built around a game with Walt, and guided walks that each work on memory, focus or quick thinking while you keep moving.' },
+  { label: 'Your own podcast or music', detail: 'Keep listening to what you already enjoy. Every few minutes a short thinking task joins in, so an ordinary walk becomes a training walk.' },
+  { label: 'At home', detail: 'Sessions to do sitting down, and balance sessions done standing with a table or desk to hold, for days when you stay in.' },
+  { label: 'A monthly check-in', detail: 'Once a month, a short check-in compares how well you think while walking with how you do sitting still. That gap is the dual-task cost described above.' },
 ];
 
 // --- Citation groups ---
@@ -503,10 +514,10 @@ export default function ScienceContent() {
               A practical version of the training used in the trials
             </h2>
             <p className="text-xl text-gray-600 leading-relaxed">
-              Stridemind turns dual-task training into an audio-guided app for iPhone and Android that needs no
-              equipment and fits into a walk you were going to take anyway. Sessions run 5 to 15
-              minutes. The cognitive challenges come through your earphones, so your phone stays
-              in your pocket and your eyes stay on the path.
+              Stridemind turns dual-task training into an audio app for iPhone and Android that
+              needs no equipment. A calm voice gives your mind something to work on while you
+              walk, so your phone stays in your pocket and your eyes stay on the path. On days
+              you stay in, you can do it from your chair.
             </p>
           </motion.div>
 
@@ -542,7 +553,8 @@ export default function ScienceContent() {
         >
           <h2 className="font-display text-3xl text-gray-900 mb-4">Ready to try it?</h2>
           <p className="text-gray-600 mb-7">
-            Free to start. No equipment. It works on any walk.
+            Stridemind is free on the App Store and Google Play, and Striddle is free every
+            day. It works on any walk, or from your chair.
           </p>
           <StoreButtons buttonClassName="inline-flex items-center gap-2 bg-gray-900 text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-gray-800 transition-colors" />
         </motion.div>
