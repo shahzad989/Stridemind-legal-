@@ -70,8 +70,10 @@ const SAMPLES = [
   {
     kind: '3. A list',
     prompt:
-      "June's breakfast table had toast, jam, honey, cereal and orange juice. What came just after the honey?",
-    answer: 'Cereal.',
+      "June's breakfast table had toast, jam, honey, cereal and orange juice. What came just after the jam?",
+    // WHY jam, not honey: "after the honey" made the answer cereal, the same
+    // as the riddle's, and two questions with one answer reads as careless.
+    answer: 'Honey.',
   },
   {
     kind: '4. A money question',
