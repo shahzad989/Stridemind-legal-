@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { EGM_2025, EVIDENCE_LAST_VERIFIED, GAVELIN_2021, VTIME_2016 } from '@/lib/citations';
+import { CAZZOLLI_2026, EGM_2025, EVIDENCE_LAST_VERIFIED, GAVELIN_2021, VTIME_2016 } from '@/lib/citations';
 import PageHero from '@/components/PageHero';
 import { TransferScene } from '@/components/art/Scenes';
 import StoreButtons from '@/components/StoreButtons';
@@ -127,7 +127,45 @@ const QUICK_PICKS = [
   { label: 'Best for a quick daily set of games', pick: 'Lumosity or Peak', why: 'Both build a short daily workout from a large library of games.' },
 ];
 
+// Q&A REBUILT 2026-12-15 (Search Console, 28 days to 2026-12-13): Google showed
+// this page in its top ten for long questions typed the way AI search writes
+// them, for example "are paid brain games better than free ones?" (position 2.8),
+// "do brain training apps really help with memory?" (3.7), "what are the best
+// alternatives to lumosity?" (4.8), "which best brain training apps show
+// measurable results?" (8.8), "what is the best alternative to generic brain
+// games?" (10.1). Each of those now has its own heading in those words and a
+// short answer that stands alone if an AI answer quotes it. Same rules as the
+// table: facts about other apps only from APPS above, no prices, no verdicts,
+// and Cazzolli says "ranked highest", never "best" (see lib/citations.ts).
 const QA = [
+  {
+    q: 'What are the best alternatives to Lumosity?',
+    a: 'It depends on what you want from it. BrainHQ has the most published research behind it (over 100 papers, by the company’s count), Elevate focuses on words and mental math, CogniFit on measuring your thinking skills, and Peak on variety in short bursts. Stridemind (ours) is the screen-free option: a voice asks five questions a day on one theme, and you answer out loud on a walk or in a chair. The table above sets them side by side.',
+  },
+  {
+    q: 'Do brain training apps really help with memory?',
+    a: 'They improve your memory for the tasks you practise, and that is real learning. Whether it carries over to remembering names or a shopping list is less certain, because gains tend to stay close to the trained task. Across 87 trials in healthy older adults, training that combined thinking and movement at the same time ranked highest for thinking skills, and every kind of training helped compared with doing nothing (Cazzolli et al., GeroScience, 2026). Most of what those trials measured was planning and switching attention rather than memory alone.',
+  },
+  {
+    q: 'Are paid brain games better than free ones?',
+    a: 'Price is not what the research measures. The trials compare kinds of training, such as thinking alone, exercise alone, or both at once, and we know of no trial that compares free apps with paid ones. How you train matters more: in a 2026 review of 87 trials, doing thinking and movement together ranked highest for thinking skills. Most apps let you try the core of them free first. Stridemind’s daily game, Striddle, is free every day.',
+  },
+  {
+    q: 'Which brain training apps show measurable results?',
+    a: 'Every app shows scores inside its games, and those scores rise with practice. Results outside the app are harder to show. CogniFit offers assessments of 20+ thinking skills, by its own description, and BrainHQ points to its published research. Stridemind has a monthly check-in that compares how well you think while walking with how well you think sitting still, so you can watch that gap change over the months. No trial has tested Stridemind itself.',
+  },
+  {
+    q: 'How do I choose between Lumosity and other brain training apps?',
+    a: 'Start with where and when you will actually train. If you like screen games at a desk, try the free versions of Lumosity, Peak, Elevate, BrainHQ and CogniFit, and keep the one you enjoy enough to open every day. If you would rather train away from a screen, or while you walk, a spoken app like Stridemind fits that. Then check what the free version includes and how carefully the company words its claims.',
+  },
+  {
+    q: 'What is the best alternative to generic brain games?',
+    a: 'Training that combines thinking with movement. A 2021 review of randomised trials ranked doing cognitive and physical training at the same time highest of the combined approaches for thinking skills (Gavelin et al., Ageing Research Reviews), and a 2026 review of 87 trials in healthy older adults ranked it highest too (Cazzolli et al., GeroScience). You can do it with no app at all: count back in threes or name things in a category while you walk. Stridemind turns it into a daily game, with a voice asking the questions.',
+  },
+  {
+    q: 'Are there brain training apps with no ads?',
+    a: 'Stridemind has no ads. Its daily game, Striddle, is free every day, and Premium, an optional subscription, adds guided walks and more games. Free versions of other apps differ a lot, so check each one’s App Store listing for what it includes.',
+  },
   {
     q: 'Do brain training apps actually work?',
     a: 'They reliably make you better at the exercises inside the app. Whether that improvement carries into daily life is the part researchers argue about, and it is called the transfer problem. Practice effects are real learning, but getting quicker at a matching game does not automatically make you sharper in a busy supermarket, because the two situations ask different things of your brain.',
@@ -137,16 +175,12 @@ const QA = [
     a: 'The criticism is about narrow transfer, which means gains tend to stay close to the trained task rather than spreading to everyday ability. It became a consumer-protection matter in 2016, when the US Federal Trade Commission settled with the maker of Lumosity over advertising claims the agency said were not supported by the evidence the company had.',
   },
   {
-    q: 'What is a good alternative to seated brain training?',
-    a: 'Training that combines thinking with physical movement at the same time has better evidence for general benefit than either one alone. A 2021 network meta-analysis of randomised trials ranked simultaneous cognitive and physical training highest for overall thinking skills, ahead of doing the two separately and ahead of exercise on its own.',
-  },
-  {
     q: 'Is there screen-free brain training for seniors?',
     a: 'Yes. Any mental task done while walking counts, including counting backwards, naming items in a category, or holding a short list in memory. Stridemind delivers this through audio so nothing needs to be watched, and there are unguided versions you can practise on your own walk without any app at all.',
   },
   {
     q: 'How is Stridemind different from Lumosity, Elevate, or BrainHQ?',
-    a: 'Those are screen-based apps where you look at the phone and tap. Stridemind is spoken: a voice asks the questions, and you answer out loud or in your head, so it works with the phone in your pocket. Its daily game, Striddle, is five questions a day, the same for everyone. Played on a walk, the thinking happens at the same time as the movement, which is the combination the research favours.',
+    a: 'Those are screen-based apps where you look at the phone and tap. Stridemind is spoken: a voice asks the questions, and you answer out loud or in your head, so it works with the phone in your pocket. Its daily game, Striddle, is five questions a day on one theme, the same for everyone. Played on a walk, the thinking happens at the same time as the movement, which is the combination the research favours.',
   },
   {
     q: 'Does Stridemind claim to prevent dementia?',
@@ -184,7 +218,7 @@ const articleJsonLd = {
     name: 'Ibrahim Shahzad',
   },
   publisher: { '@id': 'https://stridemind.app/#organization' },
-  citation: [EGM_2025.reference, GAVELIN_2021.reference, VTIME_2016.reference],
+  citation: [CAZZOLLI_2026.reference, EGM_2025.reference, GAVELIN_2021.reference, VTIME_2016.reference],
 };
 
 const itemListJsonLd = {
@@ -285,8 +319,8 @@ export default function BrainTrainingAlternativesPage() {
               What each app is for and what you can do free, taken from each company&rsquo;s own
               website or App Store listing in December 2026. Stridemind is ours, so we have marked
               it. We have not tested whether any of these apps, ours included, improves everyday
-              life; that question is the rest of this page. You can try three questions from
-              Stridemind&rsquo;s daily game on our{' '}
+              life; that question is the rest of this page. You can play a whole day of
+              Stridemind&rsquo;s daily game, five questions on one theme, on our{' '}
               <Link href="/daily-brain-games" className="text-brand underline underline-offset-2 hover:text-brand-dark">
                 daily brain games
               </Link>{' '}
@@ -396,7 +430,21 @@ export default function BrainTrainingAlternativesPage() {
               arrangements directly, and doing both at once comes out ahead.
             </p>
 
+            {/* Cazzolli first (2026-12-15): it is the review in HEALTHY older
+                adults and the one every pitch cites, so the page and the pitches
+                point at the same evidence. Gavelin mixes in people with
+                cognitive impairment. */}
             <div className="space-y-5">
+              <div className="bg-brand-muted rounded-3xl p-7 border-l-4 border-brand">
+                <p className="text-lg text-gray-800 leading-relaxed mb-3 font-medium">
+                  {CAZZOLLI_2026.finding}
+                </p>
+                <p className="text-base text-gray-600 leading-relaxed mb-3">{CAZZOLLI_2026.basis}</p>
+                <p className="text-sm text-gray-500 italic">
+                  {CAZZOLLI_2026.authors} {CAZZOLLI_2026.journal}, {CAZZOLLI_2026.year}.
+                </p>
+              </div>
+
               <div className="bg-brand-muted rounded-3xl p-7 border-l-4 border-brand">
                 <p className="text-lg text-gray-800 leading-relaxed mb-3 font-medium">
                   {GAVELIN_2021.finding}
