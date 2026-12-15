@@ -4,6 +4,7 @@ import { EGM_2025 } from '@/lib/citations';
 import PageHero from '@/components/PageHero';
 import { StriddleScene } from '@/components/art/Scenes';
 import StoreButtons from '@/components/StoreButtons';
+import { THEMED_DAYS } from '@/lib/themedDays';
 
 // WHY THIS PAGE EXISTS (2026-12-14)
 // The app has led with Striddle, its daily brain game, since 2026-12-08, and the
@@ -213,6 +214,29 @@ export default function DailyBrainGamesPage() {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Every theme (2026-12-15): one playable page per themed day, linked
+            here so the main page passes its weight to them and readers who
+            finish breakfast have thirty more. See [theme]/page.tsx for why. */}
+        <section className="bg-canvas py-20 px-6 border-b border-gray-100">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-display text-4xl text-gray-900 mb-4 leading-tight">
+              Every theme, with answers.
+            </h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
+              Thirty themed days, five questions each, to play alone or read aloud to a group.
+            </p>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2">
+              {THEMED_DAYS.map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/daily-brain-games/${d.slug}`} className="text-brand underline underline-offset-2 hover:text-brand-dark">
+                    {d.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

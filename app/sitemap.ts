@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { POSTS, sortedPosts } from './blog/posts';
+import { THEMED_DAYS } from '@/lib/themedDays';
 
 // Real content dates, maintained by hand. The old sitemap stamped new Date()
 // on every static page at build time, so every deploy told crawlers every
@@ -19,6 +20,7 @@ const ALTERNATIVES_UPDATED = '2026-12-15'; // Q&A rebuilt around the questions S
 const BALANCE_UPDATED = '2026-12-03'; // page launched
 const BRAIN_GAMES_UPDATED = '2026-12-14'; // Where Stridemind fits: Striddle, link to daily brain games
 const DAILY_GAMES_UPDATED = '2026-12-15'; // page launched
+const THEMED_DAYS_UPDATED = '2026-12-15'; // one page per themed Striddle day, generated from the app's themed files
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
@@ -80,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...THEMED_DAYS.map((d) => ({
+      url: `https://stridemind.app/daily-brain-games/${d.slug}`,
+      lastModified: utc(THEMED_DAYS_UPDATED),
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
     {
       url: 'https://stridemind.app/about',
       lastModified: utc(ABOUT_UPDATED),
