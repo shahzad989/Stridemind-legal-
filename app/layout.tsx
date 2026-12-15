@@ -28,10 +28,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
+  // RETARGETED 2026-12-14 (owner: "still not recommended in ChatGPT, Gemini,
+  // Claude"). The old title and description described the app as fall-risk
+  // dual-task training, so search engines and AI assistants filed it there. The
+  // app has led with Striddle since 2026-12-08, and "daily brain games" is a
+  // rising search (DataForSEO, US: 390 a month in September, 1,900 in November,
+  // low competition). The title says what the app is in the words people search.
+  title: 'Stridemind: A Daily Brain Game You Play Out Loud',
   // Kept under 160 characters so search and answer engines show it untruncated.
   description:
-    'Audio-guided dual-task walking for adults, built on clinical research linking dual-task training to better balance and lower fall risk.',
+    'Striddle is a free daily brain game: five spoken questions, the same for everyone, answered out loud or in your head, on a walk or from your chair.',
   metadataBase: new URL('https://stridemind.app'),
   // Child pages that set alternates.canonical replace this whole object
   // (Next merges metadata shallowly), so the blog pages redeclare the feed
@@ -43,9 +49,9 @@ export const metadata: Metadata = {
   // file never existed). app/opengraph-image.tsx generates the real og:image,
   // and X/Twitter falls back to og:image when twitter:image is absent.
   openGraph: {
-    title: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
+    title: 'Stridemind: A Daily Brain Game You Play Out Loud',
     description:
-      'Cognitive dual-task training designed for adults. Backed by a 44-study meta-analysis.',
+      'Five spoken questions a day, the same for everyone, on a walk or from your chair. Free on iPhone and Android.',
     url: 'https://stridemind.app',
     siteName: 'Stridemind: Brain & Balance',
     type: 'website',
@@ -69,7 +75,7 @@ const jsonLd = {
       url: 'https://stridemind.app',
       name: 'Stridemind: Brain & Balance',
       description:
-        'Audio-guided dual-task walking training to reduce fall risk and improve cognition in adults.',
+        'Stridemind is a brain training app you listen to: Striddle, a free daily brain game of five spoken questions, plus game walks, guided walks and sessions at home.',
       publisher: { '@id': 'https://stridemind.app/#organization' },
       // No SearchAction here on purpose: the site has no search, and schema
       // pointing at a nonexistent search endpoint is a structured-data error.
@@ -109,7 +115,7 @@ const jsonLd = {
       author: { '@id': 'https://stridemind.app/#organization' },
       installUrl: [APP_STORE_URL, PLAY_STORE_URL],
       description:
-        'Stridemind uses dual-task walking training, combining audio-guided cognitive exercises with physical movement, to support balance and cognition in adults. Users can walk with their own podcast, audiobook or music, which pauses or lowers every few minutes for a short thinking task. Backed by a 2025 meta-analysis of 44 studies with 2,782 participants.',
+        'Stridemind is a brain training app you listen to instead of look at. Every day there is a new Striddle: five spoken questions, the same for everyone, from easy to properly hard, played on a walk or sitting down, and free. A training path shows the level reached in each kind of question. Also free: the first story chapter, one game walk, two sessions at home and one walk with your own podcast or music. Premium opens practice rounds and everything else. Thinking while walking is dual-task training, which a 2025 meta-analysis of 44 studies with 2,782 participants linked to better balance and mobility.',
       // The download itself is free (freemium with a premium subscription), so
       // a price-0 offer leads; the paid offers mirror StrideMind.storekit and
       // Pricing.tsx and must change in the same breath as App Store or Google Play pricing

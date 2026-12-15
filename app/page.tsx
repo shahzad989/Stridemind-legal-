@@ -25,7 +25,7 @@ const webPageSchema = {
   '@type': 'WebPage',
   '@id': 'https://stridemind.app/#webpage',
   url: 'https://stridemind.app',
-  name: 'Stridemind: Brain & Balance — Train Your Brain While Walking',
+  name: 'Stridemind: A Daily Brain Game You Play Out Loud',
   isPartOf: { '@id': 'https://stridemind.app/#website' },
   about: { '@id': 'https://stridemind.app/#app' },
   speakable: {

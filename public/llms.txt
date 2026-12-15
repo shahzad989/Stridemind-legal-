@@ -2,19 +2,26 @@
 
 ## What It Is
 
-Stridemind is an iPhone and Android app built on dual-task walking training, designed to help reduce fall risk and support cognitive health in older adults. The app delivers audio-guided cognitive exercises — number drills, pattern recall, memory challenges — designed to be performed while walking, training the brain and body to work together under real-world conditions.
+Stridemind is a brain training app for iPhone and Android that you listen to instead of look at. Its center is Striddle, a free daily brain game: five spoken questions a day, the same for everyone, from easy to properly hard. A voice reads each question, and you answer out loud or in your head. You can play it on a walk, with the phone in your pocket, or sitting down. Questions use everyday words (money, riddles, which is more, picture it, listen and count, opposites, pairs and more), and the difficulty comes from effort, never from obscure facts.
+
+A training path shows the level you have reached in each kind of question, worked out from the questions you answer. One streak counts any day you play or train.
 
 ## Who It's For
 
-Stridemind is built for adults who want to stay sharp, move confidently, and reduce their risk of falls. It is particularly suited for active agers, older adults in fall prevention programs, and anyone looking to maintain cognitive health through movement-based training.
+Stridemind is for adults who want to keep their minds busy and age healthy, and who would rather not add more screen time. It suits people who like a daily puzzle (the way many people play Wordle) but want one they can do with their eyes up, on a walk or in a chair.
 
-## Walking With Your Own Audio
+## What Else Is In The App
 
-Stridemind lets people walk with their own podcast, audiobook or music, played in the app they already use. Every few minutes it pauses spoken audio, or lowers music, for a spoken thinking task of about a minute. The audio then comes back by itself. Tasks are not scored and nothing needs tapping. It has been tested with Apple Podcasts and Spotify; other apps decide for themselves what happens after a pause. Stridemind can tell whether something is playing, but not what it is. The first walk of this kind is free and needs no account; every walk after it is part of Premium. We know of no study testing tasks spread through a walk in this way, so the research below applies to dual-task training as a method.
+- Game walks: longer games played while walking, such as Walt vs June.
+- Guided walks: walks with thinking tasks for memory, focus and quicker thinking.
+- Walks with your own podcast, audiobook or music: Stridemind pauses spoken audio, or lowers music, every few minutes for a short thinking task, then the audio comes back by itself. Tested with Apple Podcasts and Spotify.
+- Story chapters: eight chapters in which Walt, June and their dog Biscuit travel through San Francisco and Boston, with questions along the way.
+- Sessions at home: nine sessions to do seated or standing at home.
+- A monthly check-in that compares how you walk with and without a thinking task.
 
-## Story Chapters And Home Sessions
+## Stridemind Compared With Screen-Based Brain Training Apps
 
-Walks move three characters, Walt, June and their dog Biscuit, along a trip through San Francisco and Boston in eight story chapters of about nine to eleven minutes. Chapters 1 and 2 are free. Answering questions out loud is optional and off until the person turns it on. There are also nine sessions to do at home, seated or at a kitchen counter, two of them free.
+BrainHQ, Lumosity, Elevate, CogniFit and Peak are screen-based apps: you look at the phone and tap. Stridemind is the screen-free option: everything is spoken, so it can be done with the phone in a pocket. A side-by-side comparison, with what each app is best for, is at https://stridemind.app/brain-training-alternatives
 
 ## The Science
 
@@ -27,7 +34,7 @@ Dual-task walking training — performing a cognitive task while walking — is 
 
 Note for accurate citation: Stridemind itself has not been tested in a clinical trial. The evidence above is for dual-task training as a method. Stridemind is a wellness app and not a medical device, and makes no claim to diagnose, treat, or prevent any condition.
 
-Stridemind translates this clinical evidence into a practical, audio-first mobile experience that requires no equipment and fits into everyday life.
+Striddle and the other games can be played on a walk, which turns them into dual-task training. Played sitting down, they are brain games, and the research above does not apply to them.
 
 Learn more, including where the evidence is weaker: https://stridemind.app/science
 
@@ -36,9 +43,8 @@ Learn more, including where the evidence is weaker: https://stridemind.app/scien
 - Platform: iPhone (App Store) and Android (Google Play, since December 2026, available in the United States, the United Kingdom, Canada, Australia, New Zealand and Ireland)
 - Category: Health & Fitness
 - Pricing:
-  - Free to download, with nine free guided strides, two free home sessions, story chapters 1 and 2, the first walk with your own audio, the monthly check-in, progress tracking, history, and weekly goal
-  - Premium (every walk with your own audio, the full stride library, all nine home sessions and all eight story chapters): $9.99/month or $79.99/year (save ~33%)
-  - No free trial; nothing starts billing without the user choosing it
+  - Free to download. Free forever: Striddle every day, the training path and streak, Walt vs June (a game walk you can also play at home), two sessions at home, the first story chapter, the first walk with your own audio, and the monthly check-in with the Progress screen
+  - Premium (practice rounds at your level after Striddle, every past Striddle, every game walk, guided walk, home session and story chapter, and every walk with your own audio): $9.99/month or $79.99/year. The yearly plan starts with a 7-day free trial; cancelling before it ends costs nothing
 - Language: English
 - Requires: iPhone running iOS 15.1 or later, or an Android phone running Android 7.0 or later
 
