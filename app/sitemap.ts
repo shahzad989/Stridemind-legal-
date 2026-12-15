@@ -18,7 +18,7 @@ const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the n
 const ALTERNATIVES_UPDATED = '2026-12-14'; // apps named: quick picks and a side-by-side table
 const BALANCE_UPDATED = '2026-12-03'; // page launched
 const BRAIN_GAMES_UPDATED = '2026-12-14'; // Where Stridemind fits: Striddle, link to daily brain games
-const DAILY_GAMES_UPDATED = '2026-12-14'; // page launched
+const DAILY_GAMES_UPDATED = '2026-12-15'; // page launched
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);

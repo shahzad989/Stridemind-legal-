@@ -20,10 +20,16 @@ import StoreButtons from '@/components/StoreButtons';
 // age labels in copy (2026-12-05), and "brain games for adults" is searched 3.5
 // times as often as "brain games for seniors".
 //
-// TRY ONE NOW: three real questions from Striddle's bank (riddles g09, prices
-// m43, which-is-more v20 in the app repo's docs/game-banks), so the page lets a
-// reader play before downloading. Plain <details> elements: no JavaScript, and
-// the answers stay in the HTML for search engines and screen readers.
+// TRY ONE NOW: a whole themed Striddle, breakfast, so the page lets a reader
+// play before downloading. WHY one theme (owner, 2026-12-15): Striddle days are
+// moving to one open theme each, which Walt names up front ("Today's Striddle is
+// all about breakfast"), and the owner is pitching outlets that will click
+// through here; a sample of three unrelated bank questions no longer showed what
+// a day feels like. Questions 1 to 4 are the breakfast sample day in the app
+// repo's docs/game-banks/themed-days.md (riddle, listen and count, lists, money),
+// question 5 is the voiced "name as many" breakfast topic (bonus-round.md,
+// target five). Plain <details> elements: no JavaScript, and the answers stay in
+// the HTML for search engines and screen readers.
 //
 // CLAIM DISCIPLINE: practice makes you better at the questions; nothing here
 // says Striddle makes anyone sharper or prevents decline. The one research line
@@ -33,7 +39,7 @@ import StoreButtons from '@/components/StoreButtons';
 const PAGE_URL = 'https://stridemind.app/daily-brain-games';
 const TITLE = 'Daily Brain Games: Striddle, Five Free Questions You Play Out Loud';
 const DESCRIPTION =
-  'Striddle is a free daily brain game for adults: five spoken questions a day, the same for everyone, answered on a walk or from your chair. Try three now.';
+  'Striddle is a free daily brain game for adults: five spoken questions a day on one theme, the same for everyone, answered on a walk or from your chair. Try a whole one now.';
 
 export const metadata: Metadata = {
   title: `${TITLE} | Stridemind`,
@@ -47,28 +53,45 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME = 'Breakfast';
+
 const SAMPLES = [
   {
-    kind: 'A riddle',
-    prompt: 'It has a bark but no bite, and leaves but never goes. What is it?',
-    answer: 'A tree. It has bark, and it has leaves.',
+    kind: '1. A riddle',
+    prompt: 'I come in a box, you pour me into a bowl, and you add milk. What am I?',
+    answer: 'Cereal.',
   },
   {
-    kind: 'A money question',
-    prompt: 'A plant costs thirteen dollars, and you pay with a hundred dollars. How many dollars do you get back?',
-    answer: 'Eighty-seven dollars.',
+    kind: '2. Listen and count',
+    prompt:
+      'Listen for the word egg. Walt cracked an egg, June boiled an egg, and Biscuit stole an egg off the plate while nobody was looking. How many times did I say it?',
+    answer: 'Three times.',
   },
   {
-    kind: 'Which is more',
-    prompt: 'Half of ninety, or a quarter of two hundred. Which is more?',
-    answer: 'A quarter of two hundred. Half of ninety is forty-five, and a quarter of two hundred is fifty.',
+    kind: '3. A list',
+    prompt:
+      "June's breakfast table had toast, jam, honey, cereal and orange juice. What came just after the honey?",
+    answer: 'Cereal.',
+  },
+  {
+    kind: '4. A money question',
+    prompt:
+      'You buy three croissants at ninety cents each and a coffee at a dollar fifty. You pay with five dollars. How many cents do you get back?',
+    answer:
+      'Eighty cents. The croissants come to two dollars seventy, the coffee makes it four dollars twenty, and five dollars minus four twenty is eighty cents.',
+  },
+  {
+    kind: '5. Name as many',
+    prompt: 'Name as many breakfast foods as you can. Get five for the point. You have twenty seconds. Go.',
+    answer:
+      'Anything you would eat or drink at breakfast counts: toast, eggs, cereal, porridge, bacon, yogurt, fruit, coffee, tea, juice and many more. In the app, the phone counts the different ones it hears, and five or more gets the point.',
   },
 ];
 
 const HOW = [
   {
-    title: 'Five questions, new every day',
-    body: 'Every day there is a new Striddle, and everyone gets the same five. It starts easy and ends properly hard, so the last question takes real thought.',
+    title: 'Five questions on one theme, new every day',
+    body: 'Every day there is a new Striddle, and everyone gets the same five. Walt names the day\'s theme first, like breakfast or the beach, and every question is about it. It starts easy and gets properly hard, and the last question asks you to name as many as you can in twenty seconds.',
   },
   {
     title: 'You hear them, you never read them',
@@ -156,7 +179,7 @@ export default function DailyBrainGamesPage() {
         <PageHero badge="Striddle" title="Daily brain games you play out loud" art={<StriddleScene />}>
           <p>
             Daily brain games work best when they are short, new every day, and the same for
-            everyone. Striddle is ours: five spoken questions a day, from easy to properly hard,
+            everyone. Striddle is ours: five spoken questions a day on one theme, from easy to properly hard,
             that you answer on a walk with your phone in your pocket or from your chair. It is free
             every day.
           </p>
@@ -166,11 +189,12 @@ export default function DailyBrainGamesPage() {
         <section className="bg-brand-muted py-20 px-6 border-b border-brand-light">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-4 leading-tight">
-              Try three Striddle questions now.
+              Try a whole Striddle: {THEME.toLowerCase()}.
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              These come from Striddle&rsquo;s own question bank. In the app, Walt reads them to
-              you. Here, read one, look away, and answer it in your head before you open the answer.
+              In the app, Walt opens with &ldquo;Today&rsquo;s Striddle is all about
+              breakfast&rdquo; and reads each question to you. Here, read one, look away, and
+              answer it in your head before you open the answer.
             </p>
             <div className="space-y-4">
               {SAMPLES.map((s) => (
