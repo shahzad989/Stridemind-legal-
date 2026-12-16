@@ -4,8 +4,9 @@ import { motion } from 'framer-motion';
 import AudioShelf from '@/components/AudioShelf';
 
 // The answer to the question four people asked in the first round of feedback:
-// "why not just listen to an audiobook?" Sits straight after the hero because
-// it is the thing no recording or brain game offers.
+// "why not just listen to an audiobook?" It is
+// the thing no recording or brain game offers. Pale green behind the card so it
+// stands apart from the cream sections on either side.
 //
 // Every line is limited to what the device tests showed: spoken audio pauses
 // and comes back, music is lowered and never paused, and the app can only tell
@@ -30,7 +31,7 @@ const BEATS = [
 
 export default function OwnAudio() {
   return (
-    <section id="own-audio" className="bg-canvas py-24 px-6">
+    <section id="own-audio" className="bg-brand-light py-24 px-6">
       <div className="card max-w-6xl mx-auto p-8 sm:p-14">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 mb-12">
         <motion.div
@@ -79,12 +80,6 @@ export default function OwnAudio() {
             </motion.div>
           ))}
         </div>
-
-        <p className="mt-14 pt-8 border-t border-line text-lg text-gray-600 leading-relaxed max-w-3xl">
-          Stridemind can tell whether something is playing, so it knows when to wait for you. It
-          can&apos;t tell what you are listening to. Your first walk like this is free, and you
-          don&apos;t need an account to try it.
-        </p>
       </div>
     </section>
   );

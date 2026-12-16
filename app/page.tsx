@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Hero from '@/components/sections/Hero';
 import WhatItSoundsLike from '@/components/sections/WhatItSoundsLike';
 import WaysToTrain from '@/components/sections/WaysToTrain';
-import Story from '@/components/sections/Story';
 import OwnAudio from '@/components/sections/OwnAudio';
 import HowItWorks from '@/components/sections/HowItWorks';
 import WhyDualTask from '@/components/sections/WhyDualTask';
@@ -150,12 +149,13 @@ export default function Home() {
           2026-12-04 redesign put the feature list, the story and own audio
           straight after How It Works, so a newcomer met Walt and June before
           learning why walking and thinking go together. This is the order the
-          site had from April to November, with those three sections after it. */}
+          site had from April to November, with the features after it. The
+          story's own section was removed the same day (owner): its card in
+          WaysToTrain says enough for a first visit. */}
       <WhyDualTask />
       <TheScience />
       <WhoItsFor />
       <WaysToTrain />
-      <Story />
       <OwnAudio />
       {/* The check-in sits right before Pricing on purpose: it is the "and
           you can verify it is working" beat, and its measurement features

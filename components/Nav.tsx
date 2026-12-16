@@ -14,7 +14,6 @@ import { useDevicePlatform } from '@/lib/useDevicePlatform';
 // the homepage.
 const NAV_LINKS = [
   { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'The Story', href: '/#story' },
   { label: 'The Science', href: '/science' },
   { label: 'For Families', href: '/for-families' },
   { label: 'Blog', href: '/blog' },
