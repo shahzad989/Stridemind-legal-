@@ -8,7 +8,6 @@ import WhyDualTask from '@/components/sections/WhyDualTask';
 import TheScience from '@/components/sections/TheScience';
 import WhoItsFor from '@/components/sections/WhoItsFor';
 import MonthlyCheckin from '@/components/sections/MonthlyCheckin';
-import Pricing from '@/components/sections/Pricing';
 import FAQ from '@/components/sections/FAQ';
 import { FAQS } from '@/components/sections/faq-data';
 import CallToAction from '@/components/sections/CallToAction';
@@ -157,11 +156,10 @@ export default function Home() {
       <WhoItsFor />
       <WaysToTrain />
       <OwnAudio />
-      {/* The check-in sits right before Pricing on purpose: it is the "and
-          you can verify it is working" beat, and its measurement features
-          are free, which defuses the paywall question Pricing then answers. */}
+      {/* No pricing section since 2026-12-15 (owner: it doesn't need to be
+          there). The FAQ still answers what is free, what Premium costs and
+          how the trial works. */}
       <MonthlyCheckin />
-      <Pricing />
       <FAQ />
       <CallToAction />
     </>

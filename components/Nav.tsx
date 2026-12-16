@@ -17,7 +17,6 @@ const NAV_LINKS = [
   { label: 'The Science', href: '/science' },
   { label: 'For Families', href: '/for-families' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Pricing', href: '/#pricing' },
   { label: 'FAQ', href: '/#faq' },
 ];
 

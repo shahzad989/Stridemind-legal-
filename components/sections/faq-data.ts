@@ -10,6 +10,15 @@
 // Android on Google Play since 2026-12-05, in the countries in lib/stores.ts),
 // strides not protocols, a 7-day free trial on the yearly plan only (since
 // 2026-12-10), and the check-in/Progress/history features are free.
+//
+// The free and Premium answer below is the only place the homepage states
+// prices since the pricing section was removed (owner, 2026-12-15). Prices match
+// StrideMind.storekit in the app repo ($9.99/mo, $79.99/yr) and the Google Play
+// base plans; the free list matches the app's free line (app migration 078). If
+// a store price or the free line changes, change this, app/layout.tsx, llms.txt
+// and ai.txt together. Always state the price after the trial, and that
+// cancelling before it ends costs nothing. "Personalized difficulty", "session
+// analytics" and "offline mode" are not app features.
 import { PLAY_COUNTRIES } from '@/lib/stores';
 
 export const FAQS = [

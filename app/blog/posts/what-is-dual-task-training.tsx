@@ -182,11 +182,9 @@ function Content() {
       <P>
         The app is free to download on the <TextLink href={APP_STORE_URL}>App Store</TextLink> and{' '}
         <TextLink href={PLAY_STORE_URL}>Google Play</TextLink>,
-        with a set of free strides plus progress tracking and a monthly check-in
-        included. You can read about what is free and what is premium on our{' '}
-        <TextLink href="/#pricing">pricing section</TextLink>, or browse the{' '}
-        <TextLink href="/#faq">frequently asked questions</TextLink> if you are wondering about
-        session length, safety, or cancellation.
+        with a free game every day, progress tracking and a monthly check-in
+        included. The <TextLink href="/#faq">frequently asked questions</TextLink> explain what is
+        free and what is premium, along with session length, safety, and cancellation.
       </P>
 
       <Sources

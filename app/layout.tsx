@@ -123,7 +123,7 @@ const jsonLd = {
         'Stridemind is a brain training app you listen to instead of look at. Every day there is a new Striddle: five spoken questions, the same for everyone, from easy to properly hard, played on a walk or sitting down, and free. A training path shows the level reached in each kind of question. Also free: the first story chapter, one game walk, two sessions at home and one walk with your own podcast or music. Premium opens practice rounds and everything else. Thinking while walking is dual-task training, which a 2025 meta-analysis of 44 studies with 2,782 participants linked to better balance and mobility.',
       // The download itself is free (freemium with a premium subscription), so
       // a price-0 offer leads; the paid offers mirror StrideMind.storekit and
-      // Pricing.tsx and must change in the same breath as App Store or Google Play pricing
+      // components/sections/faq-data.ts and must change in the same breath as App Store or Google Play pricing
       // (both stores carry the same prices).
       offers: [
         {

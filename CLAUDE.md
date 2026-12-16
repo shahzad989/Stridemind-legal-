@@ -64,11 +64,14 @@ components/
   sections/                 → Landing sections, rendered in this order:
     Hero.tsx                →   hand-built mockup of the app's real Cockpit screen
     HowItWorks.tsx          →   step 3 is "think along", never "respond to prompts"
+    WhatItSoundsLike.tsx    →   real lines and times from Hold the Story
     WhyDualTask.tsx         →   comparison table vs walking / brain games
     TheScience.tsx          →   28+ RCTs / EGM 2025 stats (citations verified 2026)
     WhoItsFor.tsx
-    Pricing.tsx             →   free vs premium; see Hard Rules below
-    FAQ.tsx
+    WaysToTrain.tsx
+    OwnAudio.tsx
+    MonthlyCheckin.tsx
+    FAQ.tsx                 →   faq-data.ts holds the answers, prices included (no pricing section since 2026-12-15)
     CallToAction.tsx
 
 public/
@@ -103,7 +106,7 @@ The short version (the file is canonical): calm, kind, explanatory narrator. Com
 ## Hard Rules
 
 - `npm run build` must pass before any task is marked done.
-- **Pricing.tsx is truth-constrained** (see the comment block at the top of that file):
+- **Anything about price or what is free is truth-constrained** (see the comment at the top of `components/sections/faq-data.ts`):
   the monthly check-in, Progress, history, and weekly goal are FREE in the app; the ONLY
   trial is 7 days free on the yearly plan for new subscribers (since 2026-12-10), always
   stated with the price after it and that cancelling before it ends costs nothing; "personalized difficulty", "session analytics", and "offline mode" are

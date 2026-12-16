@@ -6,7 +6,7 @@
   html {
     scroll-behavior: smooth;
     /* The fixed 64px header would otherwise cover anchor targets
-       (#faq, #pricing, #how-it-works) when they scroll into view. */
+       (#faq, #how-it-works) when they scroll into view. */
     scroll-padding-top: 5rem;
   }
 
