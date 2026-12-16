@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/sections/Hero';
+import WhatItSoundsLike from '@/components/sections/WhatItSoundsLike';
 import WaysToTrain from '@/components/sections/WaysToTrain';
 import Story from '@/components/sections/Story';
 import OwnAudio from '@/components/sections/OwnAudio';
@@ -144,6 +145,7 @@ export default function Home() {
       />
       <Hero />
       <HowItWorks />
+      <WhatItSoundsLike />
       {/* WHY the reasons come before the features (owner, 2026-12-15): the
           2026-12-04 redesign put the feature list, the story and own audio
           straight after How It Works, so a newcomer met Walt and June before
