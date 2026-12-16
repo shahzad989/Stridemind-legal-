@@ -6,7 +6,7 @@ import { POSTS, sortedPosts } from './blog/posts';
 // page had just changed; a signal that is always "today" carries no
 // information and erodes trust in the sitemap. Bump the matching constant
 // when a page's content meaningfully changes.
-const HOME_UPDATED = '2026-12-14'; // title, description and app description lead with Striddle
+const HOME_UPDATED = '2026-12-15'; // opening text covers the whole app; reasons and science come before features
 const SCIENCE_UPDATED = '2026-12-14'; // app section rewritten for Striddle, training path, own audio, home sessions, check-in
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
 const PRIVACY_UPDATED = '2026-12-04'; // spoken answers, ElevenLabs, story replies

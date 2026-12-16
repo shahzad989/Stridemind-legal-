@@ -144,12 +144,17 @@ export default function Home() {
       />
       <Hero />
       <HowItWorks />
-      <WaysToTrain />
-      <Story />
-      <OwnAudio />
+      {/* WHY the reasons come before the features (owner, 2026-12-15): the
+          2026-12-04 redesign put the feature list, the story and own audio
+          straight after How It Works, so a newcomer met Walt and June before
+          learning why walking and thinking go together. This is the order the
+          site had from April to November, with those three sections after it. */}
       <WhyDualTask />
       <TheScience />
       <WhoItsFor />
+      <WaysToTrain />
+      <Story />
+      <OwnAudio />
       {/* The check-in sits right before Pricing on purpose: it is the "and
           you can verify it is working" beat, and its measurement features
           are free, which defuses the paywall question Pricing then answers. */}

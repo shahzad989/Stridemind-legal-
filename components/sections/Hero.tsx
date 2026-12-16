@@ -46,12 +46,16 @@ export default function Hero() {
 
             <FadeUp delay={0.2}>
               {/* hero-description is a marker class referenced by the speakable
-                  schema selector in app/page.tsx; keep them in sync. */}
+                  schema selector in app/page.tsx; keep them in sync.
+                  WHY Striddle is not named here (owner, 2026-12-15: "you make
+                  everything too much about striddle"): a first-time visitor has
+                  never heard the word, so this says what Stridemind is and
+                  covers the whole app. Owner approved this text word for word. */}
               <p className="hero-description text-xl text-gray-600 leading-relaxed mb-10 max-w-xl">
-                Every day there is a new Striddle: five questions, the same for everyone, that you
-                answer out loud on a walk or from your chair. Your training path shows each skill climb,
-                and Walt and June keep you company. Built on peer-reviewed dual-task research and made
-                for adults who want to age well.
+                Stridemind is brain training you listen to, with your phone in your pocket. Play a
+                spoken game as you walk, follow a guided walk, or keep your own podcast on while short
+                thinking tasks join in. On days you stay in, you can train from your chair. It is built
+                on peer-reviewed dual-task research and made for adults who want to age well.
               </p>
             </FadeUp>
 
@@ -70,7 +74,7 @@ export default function Hero() {
 
             <FadeUp delay={0.4}>
               <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-base text-gray-500">
-                {['Striddle is free every day', 'No equipment beyond earbuds', 'On iPhone and Android'].map((item) => (
+                {['There is a free game every day', 'No equipment beyond earbuds', 'On iPhone and Android'].map((item) => (
                   <span key={item} className="flex items-center gap-2">
                     <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="#3D6B35" strokeWidth={3} viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />

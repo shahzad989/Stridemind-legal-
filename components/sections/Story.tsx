@@ -1,7 +1,7 @@
 import { Cast, Biscuit } from '@/components/art/Cast';
 
 // The app's story (lib/storyShelf.ts and lib/trip.ts in the app repo). Chapter
-// titles, the free first two, and "answer out loud" being optional are product
+// titles, chapter 1 being the free one (chapter 2 went Premium on 2026-12-08), and "answer out loud" being optional are product
 // truths. Walt's old job comes from docs/cast.md.
 const CITIES = [
   { city: 'San Francisco', chapters: ['The Golden Gate Bridge', 'The Cable Car Hill', 'Fisherman’s Wharf', 'Lombard Street'], start: 1 },
@@ -38,7 +38,7 @@ export default function Story() {
                   <li key={title} className="flex items-center gap-4 text-lg text-gray-700">
                     <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-honey-soft font-display font-bold text-honey-deep">{start + i}</span>
                     <span className="flex-1">{title}</span>
-                    {start + i <= 2 && <span className="rounded-full bg-brand-light px-3 py-1 text-sm font-semibold text-brand-dark">Free</span>}
+                    {start + i === 1 && <span className="rounded-full bg-brand-light px-3 py-1 text-sm font-semibold text-brand-dark">Free</span>}
                   </li>
                 ))}
               </ol>

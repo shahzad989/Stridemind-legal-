@@ -49,7 +49,7 @@ export default function CallToAction() {
           />
 
           <p className="mt-8 text-green-200 text-sm">
-            The app is free to download, and Striddle is free every day.
+            The app is free to download, with a free game every day.
           </p>
         </motion.div>
       </div>
