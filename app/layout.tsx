@@ -4,6 +4,7 @@ import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
+import CampaignLinks from '@/components/CampaignLinks';
 import MotionProvider from '@/components/MotionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -185,6 +186,7 @@ export default function RootLayout({
         </MotionProvider>
         <Footer />
         <StickyCTA />
+        <CampaignLinks />
         <Analytics debug={process.env.NODE_ENV !== 'production'} />
         <SpeedInsights />
         <Script
