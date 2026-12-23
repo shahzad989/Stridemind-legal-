@@ -176,8 +176,13 @@ export default function Footer() {
               lists stridemind.app in its source preferences tool (see
               app/layout.tsx), but the button itself is harmless either way. */}
           <div {...{ 'google-add-preferred-source-btn': '', 'data-theme': 'light' }} />
+          {/* The legal name is here on purpose (owner, 2026-12-23): Meta's
+              business verification refused the domain until the legal business
+              name appeared on the site. A sole proprietor's legal name is the
+              owner's own, so it must match the EIN letter exactly. Don't remove
+              it while the Meta business portfolio stays verified. */}
           <p className="text-gray-600 text-sm text-center">
-            © {year} Stridemind: Brain & Balance. All rights reserved. Not a medical device. For wellness purposes only.
+            © {year} Stridemind: Brain & Balance, operated by Ibrahim Shahzad. All rights reserved. Not a medical device. For wellness purposes only.
           </p>
         </div>
       </div>
