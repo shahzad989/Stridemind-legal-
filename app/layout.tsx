@@ -166,6 +166,12 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="google-site-verification" content="qjXQUwFUkucJ9hPibIva1I1vghLWQouBRtNmFJepr2E" />
+        {/* Meta business verification (owner, 2026-12-23): proves the business
+            owns stridemind.app so the Creator Marketing Hub opens. Verifying
+            by domain was the only route, since the phone step needs a bill in
+            the owner's own name. Keep it: Meta re-checks the tag, and removing
+            it can un-verify the domain. */}
+        <meta name="facebook-domain-verification" content="i2qja67aoumwza0vwj8bgknx8br1eh" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
