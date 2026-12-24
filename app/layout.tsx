@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import CampaignLinks from '@/components/CampaignLinks';
 import MotionProvider from '@/components/MotionProvider';
+import NotOnInvites from '@/components/NotOnInvites';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Script from 'next/script';
@@ -186,10 +187,13 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Nav />
+        <NotOnInvites>
+          <Nav />
+        </NotOnInvites>
         <MotionProvider>
           <main id="main-content">{children}</main>
         </MotionProvider>
+        <NotOnInvites>
         <Footer />
         <StickyCTA />
         <CampaignLinks />
@@ -218,6 +222,7 @@ export default function RootLayout({
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
+        </NotOnInvites>
       </body>
     </html>
   );
