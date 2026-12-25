@@ -37,9 +37,11 @@ export const metadata: Metadata = {
 // (completions.score.bonus.heard), not without it; steps and distance are saved
 // with every walk, not only check-ins; "how did you hear about us" is gone and
 // creator codes came instead.
+// 2026-12-25: notifications about people you share with (app repo migration 091)
+// go through Expo and Apple or Google. Reminders are still made on the phone.
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="December 24, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 25, 2026">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your
@@ -184,6 +186,11 @@ export default function PrivacyPolicy() {
           activity, and nobody gets a message about it. Jigsaw pieces you added to a group&apos;s
           picture stay there without your name. If someone removes you from a group, the people who
           lead it can still see your first name in a list, so they can let you back in.
+        </p>
+        <p>
+          If you allow notifications, we use Expo, together with Apple or Google, to deliver them to
+          your phone. A notification about someone you share with can include their first name and
+          what they did, such as playing today&apos;s Striddle or sending you a message.
         </p>
       </LegalSection>
 
