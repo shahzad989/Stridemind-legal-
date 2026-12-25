@@ -30,9 +30,16 @@ export const metadata: Metadata = {
 // show other on-screen text, such as the name in Home's greeting, so the page
 // must not claim all text is hidden. Apple guideline 2.5.14 wants recording
 // disclosed; this paragraph is that disclosure.
+// 2026-12-24: sharing with people you know (app repo docs/together/README.md,
+// migrations 086 to 089), and four lines the app had outgrown: spoken answers
+// are used in Striddle and the games too; the "name as many" question always
+// sends its recording to ElevenLabs and its words are kept WITH the account
+// (completions.score.bonus.heard), not without it; steps and distance are saved
+// with every walk, not only check-ins; "how did you hear about us" is gone and
+// creator codes came instead.
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="December 11, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 24, 2026">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your
@@ -59,7 +66,8 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Usage data:</strong> the training sessions you complete, their duration, your
-            activity history within the app, and the weekly goal you set.
+            activity history within the app, your game scores and which questions you got right,
+            and the weekly goal you set.
           </li>
           <li>
             <strong>Check-in results:</strong> if you take the optional cognitive check-ins, we store
@@ -70,29 +78,38 @@ export default function PrivacyPolicy() {
             <strong>Motion data during sessions:</strong>{' '}with your permission, the app reads step
             counts from your phone&apos;s built-in motion sensors while a session or check-in is
             running, to confirm you were walking and to measure your walking pace. A summary, such
-            as steps per minute, may be stored with your check-in results. The app does not read
+            as your steps, distance and steps per minute, is stored with your walks and check-in
+            results. The app does not read
             motion data outside of an active session or check-in.
           </li>
           <li>
             <strong>Answers to the setup questions:</strong> when you first open the app, you can
-            answer a few optional questions, such as what you would like to work on, how often and
-            when you usually walk, and how you heard about Stridemind. Your answers set your
-            reminder time and weekly goal, and they are recorded with your app usage data. A first
-            name you give there stays on your phone until you create an account.
+            answer a few optional questions, such as what you would like to work on and when you
+            would like a reminder. Your answers are recorded with your app usage data.
           </li>
           <li>
-            <strong>Spoken answers (optional):</strong>{' '}in story chapters you can choose to answer Walt and June&apos;s questions out loud. Stridemind uses your phone&apos;s microphone for this only if you turn it on and give your permission. The microphone stays on while a chapter plays, and the app listens for your answer in the few seconds around each question.
+            <strong>Creator codes:</strong>{' '}if you type in a code from someone who recommended
+            Stridemind, we save it with your account, so we know who sent you.
+          </li>
+          <li>
+            <strong>Spoken answers (optional):</strong>{' '}in Striddle, the other games and the story chapters, you can choose to answer questions out loud. Stridemind uses your phone&apos;s microphone for this only if you turn it on and give your permission. The microphone stays on while the game or chapter plays, and the app listens for your answer in the few seconds around each question.
             <p className="mt-2">
               Your phone&apos;s speech recognition turns your answer into words. This often happens on the phone itself, but on some phones the speech service run by Apple, Google or your phone&apos;s maker may process the audio on its own servers.
             </p>
             <p className="mt-2">
-              When your phone cannot make out an answer, the app sends that one short recording over an encrypted connection, through our server, to a company called ElevenLabs, which turns it into text. This can happen with any question in a chapter. The words the question expects may be sent along with it. We do not send ElevenLabs your name, email address or account details. A recording can also pick up other sounds or voices near you.
+              When your phone cannot make out an answer, the app sends that one short recording over an encrypted connection, through our server, to a company called ElevenLabs, which turns it into text. This can happen with any question. When a question asks you to name as many things as you can, the recording of your answer, about twenty seconds long, is always sent this way so that none of them are missed. The words the question expects may be sent along with it. We do not send ElevenLabs your name, email address or account details. A recording can also pick up other sounds or voices near you.
             </p>
             <p className="mt-2">
-              Neither the app nor our server keeps recordings of your voice. A recording is held briefly in temporary storage on your phone and is then deleted. If the app closes unexpectedly, anything left over is deleted the next time a chapter starts.
+              Neither the app nor our server keeps recordings of your voice. A recording is held briefly in temporary storage on your phone and is then deleted. If the app closes unexpectedly, anything left over is deleted the next time a game or chapter starts.
             </p>
             <p className="mt-2">
-              When a question has expected answers and the app cannot match what it heard to one of them, we save the words it heard, along with the chapter, the question, the type of phone and the app version, so we can get better at understanding answers. These words are saved without your name or account. We do not save what you say to open questions about yourself.
+              When a question has expected answers and the app cannot match what it heard to one of them, we save the words it heard, along with the game or chapter, the question, the type of phone and the app version, so we can get better at understanding answers. These words are saved without your name or account. We do not save what you say to open questions about yourself.
+            </p>
+            <p className="mt-2">
+              The &ldquo;name as many&rdquo; question is different. The words we heard are saved with your score, in your account, and they are deleted when you delete your account.
+            </p>
+            <p className="mt-2">
+              We also save whether each game question was answered correctly and how quickly, without your name or account, so we can tell which questions are too easy or too hard.
             </p>
             <p className="mt-2">
               You can turn spoken answers off at any time in the app&apos;s Settings, or by turning off microphone access for Stridemind in your phone&apos;s settings.
@@ -100,6 +117,13 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Story chapters and replies:</strong>{' '}we save the chapters you finish to your account, along with which chapters you answered out loud and the replies you tap to Walt and June&apos;s questions after a walk. Your replies and your chapter scores are also recorded with your app usage data.
+          </li>
+          <li>
+            <strong>Sharing with people you know (optional):</strong>{' '}you can connect with
+            another person, or start or join a group. We save who you are connected with, the name
+            of a group, the name you choose for yourself in it, and the short ready-made messages
+            you send, such as &ldquo;Nice walk.&rdquo; We never read the contacts on your phone. The
+            next section explains who can see what.
           </li>
           <li>
             <strong>Subscription status:</strong> whether you have an active premium subscription,
@@ -132,6 +156,34 @@ export default function PrivacyPolicy() {
         <p>We do not collect precise location data. We do not sell your data, and we do not use it for advertising.</p>
       </LegalSection>
 
+      <LegalSection title="Sharing With People You Know">
+        <p>
+          Nothing is shared with anyone else in the app until you agree to connect with them. Once
+          you are connected, these people can see:
+        </p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>Your first name, or the name you choose for yourself in a group.</li>
+          <li>The days you played Striddle. Once they have played that day too, they can also see your score and which questions you got right or missed. In a group of seven or more people, they see only how many people got each question right.</li>
+          <li>The day and length of your walks and sessions at home. A group also shows who has walked the most this week.</li>
+          <li>The jigsaw pieces you add to your shared picture, and who started or leads a group.</li>
+          <li>The messages you send them.</li>
+        </ul>
+        <p>
+          They cannot see where you walked, what you said out loud, your check-in results, your
+          email address, or anything you did before the day you connected.
+        </p>
+        <p>
+          An invitation link shows your first name, and the name of the group if there is one, to
+          anyone who opens it while it still works. Please send it only to people you know.
+        </p>
+        <p>
+          You can stop sharing or leave a group at any time. The others can then no longer see your
+          activity, and nobody gets a message about it. Jigsaw pieces you added to a group&apos;s
+          picture stay there without your name. If someone removes you from a group, the people who
+          lead it can still see your first name in a list, so they can let you back in.
+        </p>
+      </LegalSection>
+
       <LegalSection title="How We Use Your Data">
         <ul className="list-disc pl-6 space-y-2">
           <li>To display your training history and progress inside the app.</li>
@@ -139,6 +191,7 @@ export default function PrivacyPolicy() {
           <li>To show how your check-in results change over time on your Progress screen.</li>
           <li>To tell whether Stridemind heard your spoken answer correctly, and to carry the story on from what you said.</li>
           <li>To improve how Stridemind understands spoken answers.</li>
+          <li>To show your activity to the people you choose to connect with, and theirs to you.</li>
           <li>To manage your account and subscription status.</li>
           <li>To find and fix problems, and to learn which parts of the app people use.</li>
           <li>
@@ -213,7 +266,7 @@ export default function PrivacyPolicy() {
             </a>
           </li>
           <li>
-            <strong>ElevenLabs</strong>: turns speech into text. It is used only if you have turned on spoken answers and your phone could not make out an answer.{' '}
+            <strong>ElevenLabs</strong>: turns speech into text. It is used only if you have turned on spoken answers, for answers your phone could not make out and for questions that ask you to name as many things as you can.{' '}
             <a href="https://elevenlabs.io/privacy-policy" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
               ElevenLabs Privacy Policy
             </a>
@@ -314,7 +367,8 @@ export default function PrivacyPolicy() {
         </ul>
         <p>
           Our legal basis for processing your data is the performance of our contract with you
-          (providing the app and its features). To exercise any of these rights or to lodge a
+          (providing the app and its features). Spoken answers and sharing with other people happen
+          only with your consent, which you can withdraw at any time in the app. To exercise any of these rights or to lodge a
           complaint, contact us at{' '}
           <a href="mailto:appstridemind@gmail.com" className="text-brand-dark hover:text-brand underline">appstridemind@gmail.com</a>.
           You also have the right to lodge a complaint with your local data protection authority.

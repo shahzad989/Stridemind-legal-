@@ -96,6 +96,7 @@ export default function DeleteAccount() {
           <li>Your account, including your name, your email address, and your password.</li>
           <li>Your walk history, your story progress and replies, and your weekly goal.</li>
           <li>Your check-in results, including the walking pace and step summaries stored with them.</li>
+          <li>Your connections with other people, your place in any group, and the messages you sent each other in the app. Jigsaw pieces you added to a group&apos;s picture stay there without your name, and a group you started carries on for the others.</li>
           <li>Any feedback you sent from inside the app.</li>
         </ul>
         <p>
