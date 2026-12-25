@@ -3,10 +3,13 @@ import { headers } from 'next/headers';
 import { AppleIcon, GooglePlayIcon } from '@/components/StoreIcons';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
 import { readInvite, type Invite } from '@/lib/invite';
+import { doorMat } from '@/lib/doorMat';
 import OpenInApp from './OpenInApp';
 
-// The page an invite link opens (owner approved the drawing, 2026-12-24).
-// One button for someone who has the app, two steps for someone who doesn't.
+// The page an invite link opens (owner picked "a place by the door", 2026-12-24).
+// WHY getting the app is the big button and opening it the small one: most
+// people who are invited don't have Stridemind, and the first version's big
+// button did nothing for them.
 // It only READS the invite: message apps open links by themselves to draw a
 // preview, so merely opening the page must never use the link up.
 
@@ -14,16 +17,16 @@ type Props = { params: Promise<{ token: string }> };
 
 function headline(invite: Invite): string {
   if (invite.state === 'dead') return 'This invitation has stopped working.';
-  if (invite.state === 'unknown') return 'Someone you know would like to share Stridemind with you.';
+  if (invite.state === 'unknown') return 'Someone you know is saving you a place.';
   return invite.groupName
-    ? `${invite.firstName} would like you to join ${invite.groupName} on Stridemind.`
-    : `${invite.firstName} would like to share Stridemind with you.`;
+    ? `${invite.firstName} is saving you a place in ${invite.groupName}.`
+    : `${invite.firstName} is saving you a place.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { token } = await params;
   const title = headline(await readInvite(token));
-  const description = 'You each do your own, and see how the other is getting on.';
+  const description = 'Stridemind is an app that trains your mind while you walk, or while you sit at home.';
   return {
     title,
     description,
@@ -35,35 +38,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function Paths({ initial }: { initial: string }) {
+function Mat({ name, dead }: { name: string | null; dead: boolean }) {
+  // A name too long for its half of the mat is left to the headline.
+  const fits = name && Array.from(name).length <= 14 ? name : null;
   return (
-    <svg viewBox="0 0 390 190" role="img" aria-label="Two walking paths that meet and carry on as one" className="block w-full">
-      <rect width="390" height="190" fill="#FBE6C4" />
-      <circle cx="300" cy="46" r="22" fill="#F2B85A" />
-      <path d="M0 92 C 90 52 190 98 390 62 L390 190 L0 190 Z" fill="#CFE0C8" />
-      <path d="M0 122 C 120 96 250 130 390 104 L390 190 L0 190 Z" fill="#9CBF92" />
-      <path d="M30 200 C 90 140 186 168 196 118 C 200 98 216 92 222 86 L230 86 C 226 96 214 104 212 120 C 206 176 120 166 84 200 Z" fill="#F1E4C8" />
-      <path d="M360 200 C 306 150 222 168 212 120 L196 118 C 196 176 276 176 306 200 Z" fill="#F1E4C8" />
-      <circle cx="100" cy="160" r="17" fill="#A8741A" />
-      <text x="100" y="166" textAnchor="middle" className="font-display" fontSize="17" fill="#FFFFFF">{initial}</text>
-      <circle cx="292" cy="160" r="17" fill="#2F7D78" />
-      <text x="292" y="167" textAnchor="middle" className="font-display" fontSize="22" fill="#FFFFFF">+</text>
+    <svg
+      viewBox="0 0 390 392"
+      role="img"
+      aria-label={dead ? 'A pair of walking shoes on a door mat' : 'A pair of walking shoes on a door mat, with an empty place beside them'}
+      className="block w-full"
+    >
+      {doorMat({ saved: !dead })}
+      {fits && <text x="123" y="296" textAnchor="middle" className="font-display" fontSize={Array.from(fits).length > 9 ? 15 : 20} fill="#FFFFFF">{fits}</text>}
+      {!dead && <text x="269" y="296" textAnchor="middle" className="font-display" fontSize="20" fill="#FFFFFF">You</text>}
     </svg>
   );
 }
-
-function Step({ n, children }: { n: number; children: React.ReactNode }) {
-  return (
-    <li className="flex gap-3">
-      <span aria-hidden="true" className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm text-white">
-        {n}
-      </span>
-      <div className="flex-1 pt-0.5">{children}</div>
-    </li>
-  );
-}
-
-const STORE = 'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-gray-900 px-3 font-display text-[15px] text-white';
 
 export default async function InvitePage({ params }: Props) {
   const { token } = await params;
@@ -83,11 +73,10 @@ export default async function InvitePage({ params }: Props) {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col">
       <div className="overflow-hidden sm:mt-8 sm:rounded-3xl">
-        {/* Array.from keeps a first letter outside the basic alphabet whole. */}
-        <Paths initial={name ? Array.from(name)[0].toUpperCase() : ''} />
+        <Mat name={name} dead={invite.state === 'dead'} />
       </div>
       <div className="flex flex-col gap-4 px-6 pb-6 pt-6">
-        <h1 className="font-display text-[29px] leading-[35px] [overflow-wrap:anywhere]">{headline(invite)}</h1>
+        <h1 className="font-display text-[33px] leading-[38px] [overflow-wrap:anywhere]">{headline(invite)}</h1>
 
         {invite.state === 'dead' ? (
           <>
@@ -104,33 +93,24 @@ export default async function InvitePage({ params }: Props) {
         ) : (
           <>
             <p className="text-[17px] leading-relaxed text-gray-800">
-              Stridemind trains your mind while you walk, or while you sit at home. You each do your own, and see how{' '}
-              {invite.state === 'live' && invite.groupName ? 'the others are' : 'the other is'} getting on.
+              Stridemind is an app that trains your mind while you walk, or while you sit at home. You each do your own, and then see how you{' '}
+              {invite.state === 'live' && invite.groupName ? 'all' : 'both'} did.
             </p>
             {phone ? (
-              <OpenInApp href={appLink} />
+              <>
+                <a href={android ? PLAY_STORE_URL : APP_STORE_URL} className="btn btn-sage mt-1 w-full min-h-[56px] gap-2.5 !rounded-full text-lg">
+                  {android ? <GooglePlayIcon /> : <AppleIcon />}Get the free app
+                </a>
+                <p className="text-center text-base text-gray-700 [overflow-wrap:anywhere]">
+                  Then come back and tap {name ? `${name}'s link` : 'the link'} again.
+                </p>
+                <OpenInApp href={appLink} />
+              </>
             ) : (
               <p className="rounded-2xl bg-teal-soft px-5 py-4 text-[17px] text-teal-deep">
                 Stridemind is a phone app. Please open this link on your iPhone or Android phone.
               </p>
             )}
-            <section className="card mt-2 p-5">
-              <h2 className="font-display text-[19px]">If you don&apos;t have the app yet</h2>
-              <ol className="mt-4 flex flex-col gap-4 text-base">
-                <Step n={1}>
-                  <p>Get the free app.</p>
-                  <div className="mt-3 flex gap-2">
-                    <a href={APP_STORE_URL} className={STORE}><AppleIcon />App Store</a>
-                    <a href={PLAY_STORE_URL} className={STORE}><GooglePlayIcon />Google Play</a>
-                  </div>
-                </Step>
-                <Step n={2}>
-                  <p className="[overflow-wrap:anywhere]">
-                    Go back to {name ? `${name}'s message` : 'the message'} and tap the link again.
-                  </p>
-                </Step>
-              </ol>
-            </section>
           </>
         )}
       </div>
