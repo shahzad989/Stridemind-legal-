@@ -130,6 +130,9 @@ export default function PrivacyPolicy() {
             managed through RevenueCat.
           </li>
           <li>
+            <strong>Our App Store ads (iPhone only):</strong>{' '}if you found Stridemind through one of our ads in the App Store, Apple tells our subscription service, RevenueCat, which of our ads it was. This lets us see which ads lead to trials and subscriptions.
+          </li>
+          <li>
             <strong>Feedback you send:</strong>{' '}if you use Share Feedback in the app, we store your
             message, the topic you chose, your app version, and your phone&apos;s system version, so
             we can read it and fix what you describe.
@@ -153,7 +156,7 @@ export default function PrivacyPolicy() {
             This applies only to browsing our website, not to your account or your use of the app.
           </li>
         </ul>
-        <p>We do not collect precise location data. We do not sell your data, and we do not use it for advertising.</p>
+        <p>We do not collect precise location data. We do not sell your data, and we do not use it to show you ads.</p>
       </LegalSection>
 
       <LegalSection title="Sharing With People You Know">
@@ -200,7 +203,7 @@ export default function PrivacyPolicy() {
             to our servers.
           </li>
         </ul>
-        <p>We do not sell your data. We do not use your data for advertising.</p>
+        <p>We do not sell your data. We do not use your data to show you ads.</p>
       </LegalSection>
 
       <LegalSection title="Data Security">
