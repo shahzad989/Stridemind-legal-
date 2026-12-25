@@ -8,7 +8,11 @@ import { ALL_CITATIONS, EVIDENCE_LAST_VERIFIED } from '@/lib/citations';
 // engines ask whether the method works, so the title is now that question. The
 // brand still appears, just after the thing being asked about.
 export const metadata: Metadata = {
-  title: 'Does Dual-Task Training Prevent Falls? What 44 Trials Found | Stridemind',
+  // Brand dropped from the end (draft, 2026-12-24): with it the title was 72
+  // characters and Google cut it. The page had 170 views and no clicks at
+  // position 10 in the 28 days to Dec 23. Google shows the site name above the
+  // title anyway.
+  title: 'Does Dual-Task Training Prevent Falls? What 44 Trials Found',
   description:
     'A 2025 meta-analysis of 44 trials found dual-task training improves balance and mobility in older adults. The evidence, the effect sizes, and where it runs out.',
   alternates: { canonical: 'https://stridemind.app/science' },

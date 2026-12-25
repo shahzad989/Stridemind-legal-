@@ -12,16 +12,21 @@
 // Next's own inline bootstrap; going nonce-based would force dynamic
 // rendering of every page, which is a bad trade for a static marketing site.
 // 'unsafe-inline' in style-src covers framer-motion's inline style writes.
+//
+// Google Analytics (2026-12-24): its script has been in app/layout.tsx
+// since 2026-08-22, but this policy never allowed its hosts, so browsers block it
+// and no visit is counted. These are the hosts Google lists for GA4 without ads
+// features (developers.google.com/tag-platform/security/guides/csp).
 const securityHeaders = [
   {
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com",
       "font-src 'self'",
-      "connect-src 'self' https://vitals.vercel-insights.com",
+      "connect-src 'self' https://vitals.vercel-insights.com https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com",
       "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",

@@ -5,14 +5,14 @@ import { FamilyScene } from '@/components/art/Scenes';
 import StoreButtons from '@/components/StoreButtons';
 
 export const metadata: Metadata = {
-  title: 'For Families — Stridemind: Brain & Balance',
+  title: 'Help a Parent Lower Their Fall Risk | Stridemind',
   // Plain apostrophes here: these are JS strings, not JSX, so an HTML entity
   // would render literally in the meta tags.
   description:
     "For adult children and caregivers: what actually lowers a parent's fall risk, why constant caution backfires, and how to help with dignity.",
   alternates: { canonical: 'https://stridemind.app/for-families' },
   openGraph: {
-    title: 'Help a Parent Lower Their Fall Risk — Stridemind for Families',
+    title: 'Help a Parent Lower Their Fall Risk | Stridemind for Families',
     description:
       "What actually lowers a parent's fall risk, why constant caution backfires, and how to help without taking over.",
     url: 'https://stridemind.app/for-families',

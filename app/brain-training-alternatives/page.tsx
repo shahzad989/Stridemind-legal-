@@ -41,12 +41,18 @@ export const metadata: Metadata = {
   // answering the one people typed. The new title uses their words; the page
   // still answers it honestly (what works and why) rather than ranking named
   // apps, which the no-competitors rule forbids.
-  title: 'Brain Training Apps That Actually Work: What the Research Says | Stridemind',
+  // SHORTENED AND SHARPENED (draft, 2026-12-24): three weeks on, the 28 days to
+  // Dec 23 show 799 views and 2 clicks, and 93 views at position 8.3 with no
+  // click for "best brain training apps that actually work". The old title ran to
+  // 74 characters, so Google cut it, and it never said that six apps are compared
+  // side by side, which the page has done since 2026-12-14. "Best" stays out: the
+  // page gives no verdicts and does not rank the apps.
+  title: 'Brain Training Apps That Actually Work? 6 Compared',
   description:
-    'What the research says about brain training apps, and a side-by-side of BrainHQ, Lumosity, Elevate, CogniFit, Peak and Stridemind: what each one is best for.',
+    'BrainHQ, Lumosity, Elevate, CogniFit, Peak and Stridemind side by side: what each is best for, what is free, and what the research says carries into daily life.',
   alternates: { canonical: 'https://stridemind.app/brain-training-alternatives' },
   openGraph: {
-    title: 'Brain Training Apps That Actually Work: What the Research Says',
+    title: 'Brain Training Apps That Actually Work? 6 Compared',
     description:
       'BrainHQ, Lumosity, Elevate, CogniFit, Peak and Stridemind side by side, and what the research says carries into daily life.',
     url: 'https://stridemind.app/brain-training-alternatives',

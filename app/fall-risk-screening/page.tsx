@@ -37,9 +37,11 @@ export const metadata: Metadata = {
   // volume, so the audience stays the one named in the WHY block above. The new
   // title names the tests; the hard line (screening predicts, never diagnoses,
   // never a self-test) is unchanged.
-  title: 'Fall Risk Assessment Tests Explained: Timed Up and Go, Chair Stand, 4-Stage Balance | Stridemind',
+  // SHORTENED (draft, 2026-12-24): the title was 96 characters, so Google cut it
+  // before the last two test names. Same words, same tests, inside about 60.
+  title: 'Fall Risk Tests: Timed Up and Go, Chair Stand, 4-Stage Balance',
   description:
-    'How a fall risk assessment works: what the Timed Up and Go, 30-Second Chair Stand and 4-Stage Balance Test measure, what a dual-task version adds, and what the results can and cannot tell you.',
+    'What the Timed Up and Go, the 30-Second Chair Stand and the 4-Stage Balance Test measure, and what the results can and cannot tell you.',
   alternates: { canonical: 'https://stridemind.app/fall-risk-screening' },
   openGraph: {
     title: 'Fall Risk Assessment Tests Explained: Timed Up and Go, Chair Stand, 4-Stage Balance',

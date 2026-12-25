@@ -5,7 +5,7 @@ import { PostBanner } from '@/components/art/Scenes';
 import { formatPostDate } from './posts/shared';
 
 export const metadata: Metadata = {
-  title: 'Blog — Stridemind: Brain & Balance',
+  title: 'Blog | Stridemind',
   description:
     'Plain-language articles on dual-task training, walking, balance, and staying sharp as you age, grounded in peer-reviewed research.',
   alternates: {

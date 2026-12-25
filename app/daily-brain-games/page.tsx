@@ -42,7 +42,10 @@ const DESCRIPTION =
   'Striddle is a free daily brain game for adults: five spoken questions a day on one theme, the same for everyone, answered on a walk or from your chair. Try a whole one now.';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Stridemind`,
+  // Brand dropped from the end (draft, 2026-12-24): with it the title was 79
+  // characters, so Google cut it mid-sentence. The words before it are unchanged:
+  // this page has the best click rate on the site (2.7%).
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {

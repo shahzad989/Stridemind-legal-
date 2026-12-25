@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero';
 import { StoryScene } from '@/components/art/Scenes';
 
 export const metadata: Metadata = {
-  title: 'About — Stridemind: Brain & Balance',
+  title: 'About Stridemind',
   description:
     'Who builds Stridemind, why it exists, and the rules we follow when we make claims about fall prevention and cognitive training.',
   alternates: { canonical: 'https://stridemind.app/about' },
