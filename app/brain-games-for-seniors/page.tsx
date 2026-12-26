@@ -368,7 +368,11 @@ export default function BrainGamesPage() {
             <p className="text-lg text-gray-700 leading-relaxed">
               If you try it, keep it safe. Choose a quiet, familiar route, play at a pace that leaves
               your walking comfortable, and pause the game whenever you cross a road. The walking always
-              comes first. For the honest version of what brain games can and cannot do, read{' '}
+              comes first. Our page of{' '}
+              <Link href="/brain-exercises-while-walking" className="text-brand underline">
+                brain exercises to do while walking
+              </Link>{' '}
+              has nine made for a walk. For the honest version of what brain games can and cannot do, read{' '}
               <Link href="/brain-training-alternatives" className="text-brand underline">
                 brain training apps that actually work
               </Link>

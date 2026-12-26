@@ -127,6 +127,8 @@ function Content() {
       </UL>
 
       <P>
+        For more to try on a walk, see our nine{' '}
+        <TextLink href="/brain-exercises-while-walking">brain exercises to do while walking</TextLink>.
         If you would like to practice the moves on their own first, our page of{' '}
         <TextLink href="/balance-exercises-for-seniors">balance exercises for seniors</TextLink>{' '}
         gives step-by-step instructions. If you are a physical or occupational therapist, you are

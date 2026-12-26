@@ -753,3 +753,63 @@ export function StriddleScene() {
     </Frame>
   );
 }
+
+/**
+ * Brain exercises while walking (2026-12-25): June and Biscuit passing a row of
+ * houses, keeping three counts at once. WHY this picture: it plays one of the
+ * page's own exercises, and the tally on the card is the true count of what is
+ * drawn (two red doors, one dog, one bicycle), so a reader can check it. If a
+ * door, dog or bicycle is ever added or removed, change the tally too, and keep June clear of
+ * the doors.
+ */
+export function WalkingExercisesScene() {
+  const red = '#C4553F';
+  const houses = [
+    { x: 14, wall: '#F3DDB8', roof: '#B98A5E', door: red, no: '12' },
+    { x: 168, wall: '#E3ECDD', roof: '#7C9A6B', door: ART.teal, no: '14' },
+    { x: 322, wall: '#F6E7D0', roof: '#A9785A', door: red, no: '16' },
+  ];
+  const tally = [
+    ['Red doors', 2],
+    ['Dogs', 1],
+    ['Bicycles', 1],
+  ] as const;
+  return (
+    <Frame title="June walks past a row of three houses with Biscuit the dog, headphones on. A card keeps three counts at once: two red doors, one dog and one bicycle, which is what the picture shows">
+      <rect width={480} height={400} fill="#D5E9EE" />
+      {houses.map((h) => (
+        <g key={h.no} transform={`translate(${h.x} 0)`}>
+          <rect x={0} y={176} width={144} height={128} fill={h.wall} />
+          <path d="M-10 180 L72 122 L154 180 Z" fill={h.roof} />
+          <rect x={18} y={200} width={40} height={40} rx={4} fill="#fff" />
+          <rect x={22} y={204} width={32} height={32} rx={2} fill="#A9CCD6" />
+          <path d="M38 204 V236 M22 220 H54" stroke="#fff" strokeWidth={3} />
+          <rect x={84} y={222} width={40} height={82} rx={4} fill={h.door} />
+          <circle cx={116} cy={266} r={3} fill={ART.sunHalo} />
+          <rect x={90} y={196} width={28} height={19} rx={5} fill={ART.card} />
+          <Label x={104} y={210.5} size={13} weight={700} anchor="middle">{h.no}</Label>
+        </g>
+      ))}
+      <rect x={0} y={300} width={480} height={100} fill="#E7DCC8" />
+      <rect x={0} y={300} width={480} height={7} fill="#CDBFA6" />
+      <path d="M120 307 L96 400 M250 307 L244 400 M380 307 L400 400" stroke="#D6C9B1" strokeWidth={2.5} />
+      {/* the bicycle, against the middle house */}
+      <g transform="translate(180 274) scale(0.9)" fill="none" stroke={ART.navy} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
+        <circle cx={0} cy={16} r={17} />
+        <circle cx={50} cy={16} r={17} />
+        <path d="M0 16 L15 -8 H40 L22 16 Z M22 16 L13 -14 M7 -15 H19 M50 16 L38 -17 M38 -17 L47 -20" stroke={ART.honeyDark} />
+      </g>
+      <Cast kind="june" headphones x={52} y={376} s={0.22} />
+      <Biscuit x={344} y={380} s={0.2} />
+      {/* the three counts */}
+      <Card x={296} y={10} w={168} h={94} rotate={2} float={0.6}>
+        {tally.map(([what, n], i) => (
+          <g key={what} transform={`translate(18 ${28 + i * 26})`}>
+            <Label x={0} y={0} size={16}>{what}</Label>
+            <path d={Array.from({ length: n }, (_, k) => `M${112 + k * 11} 1 V-13`).join(' ')} stroke={ART.forest} strokeWidth={4} strokeLinecap="round" />
+          </g>
+        ))}
+      </Card>
+    </Frame>
+  );
+}

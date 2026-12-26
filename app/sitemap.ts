@@ -19,6 +19,7 @@ const ALTERNATIVES_UPDATED = '2026-12-15'; // Q&A rebuilt around the questions S
 const BALANCE_UPDATED = '2026-12-03'; // page launched
 const BRAIN_GAMES_UPDATED = '2026-12-14'; // Where Stridemind fits: Striddle, link to daily brain games
 const DAILY_GAMES_UPDATED = '2026-12-15'; // page launched
+const WALKING_EXERCISES_UPDATED = '2026-12-26'; // page launched
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
@@ -77,6 +78,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://stridemind.app/daily-brain-games',
       lastModified: utc(DAILY_GAMES_UPDATED),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://stridemind.app/brain-exercises-while-walking',
+      lastModified: utc(WALKING_EXERCISES_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
