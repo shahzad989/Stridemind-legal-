@@ -41,6 +41,9 @@ export const metadata: Metadata = {
 // go through Expo and Apple or Google. Reminders are still made on the phone.
 // 2026-12-28: the day's mystery can be played at /today, so what a browser sends
 // is described too (app repo supabase/functions/web-mystery).
+// 2026-12-28: games send words they did not recognise to Anthropic for a second
+// look (app repo lib/secondLook.ts, supabase/functions/walt), and Anthropic joins
+// the list of services.
 export default function PrivacyPolicy() {
   return (
     <LegalLayout title="Privacy Policy" lastUpdated="December 28, 2026">
@@ -105,6 +108,9 @@ export default function PrivacyPolicy() {
             </p>
             <p className="mt-2">
               In Striddle you can also choose to talk with Walt, and his replies are made by AI. When you do, the words you said are sent through our server to Anthropic, whose AI, Claude, writes his reply. ElevenLabs turns that reply into his voice. Your name, your email address and your account are not sent to either company. Our server keeps Walt&apos;s reply, and what you guessed or asked about, so that the same reply can be used again. Nothing kept with it says who you are. To stop one person using up the day&apos;s replies, it also counts turns under a scrambled code that changes every day. What you and Walt said stays on your phone, so you can read it afterwards. If you report something Walt said, that part of the conversation is sent to us with your report. You can turn Walt&apos;s live replies off at any time in Settings.
+            </p>
+            <p className="mt-2">
+              In the games, practice and the story chapters, the app sometimes hears your words but does not recognise them as the answer. If you have agreed to this in the app, it then sends the words, the question and its right answers through our server to Anthropic, where Claude checks whether you had it right. The recording is never sent to Anthropic, and neither are your name, your email address or your account. Our server does not keep the words it passes on for this check. To stop one person using up the day&apos;s checks, it counts them under a scrambled code that changes every day. Turning off Walt&apos;s live replies or spoken answers in Settings turns this off too.
             </p>
             <p className="mt-2">
               Neither the app nor our server keeps recordings of your voice. A recording is held briefly in temporary storage on your phone and is then deleted. If the app closes unexpectedly, anything left over is deleted the next time a game or chapter starts.
@@ -290,6 +296,12 @@ export default function PrivacyPolicy() {
             <strong>ElevenLabs</strong>: turns speech into text. It is used only if you have turned on spoken answers, for answers your phone could not make out and for questions that ask you to name as many things as you can.{' '}
             <a href="https://elevenlabs.io/privacy-policy" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
               ElevenLabs Privacy Policy
+            </a>
+          </li>
+          <li>
+            <strong>Anthropic</strong>: its AI, Claude, writes Walt&apos;s live replies and checks spoken answers the app did not recognise. It receives words, never recordings.{' '}
+            <a href="https://www.anthropic.com/legal/privacy" className="text-brand-dark hover:text-brand underline" target="_blank" rel="noopener noreferrer">
+              Anthropic Privacy Policy
             </a>
           </li>
           <li>
