@@ -88,6 +88,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/make-a-mystery"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
+                  >
+                    Make a Mystery for Someone
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/daily-brain-games"
                     className="text-gray-600 hover:text-brand transition-colors text-base"
                   >

@@ -75,6 +75,9 @@ const nextConfig = {
       },
       // A later rule wins where both set the same header.
       { source: '/today', headers: playHeaders },
+      // The presents people make: writing one talks to the same server.
+      { source: '/for/:id', headers: [...playHeaders, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] },
+      { source: '/make-a-mystery', headers: playHeaders },
       {
         // An invite page's address is the key to that invite (app/with), so it
         // is never passed on as a referrer, kept by a cache, or indexed.

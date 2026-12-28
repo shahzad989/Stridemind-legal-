@@ -12,7 +12,7 @@ export default function StickyCTA() {
   const platform = useDevicePlatform();
   // WHY not beside the mystery: the bar would lie over the line people type in,
   // and that page offers the app itself when the game is over.
-  const playing = usePathname() === '/today';
+  const playing = /^\/(today|make-a-mystery|for\/.+)$/.test(usePathname() ?? '');
 
   useEffect(() => {
     const onScroll = () => {

@@ -19,6 +19,7 @@ const ALTERNATIVES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const BALANCE_UPDATED = '2026-12-03'; // page launched
 const BRAIN_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const TODAY_UPDATED = '2026-12-28'; // page launched: the day's mystery, played in a browser
+const MAKE_UPDATED = '2026-12-28'; // page launched: a mystery for someone you love
 const DAILY_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const WALKING_EXERCISES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 
@@ -83,6 +84,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: utc(TODAY_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: 'https://stridemind.app/make-a-mystery',
+      lastModified: utc(MAKE_UPDATED),
+      changeFrequency: 'monthly',
+      priority: 0.7,
     },
     {
       url: 'https://stridemind.app/daily-brain-games',
