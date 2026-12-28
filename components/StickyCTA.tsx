@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AppleIcon, GooglePlayIcon } from '@/components/StoreIcons';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/stores';
@@ -9,6 +10,9 @@ import { useDevicePlatform } from '@/lib/useDevicePlatform';
 export default function StickyCTA() {
   const [visible, setVisible] = useState(false);
   const platform = useDevicePlatform();
+  // WHY not beside the mystery: the bar would lie over the line people type in,
+  // and that page offers the app itself when the game is over.
+  const playing = usePathname() === '/today';
 
   useEffect(() => {
     const onScroll = () => {
@@ -19,6 +23,7 @@ export default function StickyCTA() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  if (playing) return null;
   return (
     <div
       className={`sm:hidden fixed bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${

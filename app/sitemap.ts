@@ -18,6 +18,7 @@ const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the n
 const ALTERNATIVES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const BALANCE_UPDATED = '2026-12-03'; // page launched
 const BRAIN_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
+const TODAY_UPDATED = '2026-12-28'; // page launched: the day's mystery, played in a browser
 const DAILY_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const WALKING_EXERCISES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 
@@ -72,6 +73,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://stridemind.app/brain-games-for-seniors',
       lastModified: utc(BRAIN_GAMES_UPDATED),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      // 'monthly' is about the page. The mystery on it is new every day, and is
+      // never in the page's own words (app/today/page.tsx).
+      url: 'https://stridemind.app/today',
+      lastModified: utc(TODAY_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
     },

@@ -80,6 +80,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/today"
+                    className="text-gray-600 hover:text-brand transition-colors text-base"
+                  >
+                    Play Today&rsquo;s Mystery
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/daily-brain-games"
                     className="text-gray-600 hover:text-brand transition-colors text-base"
                   >

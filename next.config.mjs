@@ -44,6 +44,19 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
 ];
 
+// The day's mystery is played at /today (2026-12-28): its server and Walt's
+// recordings are at Supabase, and people may talk to him, so that page alone gets
+// those two hosts and the microphone. 'self' and not everyone: no other site can
+// put the page in a frame and listen.
+const SUPABASE = 'https://pswbifbvfglfhtfxjkbf.supabase.co';
+const playHeaders = [
+  {
+    key: 'Content-Security-Policy',
+    value: securityHeaders[0].value.replace("connect-src 'self'", `connect-src 'self' ${SUPABASE}`).replace("object-src 'none'", `media-src 'self' ${SUPABASE}; object-src 'none'`),
+  },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=(), interest-cohort=()' },
+];
+
 const nextConfig = {
   // The evidence record page was removed (2026-10-17, owner decision: fixing the
   // claims is what matters, a public corrections log is not needed). It had been
@@ -52,10 +65,6 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/evidence-record', destination: '/science', permanent: true },
-      // The address on every shared mystery picture (2026-12-28). Until the
-      // mystery can be played here it opens the page about it. Temporary, so no
-      // browser remembers it once the game is at this address.
-      { source: '/today', destination: '/daily-brain-games', permanent: false },
     ];
   },
   async headers() {
@@ -64,6 +73,8 @@ const nextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      // A later rule wins where both set the same header.
+      { source: '/today', headers: playHeaders },
       {
         // An invite page's address is the key to that invite (app/with), so it
         // is never passed on as a referrer, kept by a cache, or indexed.

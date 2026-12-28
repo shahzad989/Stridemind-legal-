@@ -39,6 +39,8 @@ export const metadata: Metadata = {
 // creator codes came instead.
 // 2026-12-25: notifications about people you share with (app repo migration 091)
 // go through Expo and Apple or Google. Reminders are still made on the phone.
+// 2026-12-28: the day's mystery can be played at /today, so what a browser sends
+// is described too (app repo supabase/functions/web-mystery).
 export default function PrivacyPolicy() {
   return (
     <LegalLayout title="Privacy Policy" lastUpdated="December 28, 2026">
@@ -119,6 +121,9 @@ export default function PrivacyPolicy() {
             <p className="mt-2">
               You can turn spoken answers off at any time in the app&apos;s Settings, or by turning off microphone access for Stridemind in your phone&apos;s settings.
             </p>
+          </li>
+          <li>
+            <strong>Playing in a web browser:</strong>{' '}you can play the day&apos;s mystery at stridemind.app/today without the app or an account. What you type or say to Walt goes through our server to Anthropic as words, and Claude writes his reply. Our server keeps the reply and those words so they can be used again, with nothing that says who you are, so please do not type anything private. If you talk to Walt, your browser turns your voice into words, and some browsers send the sound to a company such as Google or Apple to do that. We never receive the sound. Your browser remembers the day&apos;s game and a made-up code. To stop one person using up the day&apos;s replies, our server counts turns under a scrambled version of that code and of your internet address. It changes every day.
           </li>
           <li>
             <strong>Story chapters and replies:</strong>{' '}we save the chapters you finish to your account, along with which chapters you answered out loud and the replies you tap to Walt and June&apos;s questions after a walk. Your replies and your chapter scores are also recorded with your app usage data.

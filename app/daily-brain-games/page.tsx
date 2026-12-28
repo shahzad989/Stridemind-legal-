@@ -103,7 +103,7 @@ const QA = [
   },
   {
     q: 'What are some free brain games for adults without an app?',
-    a: 'Plenty of good ones need nothing at all: counting back in sevens, naming an item for each letter of the alphabet, or holding a shopping list in your head. Our page of ten screen-free brain games explains how to play each one.',
+    a: 'You can play today\'s Striddle in your browser at stridemind.app/today, with no app and no account. Plenty of other good ones need nothing at all: counting back in sevens, naming an item for each letter of the alphabet, or holding a shopping list in your head. Our page of ten screen-free brain games explains how to play each one.',
   },
 ];
 
@@ -156,6 +156,7 @@ export default function DailyBrainGamesPage() {
             and you ask him questions out loud until you work out what he is. Play it on a walk with
             your phone in your pocket, or from your chair.
           </p>
+          <Link href="/today" className="btn btn-sage mt-6 text-lg">Play today&rsquo;s mystery</Link>
         </PageHero>
 
         {/* Try one now */}
@@ -165,8 +166,8 @@ export default function DailyBrainGamesPage() {
               Try a whole mystery. What is Walt?
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              In the app, you hear each clue and can ask Walt about it. Here, open the clues one at a
-              time, and see how few you need.
+              This is an old one, so nothing about today is given away. Open the clues one at a time,
+              and see how few you need.
             </p>
             <div className="space-y-4">
               {[...CLUES.map((text, i) => ({ label: `Clue ${i + 1}`, text })), { label: 'The answer', text: 'Walt was a cactus.' }].map((s) => (
