@@ -12,7 +12,8 @@ Stridemind is for adults who want to keep their minds busy and age healthy, and 
 
 ## What Else Is In The App
 
-- Game walks: longer games played while walking, such as Walt vs June.
+- Game walks: longer games played while walking, such as June's Market Day.
+- Behind the Curtain: a free guessing game to play at home. You decide what you are, and Walt has fifteen turns to work it out from your spoken answers.
 - Guided walks: walks with thinking tasks for memory, focus and quicker thinking.
 - Walks with your own podcast, audiobook or music: Stridemind pauses spoken audio, or lowers music, every few minutes for a short thinking task, then the audio comes back by itself. Tested with Apple Podcasts and Spotify.
 - Story chapters: eight chapters in which Walt, June and their dog Biscuit travel through San Francisco and Boston, with questions along the way.
@@ -43,7 +44,7 @@ Learn more, including where the evidence is weaker: https://stridemind.app/scien
 - Platform: iPhone (App Store) and Android (Google Play, since December 2026, available in the United States, the United Kingdom, Canada, Australia, New Zealand and Ireland)
 - Category: Health & Fitness
 - Pricing:
-  - Free to download. Free forever: Striddle every day, five practice questions a day, the training path and streak, Walt vs June (a game walk you can also play at home), two sessions at home, the first story chapter, the first walk with your own audio, and the monthly check-in with the Progress screen
+  - Free to download. Free forever: Striddle every day, five practice questions a day, the training path and streak, Behind the Curtain (a guessing game to play at home), two sessions at home, the first story chapter, the first walk with your own audio, and the monthly check-in with the Progress screen
   - Premium (unlimited practice rounds at your level, every past mystery, every game walk, guided walk, home session and story chapter, and every walk with your own audio): $9.99/month or $79.99/year. The yearly plan starts with a 7-day free trial; cancelling before it ends costs nothing
 - Language: English
 - Requires: iPhone running iOS 15.1 or later, or an Android phone running Android 7.0 or later

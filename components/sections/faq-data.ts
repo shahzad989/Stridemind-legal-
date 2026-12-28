@@ -104,7 +104,7 @@ export const FAQS = [
   },
   {
     q: "What's the difference between free and premium?",
-    a: "Free gives you Striddle, a new mystery every day, along with five practice questions a day, your training path, your streak, the Walt vs June game walk, two home sessions, the first chapter of the story and your first walk with your own audio, plus the monthly check-in and your whole Progress screen. Premium adds as much practice as you like, every past mystery, every game walk and guided walk, every walk with your own audio, all nine home sessions and all eight chapters, for $9.99 per month or $79.99 per year. The yearly plan starts with a 7-day free trial for new subscribers, and if you cancel before it ends, you pay nothing.",
+    a: "Free gives you Striddle, a new mystery every day, along with five practice questions a day, your training path, your streak, Behind the Curtain (a guessing game to play at home), two home sessions, the first chapter of the story and your first walk with your own audio, plus the monthly check-in and your whole Progress screen. Premium adds as much practice as you like, every past mystery, every game walk and guided walk, every walk with your own audio, all nine home sessions and all eight chapters, for $9.99 per month or $79.99 per year. The yearly plan starts with a 7-day free trial for new subscribers, and if you cancel before it ends, you pay nothing.",
   },
   {
     q: 'Is it safe if I have a balance condition or have had a fall?',
