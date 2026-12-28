@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 // go through Expo and Apple or Google. Reminders are still made on the phone.
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="January 14, 2027">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 28, 2026">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your

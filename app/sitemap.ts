@@ -6,20 +6,20 @@ import { POSTS, sortedPosts } from './blog/posts';
 // page had just changed; a signal that is always "today" carries no
 // information and erodes trust in the sitemap. Bump the matching constant
 // when a page's content meaningfully changes.
-const HOME_UPDATED = '2027-01-14'; // Striddle became one mystery a day
-const SCIENCE_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const HOME_UPDATED = '2026-12-28'; // Striddle became one mystery a day
+const SCIENCE_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
-const PRIVACY_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const PRIVACY_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing
-const FAMILIES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const FAMILIES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const ABOUT_UPDATED = '2026-12-04'; // the app today
-const SUPPORT_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const SUPPORT_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the named tests
-const ALTERNATIVES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const ALTERNATIVES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const BALANCE_UPDATED = '2026-12-03'; // page launched
-const BRAIN_GAMES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
-const DAILY_GAMES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
-const WALKING_EXERCISES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const BRAIN_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
+const DAILY_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
+const WALKING_EXERCISES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
