@@ -389,9 +389,9 @@ export default function BrainGamesPage() {
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-5">
               Stridemind plays games like these to you through your headphones. Every day there is a
-              new Striddle, five spoken questions that are the same for everyone, and you answer on a
+              new Striddle, one spoken mystery that is the same for everyone, and you solve it on a
               walk with your phone in your pocket or from your chair. There is nothing to read or tap.
-              You can try three of its questions on our{' '}
+              You can try a whole one on our{' '}
               <Link href="/daily-brain-games" className="text-brand underline underline-offset-2 hover:text-brand-dark">
                 daily brain games
               </Link>{' '}

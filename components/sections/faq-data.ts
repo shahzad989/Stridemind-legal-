@@ -84,7 +84,7 @@ export const FAQS = [
   },
   {
     q: 'Can I use Stridemind if I cannot get out for a walk?',
-    a: 'Yes. Striddle, the five daily questions, can be played from your chair, and there are sessions to do sitting down or standing with a table or desk to hold. Striddle and two of the sessions are free.',
+    a: 'Yes. Striddle, the daily mystery, can be played from your chair, and there are sessions to do sitting down or standing with a table or desk to hold. Striddle and two of the sessions are free.',
   },
   {
     q: 'Do I need wifi or data during my walk?',
@@ -104,7 +104,7 @@ export const FAQS = [
   },
   {
     q: "What's the difference between free and premium?",
-    a: "Free gives you Striddle, five new questions every day, along with your training path, your streak, the Walt vs June game walk, two home sessions, the first chapter of the story and your first walk with your own audio, plus the monthly check-in and your whole Progress screen. Premium adds practice at your level, every past Striddle, every game walk and guided walk, every walk with your own audio, all nine home sessions and all eight chapters, for $9.99 per month or $79.99 per year. The yearly plan starts with a 7-day free trial for new subscribers, and if you cancel before it ends, you pay nothing.",
+    a: "Free gives you Striddle, a new mystery every day, along with five practice questions a day, your training path, your streak, the Walt vs June game walk, two home sessions, the first chapter of the story and your first walk with your own audio, plus the monthly check-in and your whole Progress screen. Premium adds as much practice as you like, every past mystery, every game walk and guided walk, every walk with your own audio, all nine home sessions and all eight chapters, for $9.99 per month or $79.99 per year. The yearly plan starts with a 7-day free trial for new subscribers, and if you cancel before it ends, you pay nothing.",
   },
   {
     q: 'Is it safe if I have a balance condition or have had a fall?',

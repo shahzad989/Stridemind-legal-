@@ -124,7 +124,7 @@ export default function SupportPage() {
               </a>{' '}
               on an Android phone, and put in your earbuds. You can take your first walk before creating an account.
               Start today&apos;s Striddle from the Home screen or the top of the Library, press play,
-              and put your phone in your pocket. Walt asks five questions and you answer out loud.
+              and put your phone in your pocket. Walt gives you five clues, and you ask him questions out loud.
               If you can use a podcast app, you already know how to use Stridemind. On days indoors,
               open the At home tab in the Library to play Striddle from your chair, or for
               sessions you can do sitting down or standing with a table or desk to hold.

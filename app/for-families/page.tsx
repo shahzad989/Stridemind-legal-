@@ -110,7 +110,7 @@ const WHAT_THEY_GET = [
   },
   {
     title: 'Free to start, with nothing hidden',
-    body: "Striddle, five new questions every day, is free, along with the Walt vs June game walk, two home sessions and the first chapter of the story. The yearly plan starts with a 7-day free trial, and the app shows the price and the date it ends before they start it, so cancelling in time costs nothing.",
+    body: "Striddle, a new mystery every day, is free, along with five practice questions a day, the Walt vs June game walk, two home sessions and the first chapter of the story. The yearly plan starts with a 7-day free trial, and the app shows the price and the date it ends before they start it, so cancelling in time costs nothing.",
   },
   {
     title: 'Progress they can see',

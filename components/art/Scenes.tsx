@@ -704,52 +704,64 @@ export function PostBanner({ slug, decorative, className = 'rounded-3xl' }: { sl
 }
 
 /**
- * Daily brain games (2026-12-14): Striddle on a morning walk. Walt on a quiet
- * pavement at sunrise, headphones in, phone in his pocket, with today's five
- * drawn the way the app shows them: five stops, two answered, the third being
- * asked. WHY this picture: it says the page's one idea (a daily brain game you
- * hear, not look at) without a screen anywhere in it, and no other page has a
- * sunrise street.
+ * Daily brain games: the day's mystery, as the app draws it. Walt is behind the
+ * curtain with only his shoes showing, three of the five lights are on, and
+ * somebody has just guessed wrong. WHY this picture (the day Striddle became one
+ * mystery a day; owner approved the curtain, 2026-12-27): one question and one
+ * answer explain the game faster than a sentence, and no other page has a
+ * stage. WHY it is a closed curtain: the page's own mystery is further down.
  */
 export function StriddleScene() {
+  const cloth = '#D9634A';
+  const fold = '#C4523C';
+  const light = '#E4775C';
+  const deep = '#B54A33';
+  const gold = '#F0B84C';
+  const scallops = (y: number, w: number, d: number) =>
+    Array.from({ length: Math.ceil(480 / w) }, (_, i) => `Q${i * w + w / 2} ${y + d} ${(i + 1) * w} ${y}`).join(' ');
   return (
-    <Frame title="Sunrise on a quiet street. Walt walks with headphones in and his phone in his pocket while a voice asks question three of today's five; above him five stops, the first two ticked">
-      <rect width={480} height={400} fill="#FCE9C8" />
-      <circle cx={392} cy={238} r={70} fill={ART.sunHalo} />
-      <circle cx={392} cy={238} r={42} fill={ART.sun} />
-      {/* rooftops */}
-      <path d="M0 250 V196 L40 168 L80 196 V250 Z" fill="#E8C9A0" />
-      <rect x={96} y={204} width={70} height={46} fill="#DDBB90" />
-      <path d="M90 206 L131 176 L172 206 Z" fill="#C99E73" />
-      <path d="M300 250 V210 L336 186 L372 210 V250 Z" fill="#E8C9A0" opacity={0.85} />
-      <rect x={0} y={250} width={480} height={150} fill={ART.hillNear} />
-      <path d="M0 318 C140 300 340 300 480 318 V400 H0 Z" fill={ART.path} />
-      <Tree x={432} y={262} s={0.9} />
-      <Tree x={210} y={256} s={0.7} color={ART.hillNear} />
-      <Prints x={40} y={352} />
-      <Cast kind="walt" headphones x={196} y={352} s={0.2} />
-      {/* today's five, as the app draws them */}
-      <g transform="translate(40 36)">
-        <path d="M14 20 H322" stroke={ART.card} strokeWidth={6} strokeLinecap="round" opacity={0.9} />
-        {[0, 1, 2, 3, 4].map((i) => {
-          const cx = 14 + i * 77;
-          const done = i < 2;
-          const now = i === 2;
-          return (
-            <g key={i}>
-              <circle cx={cx} cy={20} r={now ? 18 : 14} fill={done ? ART.forest : now ? ART.honey : ART.card} />
-              {done && <path d={`M${cx - 6} 20 l4 4 l8 -9`} stroke={ART.card} strokeWidth={3.5} {...limb} />}
-              {now && <Label x={cx} y={26} size={16} weight={700} anchor="middle" color={ART.card}>3</Label>}
-            </g>
-          );
-        })}
-      </g>
-      {/* the question, heard not read */}
-      <Card x={250} y={94} w={196} h={78} rotate={-3} float={0.6}>
-        <Label x={18} y={30} size={13} color={ART.inkSoft}>Question 3 of 5</Label>
-        <Label x={18} y={56} size={17}>A riddle for you…</Label>
+    <Frame title="A small theatre stage with the curtain closed. Walt's brown shoes show under it, and three of the five lights along the front are on. Somebody asks, are you a tortoise? Walt answers, a tortoise! Slow down. Not me.">
+      <rect width={480} height={400} fill={cloth} />
+      {Array.from({ length: 16 }, (_, i) => (
+        <g key={i}>
+          <rect x={i * 30 + 4} y={40} width={8} height={244} fill={fold} />
+          <rect x={i * 30 + 18} y={40} width={5} height={244} fill={light} />
+        </g>
+      ))}
+      {/* the floor under the hem, and the shoes that give him away */}
+      <rect x={0} y={284} width={480} height={72} fill="#C98B4E" />
+      <path d="M60 356 L110 284 M160 356 L180 284 M240 356 V284 M320 356 L300 284 M420 356 L370 284" stroke="#A96F3B" strokeWidth={2.5} opacity={0.7} />
+      <path d={`M0 280 ${scallops(284, 40, 20)} V282 H0 Z`} fill={cloth} />
+      <path d={`M0 284 ${scallops(284, 40, 20)}`} fill="none" stroke={gold} strokeWidth={5} />
+      <ellipse cx={240} cy={342} rx={104} ry={9} fill={deep} opacity={0.22} />
+      {[-1, 1].map((side) => (
+        <g key={side} transform={`translate(${240 + side * 8} 0) scale(${side} 1)`}>
+          <rect x={14} y={290} width={34} height={22} fill="#9C8F6B" />
+          <path d="M2 336 V316 C2 302 20 300 40 302 C52 316 82 312 86 336 Z" fill="#6E4527" />
+          <path d="M44 306 C54 316 72 314 80 324" stroke="#A9764A" strokeWidth={4} fill="none" strokeLinecap="round" />
+          <rect x={0} y={333} width={88} height={9} rx={4} fill="#3F2716" />
+        </g>
+      ))}
+      {/* the front of the stage: a light for every clue */}
+      <rect x={0} y={354} width={480} height={46} fill="#7A5033" />
+      <rect x={0} y={354} width={480} height={5} fill="#94643F" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <circle cx={96 + i * 72} cy={380} r={14} fill={i < 3 ? '#FFE7A3' : '#5C3B26'} stroke={i < 3 ? gold : '#94643F'} strokeWidth={3} />
+          <Label x={96 + i * 72} y={385.5} size={15} weight={700} anchor="middle" color={i < 3 ? ART.ink : '#E8D5BC'}>{i + 1}</Label>
+        </g>
+      ))}
+      {/* the pelmet */}
+      <path d={`M0 0 H480 V44 ${Array.from({ length: 6 }, (_, i) => `Q${480 - i * 80 - 40} 82 ${480 - (i + 1) * 80} 44`).join(' ')} Z`} fill={deep} />
+      <path d={`M480 44 ${Array.from({ length: 6 }, (_, i) => `Q${480 - i * 80 - 40} 82 ${480 - (i + 1) * 80} 44`).join(' ')}`} fill="none" stroke={gold} strokeWidth={5} strokeLinejoin="round" />
+      {/* what was said, theirs on the right as in the app */}
+      <Card x={238} y={98} w={206} h={50} fill="#DDEBD8">
+        <Label x={20} y={32} size={18} weight={700}>Are you a tortoise?</Label>
       </Card>
-      <path d="M262 176 C250 196 244 206 236 214" stroke={ART.honey} strokeWidth={4} strokeDasharray="2 9" strokeLinecap="round" fill="none" />
+      <Card x={36} y={168} w={256} h={78}>
+        <Label x={20} y={33} size={18} weight={700}>A tortoise! Slow down.</Label>
+        <Label x={20} y={58} size={18} weight={700}>Not me.</Label>
+      </Card>
     </Frame>
   );
 }

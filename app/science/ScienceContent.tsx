@@ -125,7 +125,7 @@ const MECHANISM = [
 // on the method ("the kind of comparison researchers use"), never on an
 // outcome the app itself has been shown to produce.
 const APP_FEATURES = [
-  { label: 'Striddle, every day', detail: 'Five new questions a day, the same for everyone. You answer out loud while you walk, or from your chair. They are meant to take real thought, because the task has to compete for your attention to count as dual-task training.' },
+  { label: 'Striddle, every day', detail: 'One new mystery a day, the same for everyone. You ask questions out loud while you walk, or from your chair, and work out the answer from five clues. It is meant to take real thought, because the task has to compete for your attention to count as dual-task training.' },
   { label: 'Your training path', detail: 'Each kind of question is its own skill with ten levels. A level only goes up, and harder questions arrive as you get the easier ones right, so the challenge keeps pace with you.' },
   { label: 'Game walks and guided walks', detail: 'Walks built around a game with Walt, and guided walks that each work on memory, focus or quick thinking while you keep moving.' },
   { label: 'Your own podcast or music', detail: 'Keep listening to what you already enjoy. Every few minutes a short thinking task joins in, so an ordinary walk becomes a training walk.' },

@@ -337,7 +337,7 @@ export default function WalkingBrainExercisesPage() {
             <p className="text-lg text-gray-700 leading-relaxed">
               Stridemind is our app for exactly this. A calm voice asks you the questions through
               your headphones while you walk, and gives you time to think. Your phone stays in your
-              pocket. Every day there is a new Striddle, five spoken questions on one theme, and you
+              pocket. Every day there is a new Striddle, one spoken mystery to work out, and you
               can try a whole one on our{' '}
               <Link href="/daily-brain-games" className={LINK}>daily brain games</Link> page. For
               games to play in a chair, see our{' '}
@@ -378,7 +378,7 @@ export default function WalkingBrainExercisesPage() {
         <section className="py-20 px-6" style={{ backgroundColor: '#3D6B35' }}>
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
-              Take five questions on your next walk.
+              Take a mystery on your next walk.
             </h2>
             <p className="text-xl text-green-100 mb-9 leading-relaxed">
               Stridemind is free to download on the App Store and Google Play, and Striddle is free

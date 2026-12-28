@@ -9,7 +9,7 @@ import { Footprints, Armchair, Headphones, BookOpen, CalendarDays } from 'lucide
 // there for search engines and screen readers with nothing hidden.
 const WAYS = [
   { Icon: Footprints, tint: 'bg-brand-light text-brand-dark', title: 'Game walks and guided walks', body: 'Walks built around a game with Walt, and guided walks that each work on memory, focus or quick thinking.' },
-  { Icon: CalendarDays, tint: 'bg-honey-soft text-honey-deep', title: 'Striddle, every day', body: 'Five new questions a day, the same for everyone, from easy to properly hard. Answer out loud, and watch each skill climb on your training path.' },
+  { Icon: CalendarDays, tint: 'bg-honey-soft text-honey-deep', title: 'Striddle, every day', body: 'One new mystery a day, the same for everyone. Ask Walt questions out loud, and work out what he is in as few clues as you can.' },
   { Icon: BookOpen, tint: 'bg-brand-light text-brand-dark', title: 'The story', body: 'Walt and June take a trip, and your walks carry them along. A new chapter opens as you go.' },
   { Icon: Headphones, tint: 'bg-teal-soft text-teal-deep', title: 'Your own audio', body: 'Keep your podcast, audiobook or music, and a short thinking task joins in every few minutes.' },
   { Icon: Armchair, tint: 'bg-sand text-gray-800', title: 'At home', body: 'Sessions to do sitting down, or standing with a table or desk to hold, and Striddle from your chair, for days when you stay in.' },

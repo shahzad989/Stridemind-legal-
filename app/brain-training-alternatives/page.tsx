@@ -90,7 +90,7 @@ const APPS: AppRow[] = [
     name: 'Stridemind',
     ours: true,
     bestFor: 'A daily brain game with no screen, played on a walk or in a chair.',
-    howYouPlay: 'A voice asks five questions a day (Striddle). You answer out loud or in your head, phone in your pocket.',
+    howYouPlay: 'A voice gives you a mystery a day (Striddle). You ask questions out loud or play in your head, phone in your pocket.',
     free: 'Striddle every day, free.',
   },
   {
@@ -146,7 +146,7 @@ const QUICK_PICKS = [
 const QA = [
   {
     q: 'What are the best alternatives to Lumosity?',
-    a: 'It depends on what you want from it. BrainHQ has the most published research behind it (over 100 papers, by the company’s count), Elevate focuses on words and mental math, CogniFit on measuring your thinking skills, and Peak on variety in short bursts. Stridemind (ours) is the screen-free option: a voice asks five questions a day on one theme, and you answer out loud on a walk or in a chair. The table above sets them side by side.',
+    a: 'It depends on what you want from it. BrainHQ has the most published research behind it (over 100 papers, by the company’s count), Elevate focuses on words and mental math, CogniFit on measuring your thinking skills, and Peak on variety in short bursts. Stridemind (ours) is the screen-free option: a voice gives you one mystery a day, and you ask questions out loud on a walk or in a chair. The table above sets them side by side.',
   },
   {
     q: 'Do brain training apps really help with memory?',
@@ -186,7 +186,7 @@ const QA = [
   },
   {
     q: 'How is Stridemind different from Lumosity, Elevate, or BrainHQ?',
-    a: 'Those are screen-based apps where you look at the phone and tap. Stridemind is spoken: a voice asks the questions, and you answer out loud or in your head, so it works with the phone in your pocket. Its daily game, Striddle, is five questions a day on one theme, the same for everyone. Played on a walk, the thinking happens at the same time as the movement, which is the combination the research favours.',
+    a: 'Those are screen-based apps where you look at the phone and tap. Stridemind is spoken: a voice gives you things to work out, and you answer out loud or in your head, so it works with the phone in your pocket. Its daily game, Striddle, is one mystery a day, the same for everyone. Played on a walk, the thinking happens at the same time as the movement, which is the combination the research favours.',
   },
   {
     q: 'Does Stridemind claim to prevent dementia?',
@@ -326,7 +326,7 @@ export default function BrainTrainingAlternativesPage() {
               website or App Store listing in December 2026. Stridemind is ours, so we have marked
               it. We have not tested whether any of these apps, ours included, improves everyday
               life; that question is the rest of this page. You can play a whole day of
-              Stridemind&rsquo;s daily game, five questions on one theme, on our{' '}
+              Stridemind&rsquo;s daily game, one mystery with five clues, on our{' '}
               <Link href="/daily-brain-games" className="text-brand underline underline-offset-2 hover:text-brand-dark">
                 daily brain games
               </Link>{' '}

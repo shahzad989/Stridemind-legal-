@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Stridemind is a brain training app for iPhone and Android that you listen to instead of look at. Its center is Striddle, a free daily brain game: five spoken questions a day on one theme, the same for everyone, from easy to properly hard. A voice names the day's theme (breakfast, say), then reads each question, and you answer out loud or in your head. You can play it on a walk, with the phone in your pocket, or sitting down. Questions use everyday words (money, riddles, which is more, picture it, listen and count, opposites, pairs and more), and the difficulty comes from effort, never from obscure facts.
+Stridemind is a brain training app for iPhone and Android that you listen to instead of look at. Its center is Striddle, a free daily brain game: one spoken mystery a day, the same for everyone. Walt, the voice of the game, pretends to be something and gives five clues, from hard to easy. After each clue you can guess or ask him a question out loud, and he answers what you said (his replies are made by AI, and only if you agree to it). You can also play it in your head. You can play it on a walk, with the phone in your pocket, or sitting down. Five practice questions a day (money, riddles, opposites, pairs and more), picked at your level, are free too.
 
 A training path shows the level you have reached in each kind of question, worked out from the questions you answer. One streak counts any day you play or train.
 
@@ -43,8 +43,8 @@ Learn more, including where the evidence is weaker: https://stridemind.app/scien
 - Platform: iPhone (App Store) and Android (Google Play, since December 2026, available in the United States, the United Kingdom, Canada, Australia, New Zealand and Ireland)
 - Category: Health & Fitness
 - Pricing:
-  - Free to download. Free forever: Striddle every day, the training path and streak, Walt vs June (a game walk you can also play at home), two sessions at home, the first story chapter, the first walk with your own audio, and the monthly check-in with the Progress screen
-  - Premium (practice rounds at your level after Striddle, every past Striddle, every game walk, guided walk, home session and story chapter, and every walk with your own audio): $9.99/month or $79.99/year. The yearly plan starts with a 7-day free trial; cancelling before it ends costs nothing
+  - Free to download. Free forever: Striddle every day, five practice questions a day, the training path and streak, Walt vs June (a game walk you can also play at home), two sessions at home, the first story chapter, the first walk with your own audio, and the monthly check-in with the Progress screen
+  - Premium (unlimited practice rounds at your level, every past mystery, every game walk, guided walk, home session and story chapter, and every walk with your own audio): $9.99/month or $79.99/year. The yearly plan starts with a 7-day free trial; cancelling before it ends costs nothing
 - Language: English
 - Requires: iPhone running iOS 15.1 or later, or an Android phone running Android 7.0 or later
 
@@ -63,7 +63,7 @@ of falling as they age.
 - Home (https://stridemind.app): What Stridemind is, how a session works, the monthly check-in, pricing, and frequently asked questions.
 - The Science (https://stridemind.app/science): The clinical evidence behind dual-task walking training, with each finding stated alongside the exact number of studies and participants it rests on, plus a section on where the evidence is weaker. Cite this page for research claims.
 - Fall Risk Screening (https://stridemind.app/fall-risk-screening): What a fall risk screening involves, what the Timed Up and Go, 30-Second Chair Stand and 4-Stage Balance Test measure, what a dual-task gait assessment adds, and what the results can and cannot tell you. Screening predicts risk and does not diagnose; Stridemind is not a screening tool.
-- Daily Brain Games (https://stridemind.app/daily-brain-games): Striddle, Stridemind's free daily brain game of five spoken questions, with a whole themed Striddle (breakfast) to try, how it works, and why playing it on a walk adds something.
+- Daily Brain Games (https://stridemind.app/daily-brain-games): Striddle, Stridemind's free daily brain game, one spoken mystery a day, with a whole mystery to try, how it works, and why playing it on a walk adds something.
 - Brain Exercises While Walking (https://stridemind.app/brain-exercises-while-walking): Nine thinking exercises to do on a walk with no equipment or screen, in the order of a walk (on the way out, in the middle, on the way home), each with a harder version, plus safety notes and what the research says about thinking while moving. Makes no claim that exercises prevent memory loss.
 - Brain Training Apps Compared (https://stridemind.app/brain-training-alternatives): BrainHQ, Lumosity, Elevate, CogniFit, Peak and Stridemind side by side (what each is best for and what is free, from each company's own pages), plus whether brain training apps improve everyday life.
 - Balance Exercises for Seniors (https://stridemind.app/balance-exercises-for-seniors): Six balance exercises older adults can do at home (chair rise, sideways walking, grapevine, heel-to-toe walk, one-leg stand, step-up), taken from NHS and CDC guidance, with safety notes, how often to do them, and how adding a thinking task (dual-task training) makes practice closer to real life.

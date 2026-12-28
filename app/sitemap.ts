@@ -6,20 +6,20 @@ import { POSTS, sortedPosts } from './blog/posts';
 // page had just changed; a signal that is always "today" carries no
 // information and erodes trust in the sitemap. Bump the matching constant
 // when a page's content meaningfully changes.
-const HOME_UPDATED = '2026-12-15'; // opening text covers the whole app; reasons and science come before features
-const SCIENCE_UPDATED = '2026-12-14'; // app section rewritten for Striddle, training path, own audio, home sessions, check-in
+const HOME_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const SCIENCE_UPDATED = '2027-01-14'; // Striddle became one mystery a day
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
-const PRIVACY_UPDATED = '2026-12-04'; // spoken answers, ElevenLabs, story replies
+const PRIVACY_UPDATED = '2027-01-14'; // Striddle became one mystery a day
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing
-const FAMILIES_UPDATED = '2026-12-05'; // on iPhone and Android
+const FAMILIES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
 const ABOUT_UPDATED = '2026-12-04'; // the app today
-const SUPPORT_UPDATED = '2026-12-05'; // Android steps for cancel, refunds, permissions
+const SUPPORT_UPDATED = '2027-01-14'; // Striddle became one mystery a day
 const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the named tests
-const ALTERNATIVES_UPDATED = '2026-12-15'; // Q&A rebuilt around the questions Search Console shows it for; Cazzolli 2026 added
+const ALTERNATIVES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
 const BALANCE_UPDATED = '2026-12-03'; // page launched
-const BRAIN_GAMES_UPDATED = '2026-12-14'; // Where Stridemind fits: Striddle, link to daily brain games
-const DAILY_GAMES_UPDATED = '2026-12-15'; // page launched
-const WALKING_EXERCISES_UPDATED = '2026-12-26'; // page launched
+const BRAIN_GAMES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const DAILY_GAMES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
+const WALKING_EXERCISES_UPDATED = '2027-01-14'; // Striddle became one mystery a day
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);

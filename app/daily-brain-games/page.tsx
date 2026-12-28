@@ -20,16 +20,12 @@ import StoreButtons from '@/components/StoreButtons';
 // age labels in copy (2026-12-05), and "brain games for adults" is searched 3.5
 // times as often as "brain games for seniors".
 //
-// TRY ONE NOW: a whole themed Striddle, breakfast, so the page lets a reader
-// play before downloading. WHY one theme (owner, 2026-12-15): Striddle days are
-// moving to one open theme each, which Walt names up front ("Today's Striddle is
-// all about breakfast"), and the owner is pitching outlets that will click
-// through here; a sample of three unrelated bank questions no longer showed what
-// a day feels like. Questions 1 to 4 are the breakfast sample day in the app
-// repo's docs/game-banks/themed-days.md (riddle, listen and count, lists, money),
-// question 5 is the voiced "name as many" breakfast topic (bonus-round.md,
-// target five). Plain <details> elements: no JavaScript, and the answers stay in
-// the HTML for search engines and screen readers.
+// TRY ONE NOW: a whole mystery, so the page lets a reader play before
+// downloading (since the day Striddle became one mystery a day, owner approved
+// 2026-12-27; until then it was a breakfast set of five questions). It is a
+// mystery made for this page and is never one of the app's days, so nobody's
+// morning is given away. Plain <details> elements: no JavaScript, and the words
+// stay in the HTML for search engines and screen readers.
 //
 // CLAIM DISCIPLINE: practice makes you better at the questions; nothing here
 // says Striddle makes anyone sharper or prevents decline. The one research line
@@ -37,9 +33,9 @@ import StoreButtons from '@/components/StoreButtons';
 // played sitting down.
 
 const PAGE_URL = 'https://stridemind.app/daily-brain-games';
-const TITLE = 'Daily Brain Games: Striddle, Five Free Questions You Play Out Loud';
+const TITLE = 'Daily Brain Games: Striddle, a Free Mystery You Play Out Loud';
 const DESCRIPTION =
-  'Striddle is a free daily brain game for adults: five spoken questions a day on one theme, the same for everyone, answered on a walk or from your chair. Try a whole one now.';
+  'Striddle is a free daily brain game for adults: one spoken mystery a day, the same for everyone. Ask questions out loud, on a walk or from your chair. Try a whole one now.';
 
 export const metadata: Metadata = {
   // Brand dropped from the end (draft, 2026-12-24): with it the title was 79
@@ -56,82 +52,54 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME = 'Breakfast';
-
-const SAMPLES = [
-  {
-    kind: '1. A riddle',
-    prompt: 'I come in a box, you pour me into a bowl, and you add milk. What am I?',
-    answer: 'Cereal.',
-  },
-  {
-    kind: '2. Listen and count',
-    prompt:
-      'Listen for the word egg. Walt cracked an egg, June boiled an egg, and Biscuit stole an egg off the plate while nobody was looking. How many times did I say it?',
-    answer: 'Three times.',
-  },
-  {
-    kind: '3. A list',
-    prompt:
-      "June's breakfast table had toast, jam, honey, cereal and orange juice. What came just after the jam?",
-    // WHY jam, not honey: "after the honey" made the answer cereal, the same
-    // as the riddle's, and two questions with one answer reads as careless.
-    answer: 'Honey.',
-  },
-  {
-    kind: '4. A money question',
-    prompt:
-      'You buy three croissants at ninety cents each and a coffee at a dollar fifty. You pay with five dollars. How many cents do you get back?',
-    answer:
-      'Eighty cents. The croissants come to two dollars seventy, the coffee makes it four dollars twenty, and five dollars minus four twenty is eighty cents.',
-  },
-  {
-    kind: '5. Name as many',
-    prompt: 'Name as many breakfast foods as you can. Get five for the point. You have twenty seconds. Go.',
-    answer:
-      'Anything you would eat or drink at breakfast counts: toast, eggs, cereal, porridge, bacon, yogurt, fruit, coffee, tea, juice and many more. In the app, the phone counts the different ones it hears, and five or more gets the point.',
-  },
+// Hardest first, as in the app.
+const CLUES = [
+  'People like me, but nobody has ever hugged me twice.',
+  'You can forget all about me for a month, and I won\'t mind a bit.',
+  'I carry all my own water, and I have never once been to the gym.',
+  'I\'ve been in more cowboy movies than any cowboy.',
+  'I\'m green from head to toe, and you\'d be sorry if you sat on me.',
 ];
 
 const HOW = [
   {
-    title: 'Five questions on one theme, new every day',
-    body: 'Every day there is a new Striddle, and everyone gets the same five. Walt names the day\'s theme first, like breakfast or the beach, and every question is about it. It starts easy and gets properly hard, and the last question asks you to name as many as you can in twenty seconds.',
+    title: 'One mystery, new every day',
+    body: 'Every day Walt hides behind the curtain and pretends to be something, and everyone gets the same mystery. He gives you five clues, from hard to easy. The fewer you need, the better you did.',
   },
   {
-    title: 'You hear them, you never read them',
-    body: 'Walt, the voice of the game, reads each question and gives you time to think. You say the answer out loud, or keep it in your head. Nothing needs tapping.',
+    title: 'You ask, and he answers',
+    body: 'After each clue it is your turn. Make a guess, ask a question like "Are you bigger than a car?", or say "next" for another clue. Walt answers what you really said. His replies are made by AI, and he only gives them if you agree to it first.',
+  },
+  {
+    title: 'You hear it, you never have to read it',
+    body: 'Everything is spoken, so your phone can stay in your pocket. If you like to see the words as well, one button writes out the whole conversation.',
   },
   {
     title: 'On a walk or from your chair',
     body: 'Play it with your phone in your pocket on a walk, or sitting down at home. Played on a walk, it is thinking and moving at the same time.',
   },
   {
-    title: 'Everyday words, honest difficulty',
-    body: 'Riddles, money, which is more, opposites, pairs, picture it and more. The questions use everyday words, so nobody is caught out by a fact they never learned. Hard means effort.',
-  },
-  {
-    title: 'A training path for every kind of question',
-    body: 'The app keeps a row for each kind of question and shows the level you have reached, worked out from your answers. A level, once reached, is never taken away.',
+    title: 'Practice questions for every kind of thinking',
+    body: 'When the mystery is over, there are five practice questions a day, picked at your level: riddles, money, opposites, pairs and more. A training path shows the level you have reached in each kind, and a level, once reached, is never taken away.',
   },
 ];
 
 const QA = [
   {
     q: 'Is Striddle free?',
-    a: 'Yes. Striddle is free every day, on iPhone and Android, with no account needed to start. Premium adds practice rounds at your level after Striddle, every past Striddle, and the rest of the app.',
+    a: 'Yes. Striddle is free every day, on iPhone and Android, with no account needed to start. Five practice questions a day are free too. Premium adds every past mystery, as much practice as you like, and the rest of the app.',
   },
   {
     q: 'Is it like Wordle?',
-    a: 'In one way: everyone gets the same puzzle each day, so you can compare notes with family and friends. The difference is that Striddle is five spoken questions of different kinds rather than one word on a grid, and you never need to look at a screen.',
+    a: 'In one way: everyone gets the same puzzle each day, so you can compare notes with family and friends. The difference is that you play Striddle by talking. You ask Walt questions and he answers, and you never need to look at a screen.',
   },
   {
-    q: 'Do I have to answer out loud?',
-    a: 'No. You can play the whole game in your head. Answering out loud is optional and stays off until you choose it; then the app can tell you whether you got each one.',
+    q: 'Do I have to talk out loud?',
+    a: 'No. You can play the whole game in your head. Walt then leaves you time to think after each clue, and the microphone stays off. Talking to him is optional and stays off until you choose it.',
   },
   {
-    q: 'How hard are the questions?',
-    a: 'They climb from easy to properly hard within the five. They are written for everyone: no films, quotes or obscure facts, only things anyone meets in daily life, with the difficulty coming from the thinking.',
+    q: 'How hard are the mysteries?',
+    a: 'The first clue is hard, and the last one gives a lot away. The answers are things and characters most people have known for years, and your questions help you narrow it down.',
   },
   {
     q: 'What are some free brain games for adults without an app?',
@@ -184,9 +152,9 @@ export default function DailyBrainGamesPage() {
         <PageHero badge="Striddle" title="Daily brain games you play out loud" art={<StriddleScene />}>
           <p>
             Daily brain games work best when they are short, new every day, and the same for
-            everyone. Striddle is ours: five spoken questions a day on one theme, from easy to properly hard,
-            that you answer on a walk with your phone in your pocket or from your chair. It is free
-            every day.
+            everyone. Striddle is ours: one mystery a day, and it is free. Walt gives you five clues,
+            and you ask him questions out loud until you work out what he is. Play it on a walk with
+            your phone in your pocket, or from your chair.
           </p>
         </PageHero>
 
@@ -194,25 +162,21 @@ export default function DailyBrainGamesPage() {
         <section className="bg-brand-muted py-20 px-6 border-b border-brand-light">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-4 leading-tight">
-              Try a whole Striddle: {THEME.toLowerCase()}.
+              Try a whole mystery. What is Walt?
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              In the app, Walt opens with &ldquo;Today&rsquo;s Striddle is all about
-              breakfast&rdquo; and reads each question to you. Here, read one, look away, and
-              answer it in your head before you open the answer.
+              In the app, you hear each clue and can ask Walt about it. Here, open the clues one at a
+              time, and see how few you need.
             </p>
             <div className="space-y-4">
-              {SAMPLES.map((s) => (
-                <details key={s.kind} className="group rounded-3xl border border-brand-light bg-white shadow-sm">
-                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-6 py-5 flex items-start justify-between gap-4">
-                    <span className="text-lg text-gray-900 leading-relaxed">
-                      <span className="block text-sm font-semibold text-brand uppercase tracking-wider mb-1">{s.kind}</span>
-                      {s.prompt}
-                    </span>
-                    <span className="flex-shrink-0 pt-6 text-sm font-semibold text-brand group-open:hidden">Show answer</span>
-                    <span className="flex-shrink-0 pt-6 text-sm font-semibold text-brand hidden group-open:inline">Hide</span>
+              {[...CLUES.map((text, i) => ({ label: `Clue ${i + 1}`, text })), { label: 'The answer', text: 'Walt was a cactus.' }].map((s) => (
+                <details key={s.label} className="group rounded-3xl border border-brand-light bg-white shadow-sm">
+                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-6 py-5 flex items-center justify-between gap-4">
+                    <span className="text-lg font-bold text-gray-900">{s.label}</span>
+                    <span className="flex-shrink-0 text-sm font-semibold text-brand group-open:hidden">Show</span>
+                    <span className="flex-shrink-0 text-sm font-semibold text-brand hidden group-open:inline">Hide</span>
                   </summary>
-                  <p className="px-6 pb-6 text-lg text-gray-800 leading-relaxed">{s.answer}</p>
+                  <p className="px-6 pb-6 text-lg text-gray-800 leading-relaxed">{s.text}</p>
                 </details>
               ))}
             </div>
@@ -309,7 +273,7 @@ export default function DailyBrainGamesPage() {
         <section className="py-20 px-6" style={{ backgroundColor: '#3D6B35' }}>
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
-              Today&rsquo;s five are waiting.
+              Today&rsquo;s mystery is waiting.
             </h2>
             <p className="text-xl text-green-100 mb-9 leading-relaxed">
               Stridemind is free to download on the App Store and Google Play, and Striddle is free

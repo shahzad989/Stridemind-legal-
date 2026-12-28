@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   title: 'Stridemind: A Daily Brain Game You Play Out Loud',
   // Kept under 160 characters so search and answer engines show it untruncated.
   description:
-    'Striddle is a free daily brain game: five spoken questions, the same for everyone, answered out loud or in your head, on a walk or from your chair.',
+    'Striddle is a free daily brain game you play by talking. Walt gives you five clues, and you ask him questions until you work out what he is, on a walk or from your chair.',
   metadataBase: new URL('https://stridemind.app'),
   // Child pages that set alternates.canonical replace this whole object
   // (Next merges metadata shallowly), so the blog pages redeclare the feed
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Stridemind: A Daily Brain Game You Play Out Loud',
     description:
-      'Five spoken questions a day, the same for everyone, on a walk or from your chair. Free on iPhone and Android.',
+      'One spoken mystery a day, the same for everyone. Ask Walt questions out loud, on a walk or from your chair. Free on iPhone and Android.',
     url: 'https://stridemind.app',
     siteName: 'Stridemind: Brain & Balance',
     type: 'website',
@@ -77,7 +77,7 @@ const jsonLd = {
       url: 'https://stridemind.app',
       name: 'Stridemind: Brain & Balance',
       description:
-        'Stridemind is a brain training app you listen to: Striddle, a free daily brain game of five spoken questions, plus game walks, guided walks and sessions at home.',
+        'Stridemind is a brain training app you listen to: Striddle, a free daily mystery you solve by talking, plus game walks, guided walks and sessions at home.',
       publisher: { '@id': 'https://stridemind.app/#organization' },
       // No SearchAction here on purpose: the site has no search, and schema
       // pointing at a nonexistent search endpoint is a structured-data error.
@@ -122,7 +122,7 @@ const jsonLd = {
       // tie this site to that entry. Never shown to visitors.
       sameAs: ['https://www.wikidata.org/wiki/Q142608552'],
       description:
-        'Stridemind is a brain training app you listen to instead of look at. Every day there is a new Striddle: five spoken questions, the same for everyone, from easy to properly hard, played on a walk or sitting down, and free. A training path shows the level reached in each kind of question. Also free: the first story chapter, one game walk, two sessions at home and one walk with your own podcast or music. Premium opens practice rounds and everything else. Thinking while walking is dual-task training, which a 2025 meta-analysis of 44 studies with 2,782 participants linked to better balance and mobility.',
+        'Stridemind is a brain training app you listen to instead of look at. Every day there is a new Striddle: one spoken mystery, the same for everyone, with five clues and questions you ask out loud, played on a walk or sitting down, and free. Five practice questions a day are free too, and a training path shows the level reached in each kind. Also free: the first story chapter, one game walk, two sessions at home and one walk with your own podcast or music. Premium opens past mysteries, unlimited practice and everything else. Thinking while walking is dual-task training, which a 2025 meta-analysis of 44 studies with 2,782 participants linked to better balance and mobility.',
       // The download itself is free (freemium with a premium subscription), so
       // a price-0 offer leads; the paid offers mirror StrideMind.storekit and
       // components/sections/faq-data.ts and must change in the same breath as App Store or Google Play pricing

@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 // go through Expo and Apple or Google. Reminders are still made on the phone.
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="December 25, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="January 14, 2027">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your
@@ -100,6 +100,9 @@ export default function PrivacyPolicy() {
             </p>
             <p className="mt-2">
               When your phone cannot make out an answer, the app sends that one short recording over an encrypted connection, through our server, to a company called ElevenLabs, which turns it into text. This can happen with any question. When a question asks you to name as many things as you can, the recording of your answer, about twenty seconds long, is always sent this way so that none of them are missed. The words the question expects may be sent along with it. We do not send ElevenLabs your name, email address or account details. A recording can also pick up other sounds or voices near you.
+            </p>
+            <p className="mt-2">
+              In Striddle you can also choose to talk with Walt, and his replies are made by AI. When you do, the words you said are sent through our server to Anthropic, whose AI, Claude, writes his reply. ElevenLabs turns that reply into his voice. Your name, your email address and your account are not sent to either company. Our server keeps Walt&apos;s reply, and what you guessed or asked about, so that the same reply can be used again. Nothing kept with it says who you are. To stop one person using up the day&apos;s replies, it also counts turns under a scrambled code that changes every day. What you and Walt said stays on your phone, so you can read it afterwards. If you report something Walt said, that part of the conversation is sent to us with your report. You can turn Walt&apos;s live replies off at any time in Settings.
             </p>
             <p className="mt-2">
               Neither the app nor our server keeps recordings of your voice. A recording is held briefly in temporary storage on your phone and is then deleted. If the app closes unexpectedly, anything left over is deleted the next time a game or chapter starts.
@@ -168,7 +171,7 @@ export default function PrivacyPolicy() {
         </p>
         <ul className="list-disc pl-6 space-y-2">
           <li>Your first name, or the name you choose for yourself in a group.</li>
-          <li>The days you played Striddle. Once they have played that day too, they can also see your score and which questions you got right or missed. In a group of seven or more people, they see only how many people got each question right.</li>
+          <li>The days you played Striddle. Once they have played that day too, they can also see your result, such as how many clues you needed. In a group of seven or more people, they see only how many people got it on each clue. They never see what you said to Walt.</li>
           <li>The day and length of your walks and sessions at home. A group also shows who has walked the most this week.</li>
           <li>The jigsaw pieces you add to your shared picture, and who started or leads a group.</li>
           <li>The messages you send them.</li>
