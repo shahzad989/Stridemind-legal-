@@ -19,7 +19,7 @@ export default function MakePage() {
   return (
     <div className="bg-canvas px-4 pb-16 pt-20 sm:px-6 sm:pt-24">
       <div className="mx-auto max-w-xl">
-        <h1 className="text-center font-display text-[28px] leading-tight sm:text-4xl">Put someone you love behind the curtain</h1>
+        <h1 className="text-center font-display text-[28px] leading-tight sm:text-4xl">Make a mystery for someone you love</h1>
         <p className="mx-auto mb-6 mt-3 max-w-lg text-center text-lg leading-relaxed text-gray-600">Tell Walt three true things about a person, a pet or a thing that somebody knows by heart. He turns them into five clues, says them in his own voice, and you send the link.</p>
         <Maker />
         <section className="mt-12 text-lg leading-relaxed text-gray-600">

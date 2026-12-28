@@ -300,7 +300,7 @@ export default function Game({ gift }: { gift?: string }) {
           <StoreButtons buttonClassName="btn btn-sage w-full sm:w-auto !px-5" className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row" />
           <div className="mt-6 border-t border-line pt-5 text-lg">
             {gift && <p className="mb-2"><Link href="/today" className="font-display text-brand underline-offset-4 hover:underline">Play today’s mystery</Link></p>}
-            <p><Link href="/make-a-mystery" className="font-display text-brand underline-offset-4 hover:underline">Put someone you love behind the curtain</Link></p>
+            <p><Link href="/make-a-mystery" className="font-display text-brand underline-offset-4 hover:underline">Make a mystery for someone you love</Link></p>
           </div>
         </div>
       )}
