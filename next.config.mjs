@@ -50,7 +50,13 @@ const nextConfig = {
   // indexed and listed in the sitemap, so a permanent redirect to /science keeps
   // old links and search results from landing on a 404.
   async redirects() {
-    return [{ source: '/evidence-record', destination: '/science', permanent: true }];
+    return [
+      { source: '/evidence-record', destination: '/science', permanent: true },
+      // The address on every shared mystery picture (2026-12-28). Until the
+      // mystery can be played here it opens the page about it. Temporary, so no
+      // browser remembers it once the game is at this address.
+      { source: '/today', destination: '/daily-brain-games', permanent: false },
+    ];
   },
   async headers() {
     return [
