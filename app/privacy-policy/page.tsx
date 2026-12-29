@@ -113,6 +113,9 @@ export default function PrivacyPolicy() {
               In the games, practice and the story chapters, the app sometimes hears your words but does not recognise them as the answer. If you have agreed to this in the app, it then sends the words, the question and its right answers through our server to Anthropic, where Claude checks whether you had it right. The recording is never sent to Anthropic, and neither are your name, your email address or your account. Our server does not keep the words it passes on for this check. To stop one person using up the day&apos;s checks, it counts them under a scrambled code that changes every day. Turning off Walt&apos;s live replies or spoken answers in Settings turns this off too.
             </p>
             <p className="mt-2">
+              On The Survey Board, when you give an answer the app does not know, the words you said are sent through our server to Anthropic, whose AI writes Walt&apos;s reply, and ElevenLabs turns it into his voice. Our server keeps the reply with the thing you named, and nothing kept with it says who you are.
+            </p>
+            <p className="mt-2">
               Neither the app nor our server keeps recordings of your voice. A recording is held briefly in temporary storage on your phone and is then deleted. If the app closes unexpectedly, anything left over is deleted the next time a game or chapter starts.
             </p>
             <p className="mt-2">
