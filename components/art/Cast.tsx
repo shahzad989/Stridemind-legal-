@@ -12,9 +12,9 @@
 // the faces the owner approved round by round on 2026-11-29 and 11-30, no grey
 // hair (they are in their forties).
 //
-// Added here, not in the app: over-ear headphones (`headphones`), because on a
-// walk or a home session the audio is the point; and a one-leg balance stand
-// (`pose="oneLeg"`) for the balance pictures.
+// Added here, not in the app: a one-leg balance stand (`pose="oneLeg"`) for the
+// balance pictures. People on a walk or in a session wear `headphones`, because
+// the audio is the point.
 //
 // Coordinates as in the app: feet on y = 0, a person about 890 units tall,
 // facing right. Place with translate(x y) scale(s); scale(-s s) faces left.
@@ -131,22 +131,20 @@ function HeldItem({ item, at }: { item: Held; at: Pt }) {
 /**
  * Over-ear headphones: the near cup, and a band that goes over the head.
  *
- * WHY a filled shape per person (owner, 2026-12-30: "fix the headphones"): the band
- * used to be one thick line, the same for both. It stood off the head with sky
- * showing under it and ended in a hook over the forehead. This one lies on the hair,
- * and past the crown its lower edge IS the edge of the hair, so it narrows to
- * nothing where it goes behind the head. Walt's and June's hair have different
- * outlines, so change the hair and the band has to follow.
+ * COPIED from the app's components/Characters.tsx, the only version (owner,
+ * 2026-12-30: "cement the headphones in however you draw walt and june"). The why
+ * of the shape is there. Never draw another band here: change the app's, copy it,
+ * and run `npm run check:cast` in the app's folder, which compares the two files.
  */
-const BAND: Record<Kind, string> = {
+const HEADPHONE_BAND: Record<Kind, string> = {
   june: 'M -26 -785 C -33 -835 -20 -884 14 -885 C 37 -886 55 -876 65 -855 C 52 -865 38 -871 25 -872 C 3 -870 -15 -836 -10 -785 Z',
-  walt: 'M -26 -785 C -33 -835 -18 -879 19 -880 C 43 -881 61 -871 72 -851 C 59 -860 45 -866 31 -867 C 7 -866 -15 -836 -10 -785 Z',
+  walt: 'M -26 -785 C -34 -838 -20 -884 18 -885 C 43 -886 62 -875 73 -852 C 60 -862 46 -870 32 -872 C 7 -871 -15 -838 -10 -785 Z',
 };
 
 function Headphones({ kind }: { kind: Kind }) {
   return (
     <g>
-      <path d={BAND[kind]} fill={C.phones} />
+      <path d={HEADPHONE_BAND[kind]} fill={C.phones} />
       <ellipse cx={-14} cy={-768} rx={22} ry={31} fill={C.phones} />
       <ellipse cx={-17} cy={-768} rx={14} ry={22} fill={C.phonesCushion} />
     </g>
@@ -220,7 +218,7 @@ function WaltHead({ smile, headphones }: { smile: number; headphones: boolean })
       <path d="M 2 -746 Q 4 -710 28 -696 Q 52 -684 72 -698 Q 86 -712 86 -732 Q 78 -728 68 -732 Q 54 -736 40 -728 Q 24 -730 14 -748 Z" fill={look.beard} opacity={0.9} />
       <path d="M 2 -746 Q 4 -710 28 -696 Q 52 -684 72 -698 Q 86 -712 86 -732" fill="none" stroke={look.beardShade} strokeWidth={4} opacity={0.6} />
       <path d="M 46 -742 Q 62 -752 82 -742 Q 70 -734 46 -742 Z" fill={look.beardShade} />
-      <path d="M -46 -790 Q -56 -858 4 -870 Q 60 -880 84 -836 Q 70 -840 54 -832 Q 30 -836 16 -824 Q 0 -820 -10 -800 Q -24 -792 -30 -770 Z" fill={look.hair} />
+      <path d="M -48 -786 Q -62 -868 8 -876 Q 60 -880 84 -836 Q 70 -840 54 -832 Q 30 -836 16 -824 Q 0 -820 -10 -800 Q -24 -792 -30 -770 Z" fill={look.hair} />
       {[[-38, -800, -24, -838], [-30, -830, 10, -856]].map(([x1, y1, x2, y2], i) => (
         <path key={i} d={`M ${x1} ${y1} Q ${(x1 + x2) / 2 + 6} ${(y1 + y2) / 2 - 6} ${x2} ${y2}`} fill="none" stroke={look.hairStreak} strokeWidth={4} strokeLinecap="round" opacity={0.8} />
       ))}

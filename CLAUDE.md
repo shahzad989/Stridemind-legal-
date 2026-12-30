@@ -62,6 +62,8 @@ components/
   StoreButtons.tsx          → App Store + Google Play pair used by EVERY download CTA
   StoreIcons.tsx            → AppleIcon + GooglePlayIcon, the only copies
   Footer.tsx                → Grouped like the header's menus; only whole pages, never homepage sections
+  art/Cast.tsx              → Walt, June, Biscuit: a COPY of the app's Characters.tsx, headphones included. Change the
+                              app's first, copy it, then `npm run check:cast` in ~/Desktop/stridemindcc
   art/Diagrams.tsx          → The two explaining diagrams, as page text that wraps on a phone (not pictures)
   StickyCTA.tsx             → Mobile-only sticky download bar after hero scroll
   LegalLayout.tsx           → Shared wrapper for legal pages + LegalSection export
