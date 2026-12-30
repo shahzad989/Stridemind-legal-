@@ -94,10 +94,6 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-line mt-12 pt-8 flex flex-col items-center gap-6">
-          {/* Google's "Add to Preferred Sources" widget. Inert until Google
-              lists stridemind.app in its source preferences tool (see
-              app/layout.tsx), but the button itself is harmless either way. */}
-          <div {...{ 'google-add-preferred-source-btn': '', 'data-theme': 'light' }} />
           {/* The legal name is here on purpose (owner, 2026-12-23): Meta's
               business verification refused the domain until the legal business
               name appeared on the site. A sole proprietor's legal name is the
