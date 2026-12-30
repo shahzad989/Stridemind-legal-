@@ -95,11 +95,11 @@ export default function WhyDualTask() {
                   <p className="text-xs sm:text-sm font-semibold text-gray-500">Brain Games</p>
                   {/* WHY a competitor is named here only: the owner asked for it back
                       (2026-12-04), an exception to the no-competitor-names rule. */}
-                  <p className="text-xs text-gray-500 font-normal">(e.g. Lumosity)</p>
+                  <p className="text-xs sm:text-sm text-gray-600 font-normal">(e.g. Lumosity)</p>
                 </th>
                 <th scope="col" className="p-2 sm:p-5 text-center border-l border-gray-100 bg-brand-muted">
                   <p className="text-xs sm:text-sm font-bold text-brand">Stridemind</p>
-                  <p className="text-xs text-brand/70 font-normal">Dual-task training</p>
+                  <p className="text-xs sm:text-sm text-brand font-normal">Dual-task training</p>
                 </th>
               </tr>
             </thead>

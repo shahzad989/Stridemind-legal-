@@ -61,7 +61,8 @@ components/
   NavArt.tsx                → The menus' pictures, loaded only when somebody reaches for a menu
   StoreButtons.tsx          → App Store + Google Play pair used by EVERY download CTA
   StoreIcons.tsx            → AppleIcon + GooglePlayIcon, the only copies
-  Footer.tsx
+  Footer.tsx                → Grouped like the header's menus; only whole pages, never homepage sections
+  art/Diagrams.tsx          → The two explaining diagrams, as page text that wraps on a phone (not pictures)
   StickyCTA.tsx             → Mobile-only sticky download bar after hero scroll
   LegalLayout.tsx           → Shared wrapper for legal pages + LegalSection export
   sections/                 → Landing sections, rendered in this order:

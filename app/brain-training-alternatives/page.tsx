@@ -343,7 +343,7 @@ export default function BrainTrainingAlternativesPage() {
               ))}
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Apps side by side">
               <table className="w-full border-collapse bg-white rounded-3xl overflow-hidden shadow-sm">
                 <thead>
                   <tr className="bg-gray-50">
@@ -359,7 +359,7 @@ export default function BrainTrainingAlternativesPage() {
                     <tr key={app.name} className={`border-b border-gray-100 last:border-0 ${app.ours ? 'bg-brand-muted' : ''}`}>
                       <td className="p-4 text-sm font-semibold text-gray-900 align-top whitespace-nowrap">
                         {app.name}
-                        {app.ours && <span className="block text-xs font-semibold text-brand">Ours</span>}
+                        {app.ours && <span className="block text-sm font-semibold text-brand">Ours</span>}
                       </td>
                       <td className="p-4 text-sm text-gray-700 leading-relaxed align-top">{app.bestFor}</td>
                       <td className="p-4 text-sm text-gray-600 leading-relaxed align-top">{app.howYouPlay}</td>
@@ -508,12 +508,12 @@ export default function BrainTrainingAlternativesPage() {
               judge.
             </p>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Seated training and Stridemind side by side">
               <table className="w-full border-collapse bg-white rounded-3xl overflow-hidden shadow-sm">
                 <thead>
                   <tr className="bg-gray-50">
                     <th className="text-left p-4 text-sm font-bold text-gray-500 uppercase tracking-wider border-b border-gray-200">
-                      &nbsp;
+                      <span className="sr-only">What is compared</span>
                     </th>
                     <th className="text-left p-4 text-sm font-bold text-gray-700 border-b border-gray-200">
                       Seated, screen-based training

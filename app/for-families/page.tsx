@@ -163,7 +163,7 @@ export default function ForFamiliesPage() {
                 <div key={item.stat} className="card p-7 text-center flex flex-col">
                   <p className="font-display text-5xl font-bold text-brand mb-3">{item.stat}</p>
                   <p className="text-gray-700 leading-snug flex-1">{item.label}</p>
-                  <p className="text-xs text-gray-500 italic mt-3">{item.source}</p>
+                  <p className="text-sm text-gray-600 italic mt-3">{item.source}</p>
                 </div>
               ))}
             </div>
@@ -247,7 +247,7 @@ export default function ForFamiliesPage() {
             <div className="space-y-6">
               {INTRO_STEPS.map((step) => (
                 <div key={step.number} className="flex gap-5 items-start">
-                  <p className="text-xs font-bold text-brand uppercase tracking-widest pt-1.5 flex-shrink-0">
+                  <p className="text-sm font-bold text-brand uppercase tracking-widest pt-1.5 flex-shrink-0">
                     {step.number}
                   </p>
                   <div>

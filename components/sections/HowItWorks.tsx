@@ -75,7 +75,7 @@ export default function HowItWorks() {
               <div className="mb-5">
                 <Icon size={48} color="#3D6B35" strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <p className="text-xs font-bold text-brand uppercase tracking-widest mb-2">
+              <p className="text-sm font-bold text-brand uppercase tracking-wider mb-2">
                 Step {number}
               </p>
               <h3 className="text-xl font-bold text-gray-900 mb-3">{title}</h3>

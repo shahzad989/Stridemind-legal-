@@ -112,6 +112,19 @@ function Shoe({ x, y, color = ART.teal }: { x: number; y: number; color?: string
   );
 }
 
+/** A leafy plant in a pot, (x, y) = the middle of the pot's foot. */
+function Plant({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {([[-52, 0.85], [52, 0.85], [-25, 1], [25, 1], [0, 1.1]] as const).map(([turn, size], i) => (
+        <path key={turn} d="M0 0 C-10 -14 -8 -32 0 -42 C8 -32 10 -14 0 0 Z" fill={i < 2 ? '#2F6B3C' : i < 4 ? '#4C8A4A' : ART.sage} transform={`translate(0 -22) rotate(${turn}) scale(${size})`} />
+      ))}
+      <path d="M-14 -26 H14 L11 0 H-11 Z" fill={ART.honey} />
+      <rect x={-16} y={-29} width={32} height={7} rx={3} fill={ART.honeyDark} />
+    </g>
+  );
+}
+
 /** Card with a soft shadow; content drawn inside in local coordinates. */
 function Card({
   x,
@@ -265,8 +278,7 @@ export function BalanceScene() {
       <rect x={266} y={248} width={214} height={92} fill={ART.wood} />
       <rect x={258} y={238} width={230} height={14} rx={4} fill={ART.counterTop} />
       <path d="M318 276 H362 M414 276 H458" stroke={ART.trunk} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
-      <rect x={430} y={210} width={26} height={28} rx={5} fill={ART.honey} />
-      <path d="M443 210 C436 190 424 184 418 186 M443 210 C446 188 456 180 464 182 M443 210 V184" stroke={ART.forest} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <Plant x={440} y={238} />
       <Cast kind="june" pose="oneLeg" headphones x={222} y={340} s={0.225} />
       <Card x={40} y={220} w={120} h={56} rotate={-4} float={0.5}>
         <Label x={60} y={36} size={19} weight={700} anchor="middle" color={ART.teal}>93 · 86 · 79</Label>
@@ -339,7 +351,9 @@ export function FallRiskScene() {
         <rect x={72} y={-64} width={12} height={64} rx={4} fill={ART.trunk} />
         <rect x={0} y={-150} width={14} height={90} rx={6} fill={ART.honeyDark} />
         <rect x={4} y={-74} width={82} height={14} rx={6} fill={ART.honey} />
-        <rect x={0} y={-100} width={78} height={10} rx={5} fill={ART.trunk} />
+        {/* the arm and the post that holds it up, or it hangs in the air */}
+        <rect x={64} y={-98} width={10} height={30} rx={3} fill={ART.trunk} />
+        <rect x={0} y={-104} width={82} height={10} rx={5} fill={ART.trunk} />
       </g>
       <path d="M134 342 H408" stroke={ART.card} strokeWidth={4} strokeDasharray="10 10" strokeLinecap="round" />
       <Prints x={156} y={342} opacity={0.4} />
@@ -396,8 +410,8 @@ export function FamilyScene() {
       <path d="M228 262 A12 12 0 0 1 252 262" stroke={ART.navy} strokeWidth={4} fill="none" />
       <ellipse cx={228} cy={259} rx={4} ry={5} fill={ART.navyDark} />
       <ellipse cx={252} cy={259} rx={4} ry={5} fill={ART.navyDark} />
-      <Shoe x={404} y={350} />
-      <Shoe x={428} y={358} color={ART.tealDark} />
+      <Shoe x={398} y={352} color={ART.tealDark} />
+      <Shoe x={414} y={362} />
     </Frame>
   );
 }
@@ -498,9 +512,11 @@ function AudiobookBanner() {
         <Label x={110} y={64} size={20} weight={700} anchor="middle" color={ART.teal}>Name three rivers.</Label>
       </Card>
       <g transform="translate(1080 170)">
+        {/* the cover, seen under the pages: white pages alone vanished on the cream */}
+        <path d="M-98 38 L-91 -46 Q-90 -52 -84 -52 L84 -52 Q90 -52 91 -46 L98 38 C58 34 24 38 0 50 C-24 38 -58 34 -98 38 Z" fill={ART.teal} />
         <path d="M-90 30 L-84 -50 C-50 -58 -20 -54 0 -40 L0 40 C-24 28 -56 26 -90 30 Z" fill={ART.card} />
         <path d="M90 30 L84 -50 C50 -58 20 -54 0 -40 L0 40 C24 28 56 26 90 30 Z" fill="#F4EEE1" />
-        <path d="M-70 -26 C-48 -32 -26 -30 -12 -22 M-70 -8 C-48 -14 -26 -12 -12 -4 M12 -22 C26 -30 48 -32 70 -26 M12 -4 C26 -12 48 -14 70 -8" stroke="#D8CCB4" strokeWidth={3} fill="none" strokeLinecap="round" />
+        <path d="M-70 -26 C-48 -32 -26 -30 -12 -22 M-70 -8 C-48 -14 -26 -12 -12 -4 M12 -22 C26 -30 48 -32 70 -26 M12 -4 C26 -12 48 -14 70 -8" stroke="#BFB094" strokeWidth={3} fill="none" strokeLinecap="round" />
       </g>
     </>
   );
@@ -569,9 +585,7 @@ function FridgeBanner() {
       </g>
       <Shoe x={960} y={272} />
       <Shoe x={1010} y={276} color={ART.honey} />
-      <path d="M140 270 V196" stroke={ART.forest} strokeWidth={5} fill="none" />
-      <rect x={110} y={240} width={60} height={34} rx={6} fill={ART.honey} />
-      <path d="M140 222 C120 206 108 190 114 176 M140 208 C160 194 172 180 168 168" stroke={ART.forest} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <Plant x={140} y={274} s={1.7} />
     </>
   );
 }

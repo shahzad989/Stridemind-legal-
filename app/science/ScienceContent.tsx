@@ -4,6 +4,7 @@ import { motion, useInView, type Variants } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
+import { DualTaskCostDiagram } from '@/components/art/Diagrams';
 import { ResearchScene } from '@/components/art/Scenes';
 import {
   BARBAN_2017,
@@ -71,7 +72,7 @@ function AnimatedStat({ value, suffix, prefix = '', decimals = 0, label, sub }: 
         {prefix}{count.toFixed(decimals)}{suffix}
       </p>
       <p className="text-gray-700 font-medium leading-snug">{label}</p>
-      <p className="text-xs text-gray-500 mt-2 italic">{sub}</p>
+      <p className="text-sm text-gray-600 mt-2 italic">{sub}</p>
     </motion.div>
   );
 }
@@ -248,7 +249,7 @@ export default function ScienceContent() {
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
           >
-            <span className="inline-block bg-red-900/50 text-red-300 text-xs font-semibold px-3 py-1 rounded-full mb-5 border border-red-800/50">
+            <span className="inline-block bg-red-900/50 text-red-300 text-sm font-semibold px-3 py-1 rounded-full mb-5 border border-red-800/50">
               The Problem
             </span>
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-6 leading-tight">
@@ -279,7 +280,7 @@ export default function ScienceContent() {
               stopping walking when they start talking, and it is a measurable predictor of who
               will fall.
             </p>
-            <p className="text-sm text-gray-500 italic mt-4">{CDC_FALLS.reference}</p>
+            <p className="text-sm text-gray-300 italic mt-4">{CDC_FALLS.reference}</p>
           </motion.div>
         </div>
       </section>
@@ -303,15 +304,8 @@ export default function ScienceContent() {
           </motion.div>
 
           <figure className="mb-10">
-            <img
-              src="/images/dual-task-cost-diagram.svg"
-              alt="Diagram comparing two walking tracks: evenly spaced steps when walking with full attention, versus steps that hesitate and bunch together at one point when a mental task is added, illustrating dual-task cost."
-              width={1200}
-              height={675}
-              loading="lazy"
-              className="w-full h-auto rounded-3xl border border-gray-100"
-            />
-            <figcaption className="text-sm text-gray-500 mt-3 text-center">
+            <DualTaskCostDiagram />
+            <figcaption className="text-balance text-sm text-gray-600 mt-3 text-center">
               Dual-task cost is the drop in walking performance, most often a slowed or hesitant
               stride, that shows up when attention has to split between walking and a mental task.
             </figcaption>
@@ -383,7 +377,7 @@ export default function ScienceContent() {
             transition={{ duration: 0.55 }}
             className="mb-10"
           >
-            <span className="inline-block bg-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full mb-5 border border-white/20">
+            <span className="inline-block bg-white/10 text-white text-sm font-semibold px-3 py-1 rounded-full mb-5 border border-white/20">
               Head-to-Head Evidence
             </span>
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-5 leading-tight">
@@ -420,7 +414,7 @@ export default function ScienceContent() {
                 transition={{ duration: 0.55 }}
                 className={`rounded-3xl p-7 border ${item.muted ? 'bg-white/5 border-white/10' : 'bg-brand/20 border-brand/40'}`}
               >
-                <p className={`text-xs font-bold uppercase tracking-widest mb-3 ${item.muted ? 'text-gray-500' : 'text-green-400'}`}>
+                <p className={`text-sm font-bold uppercase tracking-wider mb-3 ${item.muted ? 'text-gray-300' : 'text-green-400'}`}>
                   {item.label}
                 </p>
                 <p className={`text-3xl font-bold mb-2 ${item.muted ? 'text-gray-400' : 'text-white'}`}>

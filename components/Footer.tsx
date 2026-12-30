@@ -1,13 +1,51 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
+const COLUMNS = [
+  {
+    title: 'Play',
+    links: [
+      { label: 'Today’s mystery', href: '/today' },
+      { label: 'Make a mystery', href: '/make-a-mystery' },
+      { label: 'Daily brain games', href: '/daily-brain-games' },
+      { label: 'Brain games for seniors', href: '/brain-games-for-seniors' },
+    ],
+  },
+  {
+    title: 'Exercises',
+    links: [
+      { label: 'Brain exercises while walking', href: '/brain-exercises-while-walking' },
+      { label: 'Balance exercises', href: '/balance-exercises-for-seniors' },
+    ],
+  },
+  {
+    title: 'Learn',
+    links: [
+      { label: 'The science', href: '/science' },
+      { label: 'Fall risk screening', href: '/fall-risk-screening' },
+      { label: 'Brain training alternatives', href: '/brain-training-alternatives' },
+      { label: 'For families', href: '/for-families' },
+      { label: 'Blog', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Help',
+    links: [
+      { label: 'Support', href: '/support' },
+      { label: 'Privacy policy', href: '/privacy-policy' },
+      { label: 'Terms of service', href: '/terms-of-service' },
+      { label: 'Delete your account', href: '/delete-account' },
+    ],
+  },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-sand text-gray-900 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 py-14">
-        <div className="flex flex-col md:flex-row justify-between gap-10">
+        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:gap-16">
           {/* Brand */}
           <div className="max-w-xs">
             <div className="flex items-center gap-3 mb-3">
@@ -20,171 +58,39 @@ export default function Footer() {
               />
               <div>
                 <p className="font-display text-lg font-bold text-gray-900 tracking-tight leading-tight">Stridemind: Brain & Balance</p>
-                <p className="text-gray-600 text-xs mt-0.5">Train Your Brain While Walking</p>
+                <p className="text-gray-600 text-sm mt-0.5">Train Your Brain While Walking</p>
               </div>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
               Walks that give your mind something to do, made for adults who want to age well. Built on clinical research linking dual-task training to better balance and lower fall risk.
             </p>
+            <a href="mailto:appstridemind@gmail.com" className="mt-4 inline-block py-1.5 text-base font-medium text-brand underline underline-offset-4 hover:text-brand-dark">
+              appstridemind@gmail.com
+            </a>
           </div>
 
-          {/* Links */}
-          <div className="flex flex-col sm:flex-row gap-10">
-            {/* /science was near-orphaned (one in-page link, absent from the
-                sitemap until 2026-07); a persistent footer link gives crawlers
-                a path to it from every page. */}
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-4">
-                Learn
-              </p>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="/science"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    The Science
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/for-families"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    For Families
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/fall-risk-screening"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Fall Risk Screening
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/brain-training-alternatives"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Brain Training Alternatives
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/balance-exercises-for-seniors"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Balance Exercises
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/today"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Play Today&rsquo;s Mystery
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/make-a-mystery"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Make a Mystery for Someone
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/daily-brain-games"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Daily Brain Games
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/brain-exercises-while-walking"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Brain Exercises While Walking
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/brain-games-for-seniors"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Brain Games for Seniors
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/blog"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Blog
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-4">
-                Legal
-              </p>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="/privacy-policy"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/terms-of-service"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Terms of Service
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/delete-account"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Delete Your Account
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-4">
-                Contact
-              </p>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="/support"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    Support
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href="mailto:appstridemind@gmail.com"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    appstridemind@gmail.com
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+          {/* Links. The same groups as the header's menus (components/navMenu.ts)
+              since 2026-12-30: one "Learn" list had grown to eleven links, with a
+              game and a present to make in the middle of it. Only whole pages are
+              listed, never sections of the homepage. Every page stays here because
+              a link on every page is how crawlers find the ones nothing else links
+              to (/science was near-orphaned until 2026-07). */}
+          <nav aria-label="Footer" className="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:max-w-3xl lg:grid-cols-4">
+            {COLUMNS.map((column) => (
+              <div key={column.title}>
+                <p className="mb-4 font-display text-base text-gray-900">{column.title}</p>
+                <ul className="space-y-1">
+                  {column.links.map(({ label, href }) => (
+                    <li key={href}>
+                      <Link href={href} className="inline-block py-1.5 text-base leading-snug text-gray-600 transition-colors hover:text-brand">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
         <div className="border-t border-line mt-12 pt-8 flex flex-col items-center gap-6">

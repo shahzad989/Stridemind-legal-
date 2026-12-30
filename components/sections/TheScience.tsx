@@ -68,7 +68,7 @@ function FallStat({ value, suffix, prefix = '', decimals = 0, label, sublabel }:
         {prefix}{count.toFixed(decimals)}{suffix}
       </p>
       <p className="text-gray-700 text-lg leading-snug flex-1">{label}</p>
-      {sublabel && <p className="text-xs text-gray-500/80 mt-3 italic">{sublabel}</p>}
+      {sublabel && <p className="text-sm text-gray-600 mt-3 italic">{sublabel}</p>}
     </motion.div>
   );
 }
@@ -150,7 +150,7 @@ export default function TheScience() {
               >
                 <p className="text-5xl font-bold text-brand mb-2">{stat.value}</p>
                 <p className="text-gray-700 text-lg leading-snug">{stat.label}</p>
-                <p className="text-xs text-gray-500 mt-2 italic">{stat.sub}</p>
+                <p className="text-sm text-gray-600 mt-2 italic">{stat.sub}</p>
               </motion.div>
             ))}
           </div>

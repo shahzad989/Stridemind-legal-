@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EGM_2025, EVIDENCE_LAST_VERIFIED, VTIME_2016 } from '@/lib/citations';
 import PageHero from '@/components/PageHero';
+import { TimedUpAndGoDiagram } from '@/components/art/Diagrams';
 import { FallRiskScene } from '@/components/art/Scenes';
 
 // WHY THIS PAGE EXISTS
@@ -215,15 +216,8 @@ export default function FallRiskScreeningPage() {
             </p>
 
             <figure className="mb-10">
-              <img
-                src="/images/timed-up-and-go-diagram.svg"
-                alt="Diagram of the six steps of the Timed Up and Go test: start seated, stand up, walk about 10 feet, turn around, walk back, and sit down. CDC guidance flags 12 seconds or longer as an increased fall risk for adults 65 and older."
-                width={1200}
-                height={675}
-                loading="lazy"
-                className="w-full h-auto rounded-3xl border border-gray-100"
-              />
-              <figcaption className="text-sm text-gray-500 mt-3 text-center">
+              <TimedUpAndGoDiagram />
+              <figcaption className="text-balance text-sm text-gray-600 mt-3 text-center">
                 The Timed Up and Go, the most common of the tests below, timed from a seated start
                 to a seated finish.
               </figcaption>
@@ -247,7 +241,7 @@ export default function FallRiskScreeningPage() {
         {/* Why the dual-task version matters */}
         <section className="bg-gray-900 py-20 px-6">
           <div className="max-w-3xl mx-auto">
-            <span className="inline-block bg-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full mb-5 border border-white/20">
+            <span className="inline-block bg-white/10 text-white text-sm font-semibold px-3 py-1 rounded-full mb-5 border border-white/20">
               The Dual-Task Version
             </span>
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-6 leading-tight">
@@ -270,7 +264,7 @@ export default function FallRiskScreeningPage() {
                 {EGM_2025.finding}
               </p>
               <p className="text-gray-400 text-base leading-relaxed mb-3">{EGM_2025.basis}</p>
-              <p className="text-sm text-gray-500 italic">
+              <p className="text-sm text-gray-300 italic">
                 {EGM_2025.authors} {EGM_2025.journal}, {EGM_2025.year}.
               </p>
             </div>

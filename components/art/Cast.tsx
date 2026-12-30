@@ -49,7 +49,9 @@ const C = {
   bookPageShade: '#EFE6D2',
   bookCover: '#B4473A',
   bookLine: '#C9BFA8',
-  cup: '#F4EFE6',
+  // Terracotta, not cream: a cream mug vanished against the kitchen wall in the
+  // families picture, the only one with mugs.
+  cup: '#D9674A',
   // Headphones: a dark band with a soft teal cushion, so they read at small sizes
   // against both June's honey hair and Walt's dark brown.
   phones: '#2B3A55',
@@ -126,13 +128,27 @@ function HeldItem({ item, at }: { item: Held; at: Pt }) {
   return null;
 }
 
-/** Over-ear headphones on the near ear, the band over the crown. */
-function Headphones() {
+/**
+ * Over-ear headphones: the near cup, and a band that goes over the head.
+ *
+ * WHY a filled shape per person (owner, 2026-12-30: "fix the headphones"): the band
+ * used to be one thick line, the same for both. It stood off the head with sky
+ * showing under it and ended in a hook over the forehead. This one lies on the hair,
+ * and past the crown its lower edge IS the edge of the hair, so it narrows to
+ * nothing where it goes behind the head. Walt's and June's hair have different
+ * outlines, so change the hair and the band has to follow.
+ */
+const BAND: Record<Kind, string> = {
+  june: 'M -26 -785 C -33 -835 -20 -884 14 -885 C 37 -886 55 -876 65 -855 C 52 -865 38 -871 25 -872 C 3 -870 -15 -836 -10 -785 Z',
+  walt: 'M -26 -785 C -33 -835 -18 -879 19 -880 C 43 -881 61 -871 72 -851 C 59 -860 45 -866 31 -867 C 7 -866 -15 -836 -10 -785 Z',
+};
+
+function Headphones({ kind }: { kind: Kind }) {
   return (
     <g>
-      <path d="M -20 -792 Q -24 -892 44 -884 Q 78 -880 86 -846" fill="none" stroke={C.phones} strokeWidth={13} strokeLinecap="round" />
-      <ellipse cx={-14} cy={-770} rx={24} ry={32} fill={C.phones} />
-      <ellipse cx={-6} cy={-770} rx={13} ry={22} fill={C.phonesCushion} />
+      <path d={BAND[kind]} fill={C.phones} />
+      <ellipse cx={-14} cy={-768} rx={22} ry={31} fill={C.phones} />
+      <ellipse cx={-17} cy={-768} rx={14} ry={22} fill={C.phonesCushion} />
     </g>
   );
 }
@@ -204,11 +220,11 @@ function WaltHead({ smile, headphones }: { smile: number; headphones: boolean })
       <path d="M 2 -746 Q 4 -710 28 -696 Q 52 -684 72 -698 Q 86 -712 86 -732 Q 78 -728 68 -732 Q 54 -736 40 -728 Q 24 -730 14 -748 Z" fill={look.beard} opacity={0.9} />
       <path d="M 2 -746 Q 4 -710 28 -696 Q 52 -684 72 -698 Q 86 -712 86 -732" fill="none" stroke={look.beardShade} strokeWidth={4} opacity={0.6} />
       <path d="M 46 -742 Q 62 -752 82 -742 Q 70 -734 46 -742 Z" fill={look.beardShade} />
-      <path d="M -44 -790 Q -50 -846 6 -866 Q 60 -880 84 -836 Q 70 -840 54 -832 Q 30 -836 16 -824 Q 0 -820 -10 -800 Q -24 -792 -30 -770 Z" fill={look.hair} />
+      <path d="M -46 -790 Q -56 -858 4 -870 Q 60 -880 84 -836 Q 70 -840 54 -832 Q 30 -836 16 -824 Q 0 -820 -10 -800 Q -24 -792 -30 -770 Z" fill={look.hair} />
       {[[-38, -800, -24, -838], [-30, -830, 10, -856]].map(([x1, y1, x2, y2], i) => (
         <path key={i} d={`M ${x1} ${y1} Q ${(x1 + x2) / 2 + 6} ${(y1 + y2) / 2 - 6} ${x2} ${y2}`} fill="none" stroke={look.hairStreak} strokeWidth={4} strokeLinecap="round" opacity={0.8} />
       ))}
-      {headphones && <Headphones />}
+      {headphones && <Headphones kind="walt" />}
       <ellipse cx={46} cy={-742} rx={12} ry={7} fill={look.blush} opacity={0.45} />
       {eye(42, -772, 1)}
       {eye(74, -774, 0.65)}
@@ -235,7 +251,7 @@ function Head({ kind, smile, headphones }: { kind: Kind; smile: number; headphon
       <path d="M -40 -800 Q -46 -862 16 -864 Q 74 -864 84 -800 Q 90 -770 86 -748 Q 82 -716 66 -700 Q 46 -686 22 -690 Q -16 -696 -34 -730 Q -44 -760 -40 -800 Z" fill={look.skin} />
       <path d="M -50 -796 Q -54 -876 22 -874 Q 80 -868 88 -812 Q 70 -830 40 -818 Q 18 -808 -4 -790 Q -24 -782 -50 -796 Z" fill={look.hair} />
       <path d="M 4 -852 Q 40 -846 70 -826" fill="none" stroke={look.hairShade} strokeWidth={4} strokeLinecap="round" />
-      {headphones && <Headphones />}
+      {headphones && <Headphones kind="june" />}
       <ellipse cx={34} cy={-746} rx={11} ry={6.5} fill={look.blush} opacity={0.45} />
       {eye(42, -772, 8.5)}
       {eye(73, -773, 8.5)}
@@ -247,7 +263,7 @@ function Head({ kind, smile, headphones }: { kind: Kind; smile: number; headphon
         <rect x={27} y={-786} width={30} height={26} rx={10} />
         <rect x={62} y={-786} width={22} height={26} rx={9} />
         <line x1={57} y1={-776} x2={62} y2={-776} />
-        <line x1={27} y1={-778} x2={headphones ? 2 : -16} y2={headphones ? -782 : -786} />
+        <line x1={27} y1={-778} x2={headphones ? 9 : -16} y2={headphones ? -781 : -786} />
       </g>
     </g>
   );

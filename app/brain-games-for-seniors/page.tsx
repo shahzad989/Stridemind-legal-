@@ -161,7 +161,7 @@ const GROUPS: Group[] = [
 type Theme = 'honey' | 'teal' | 'green';
 
 const THEMES: Record<Theme, { band: string; tile: string; accent: string; ring: string }> = {
-  honey: { band: 'bg-[#FDF6E7]', tile: 'bg-[#E0A53A]', accent: 'text-[#9A6A16]', ring: 'border-[#F3DFB4]' },
+  honey: { band: 'bg-[#FDF6E7]', tile: 'bg-[#E0A53A]', accent: 'text-honey-deep', ring: 'border-[#F3DFB4]' },
   teal: { band: 'bg-[#EAF4F3]', tile: 'bg-[#2F7F7A]', accent: 'text-[#22605C]', ring: 'border-[#CBE3E1]' },
   green: { band: 'bg-brand-muted', tile: 'bg-brand', accent: 'text-brand', ring: 'border-brand-light' },
 };

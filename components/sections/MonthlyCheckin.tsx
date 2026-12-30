@@ -105,10 +105,10 @@ export default function MonthlyCheckin() {
             />
             <div className="relative w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-xl p-8">
               <div className="flex items-center justify-between mb-6">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">
+                <p className="text-sm font-bold text-gray-600 uppercase tracking-wider">
                   Monthly check-in
                 </p>
-                <span className="text-xs font-semibold text-brand bg-brand-light px-2.5 py-1 rounded-full">
+                <span className="text-sm font-semibold text-brand bg-brand-light px-2.5 py-1 rounded-full">
                   Free
                 </span>
               </div>

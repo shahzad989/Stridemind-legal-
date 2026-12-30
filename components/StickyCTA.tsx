@@ -25,9 +25,12 @@ export default function StickyCTA() {
 
   if (playing) return null;
   return (
-    <div
-      className={`sm:hidden fixed bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
-        visible ? 'translate-y-0' : 'translate-y-full'
+    <aside
+      aria-label="Get the app"
+      // invisible as well as moved away, or a keyboard and a screen reader still
+      // reach two buttons that nobody can see.
+      className={`sm:hidden fixed bottom-0 left-0 right-0 z-50 transition-[transform,visibility] duration-300 ${
+        visible ? 'visible translate-y-0' : 'invisible translate-y-full'
       }`}
     >
       <div className="bg-canvas border-t border-line px-4 py-3 shadow-[0_-4px_24px_rgba(0,0,0,0.10)]">
@@ -64,8 +67,8 @@ export default function StickyCTA() {
             </span>
           </a>
         )}
-        <p className="text-center text-xs text-gray-500 mt-2">Free to download, with a free game every day.</p>
+        <p className="text-center text-sm text-gray-600 mt-2">Free to download, with a free game every day.</p>
       </div>
-    </div>
+    </aside>
   );
 }
