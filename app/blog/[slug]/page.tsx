@@ -62,11 +62,10 @@ export default async function BlogPostPage({ params }: Props) {
     dateModified: post.dateModified,
     author: {
       '@type': 'Person',
-      // Same @id as the Person node on /about, so consumers can merge the
+      // Same @id as the founder in app/layout.tsx, so consumers can merge the
       // byline with the fuller author page.
-      '@id': 'https://stridemind.app/about#founder',
+      '@id': 'https://stridemind.app/#founder',
       name: 'Ibrahim Shahzad',
-      url: 'https://stridemind.app/about',
       jobTitle: 'Founder, Stridemind',
     },
     publisher: { '@id': 'https://stridemind.app/#organization' },

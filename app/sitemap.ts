@@ -12,7 +12,6 @@ const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sen
 const PRIVACY_UPDATED = '2026-12-29'; // the YouTube video on the walking page
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing
 const FAMILIES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
-const ABOUT_UPDATED = '2026-12-04'; // the app today
 const SUPPORT_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const SCREENING_UPDATED = '2026-12-03'; // title and heading retargeted to the named tests
 const ALTERNATIVES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
@@ -102,12 +101,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: utc(WALKING_EXERCISES_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
-    },
-    {
-      url: 'https://stridemind.app/about',
-      lastModified: utc(ABOUT_UPDATED),
-      changeFrequency: 'yearly',
-      priority: 0.5,
     },
     {
       url: 'https://stridemind.app/support',

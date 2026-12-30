@@ -1,6 +1,6 @@
 import {
   BookOpen, CalendarDays, ChartLine, ClipboardList, Drama, Footprints, Gift, Headphones,
-  LifeBuoy, MessageCircleQuestion, Microscope, Newspaper, PersonStanding, Puzzle, Scale, Smartphone, UserRound, Volume2, type LucideIcon,
+  LifeBuoy, MessageCircleQuestion, Microscope, Newspaper, PersonStanding, Puzzle, Scale, Smartphone, Volume2, type LucideIcon,
 } from 'lucide-react';
 
 // Everything the header's menus offer, in one list.
@@ -86,7 +86,6 @@ export const MENU: MenuGroup[] = [
       { label: 'The monthly check-in', body: 'See how you are doing over time.', href: '/#check-in', Icon: ChartLine },
       { label: 'Common questions', body: 'Find out what is free and what Premium costs.', href: '/#faq', Icon: MessageCircleQuestion },
       { label: 'Support', body: 'Get help with the app or your subscription.', href: '/support', Icon: LifeBuoy },
-      { label: 'About us', body: 'Find out who builds Stridemind, and why.', href: '/about', Icon: UserRound },
     ],
   },
 ];

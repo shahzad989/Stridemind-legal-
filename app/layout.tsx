@@ -89,10 +89,11 @@ const jsonLd = {
       // suffix is the App Store listing title and belongs on the app node only.
       name: 'Stridemind',
       url: 'https://stridemind.app',
-      // Full Person node lives on /about; the @id ties them together.
+      // The @id ties this to the author named on the posts and research pages.
+      // It pointed at /about until that page was removed (owner, 2026-12-30).
       founder: {
         '@type': 'Person',
-        '@id': 'https://stridemind.app/about#founder',
+        '@id': 'https://stridemind.app/#founder',
         name: 'Ibrahim Shahzad',
       },
       logo: {

@@ -76,6 +76,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/evidence-record', destination: '/science', permanent: true },
+      // The About page was removed (owner, 2026-12-30). Search engines and old
+      // links still know the address, so it goes home instead of to a dead end.
+      { source: '/about', destination: '/', permanent: true },
     ];
   },
   async headers() {

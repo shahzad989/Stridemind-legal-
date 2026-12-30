@@ -218,7 +218,7 @@ const articleJsonLd = {
   dateModified: '2026-12-03',
   author: {
     '@type': 'Person',
-    '@id': 'https://stridemind.app/about#founder',
+    '@id': 'https://stridemind.app/#founder',
     name: 'Ibrahim Shahzad',
   },
   publisher: { '@id': 'https://stridemind.app/#organization' },

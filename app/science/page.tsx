@@ -66,7 +66,7 @@ const articleSchema = {
   dateModified: EVIDENCE_LAST_VERIFIED,
   author: {
     '@type': 'Person',
-    '@id': 'https://stridemind.app/about#founder',
+    '@id': 'https://stridemind.app/#founder',
     name: 'Ibrahim Shahzad',
   },
   publisher: { '@id': 'https://stridemind.app/#organization' },

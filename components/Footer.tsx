@@ -126,14 +126,6 @@ export default function Footer() {
                     Blog
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className="text-gray-600 hover:text-brand transition-colors text-base"
-                  >
-                    About
-                  </Link>
-                </li>
               </ul>
             </div>
 
