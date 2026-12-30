@@ -44,9 +44,10 @@ export const metadata: Metadata = {
 // 2026-12-28: games send words they did not recognise to Anthropic for a second
 // look (app repo lib/secondLook.ts, supabase/functions/walt), and Anthropic joins
 // the list of services.
+// 2026-12-29: the walking exercises page plays a video from YouTube (Cookies section).
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="December 28, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 29, 2026">
       <p className="text-lg text-gray-700 leading-relaxed mb-10">
         Stridemind (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the app&rdquo;) is a cognitive training app built
         for active adults. This policy explains what data we collect, how we use it, and your
@@ -333,6 +334,11 @@ export default function PrivacyPolicy() {
           </a>
           . The mobile app does not use cookies; it stores data locally on your device and through the
           services listed above.
+        </p>
+        <p>
+          Our page of brain exercises to do while walking shows a video in YouTube&rsquo;s
+          privacy-enhanced player. When you reach the video, your browser connects to YouTube, which
+          is part of Google and handles that connection under its own privacy policy.
         </p>
       </LegalSection>
 

@@ -57,6 +57,17 @@ const playHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=(), interest-cohort=()' },
 ];
 
+// The walk-along video on /brain-exercises-while-walking (2026-12-29) is played by
+// YouTube, so that page alone may frame it. WHY youtube-nocookie.com: it is
+// YouTube's privacy-enhanced player. WHY only one page: the rest of the site has
+// no embeds, and its policy stays as tight as it was.
+const videoHeaders = [
+  {
+    key: 'Content-Security-Policy',
+    value: securityHeaders[0].value.replace("object-src 'none'", "frame-src https://www.youtube-nocookie.com; object-src 'none'"),
+  },
+];
+
 const nextConfig = {
   // The evidence record page was removed (2026-10-17, owner decision: fixing the
   // claims is what matters, a public corrections log is not needed). It had been
@@ -78,6 +89,7 @@ const nextConfig = {
       // The presents people make: writing one talks to the same server.
       { source: '/for/:id', headers: [...playHeaders, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] },
       { source: '/make-a-mystery', headers: playHeaders },
+      { source: '/brain-exercises-while-walking', headers: videoHeaders },
       {
         // An invite page's address is the key to that invite (app/with), so it
         // is never passed on as a referrer, kept by a cache, or indexed.

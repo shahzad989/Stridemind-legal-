@@ -303,6 +303,35 @@ export default function WalkingBrainExercisesPage() {
           );
         })}
 
+        {/* WHY embedded and not a link (owner, 2026-12-29): the player here shows no
+            view count, and the walking side can be tried without installing. WHY it
+            starts at 3:07: that is the first game, and the safety talk before it is
+            already at the top of this page. #follow-along is the address given out
+            in emails, so keep the id. */}
+        <section id="follow-along" className="scroll-mt-20 bg-[#EAF4F3] py-16 sm:py-20 px-6">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-display text-4xl sm:text-5xl text-gray-900 mb-3 leading-tight">
+              Follow along with five walking games
+            </h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
+              If you would like someone to lead you, press play and start walking. The video begins at
+              the first of five games. You only need to listen, so you can keep your eyes on where you
+              are going.
+            </p>
+            <div className="aspect-video rounded-3xl overflow-hidden border border-[#CBE3E1] shadow-sm bg-black">
+              <iframe
+                className="w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/Jp1AiPHLGzw?start=187&rel=0"
+                title="Five brain games to play while walking, a follow-along video"
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+
         <section className="bg-canvas py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-4xl text-gray-900 mb-6 leading-tight">

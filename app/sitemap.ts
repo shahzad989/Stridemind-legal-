@@ -9,7 +9,7 @@ import { POSTS, sortedPosts } from './blog/posts';
 const HOME_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const SCIENCE_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const LEGAL_UPDATED = '2026-11-01'; // privacy policy: Google Play, PostHog, Sentry, account deletion
-const PRIVACY_UPDATED = '2026-12-28'; // Striddle became one mystery a day
+const PRIVACY_UPDATED = '2026-12-29'; // the YouTube video on the walking page
 const DELETE_ACCOUNT_UPDATED = '2026-11-01'; // page launched for the Google Play listing
 const FAMILIES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const ABOUT_UPDATED = '2026-12-04'; // the app today
@@ -21,7 +21,7 @@ const BRAIN_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const TODAY_UPDATED = '2026-12-28'; // page launched: the day's mystery, played in a browser
 const MAKE_UPDATED = '2026-12-28'; // page launched: a mystery for someone you love
 const DAILY_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
-const WALKING_EXERCISES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
+const WALKING_EXERCISES_UPDATED = '2026-12-29'; // the follow-along video
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
