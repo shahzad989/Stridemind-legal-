@@ -108,7 +108,21 @@
     animation: art-float 6s ease-in-out infinite;
   }
 
+  /* The header's menus settle into place. Short, because somebody opening a
+     menu is looking for something (components/Nav.tsx). */
+  @keyframes nav-panel {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .nav-panel {
+    animation: nav-panel 0.18s ease-out;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .nav-panel,
     .animate-fade-up,
     .animate-fade-in-right,
     .art-float {

@@ -54,8 +54,11 @@ app/
   terms-of-service/page.tsx → Terms of service (uses LegalLayout)
 
 components/
-  Nav.tsx                   → Fixed top nav — logo + one store CTA picked by device (lib/useDevicePlatform.ts;
-                              "Get the app" → /#download on computers), mobile menu shows both stores
+  Nav.tsx                   → Fixed top nav: four menus, For families, and one store CTA picked by device
+                              (lib/useDevicePlatform.ts; "Get the app" → /#download on computers). Below lg it
+                              is one "Menu" button that opens everything at once, with both stores
+  navMenu.ts                → What the menus hold. A NEW PAGE GOES HERE, in Footer.tsx and in app/sitemap.ts
+  NavArt.tsx                → The menus' pictures, loaded only when somebody reaches for a menu
   StoreButtons.tsx          → App Store + Google Play pair used by EVERY download CTA
   StoreIcons.tsx            → AppleIcon + GooglePlayIcon, the only copies
   Footer.tsx
