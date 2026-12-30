@@ -337,7 +337,7 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           Our page of brain exercises to do while walking shows a video in YouTube&rsquo;s
-          privacy-enhanced player. When you reach the video, your browser connects to YouTube, which
+          privacy-enhanced player. When you open that page, your browser connects to YouTube, which
           is part of Google and handles that connection under its own privacy policy.
         </p>
       </LegalSection>

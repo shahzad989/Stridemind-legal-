@@ -21,7 +21,7 @@ const BRAIN_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
 const TODAY_UPDATED = '2026-12-28'; // page launched: the day's mystery, played in a browser
 const MAKE_UPDATED = '2026-12-28'; // page launched: a mystery for someone you love
 const DAILY_GAMES_UPDATED = '2026-12-28'; // Striddle became one mystery a day
-const WALKING_EXERCISES_UPDATED = '2026-12-29'; // the follow-along video, and walking indoors
+const WALKING_EXERCISES_UPDATED = '2026-12-29'; // a much shorter page: the video first, six exercises
 
 function utc(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
