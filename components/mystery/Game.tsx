@@ -295,8 +295,12 @@ export default function Game({ gift }: { gift?: string }) {
 
       {phase === 'over' && (
         <div className="card mt-6 px-6 py-7 text-center sm:px-8">
-          <h2 className="font-display text-2xl">{gift ? 'There is a new mystery for everyone every morning.' : 'A new mystery arrives every morning.'}</h2>
-          <p className="mx-auto mt-2 max-w-md text-lg leading-relaxed text-gray-600">In the free Stridemind app you talk to Walt out loud, and he answers in his own voice. You can play it on a walk with your phone in your pocket, or from your chair.</p>
+          {/* WHY the day's card names games to play now (2026-12-30): people finish wanting another go, and "a new mystery
+              every morning" gave them nothing to do until tomorrow. Both games named here are free in the app. */}
+          <h2 className="font-display text-2xl">{gift ? 'There is a new mystery for everyone every morning.' : 'There is more to play in the app right now.'}</h2>
+          <p className="mx-auto mt-2 max-w-md text-lg leading-relaxed text-gray-600">{gift
+            ? 'In the free Stridemind app you talk to Walt out loud, and he answers in his own voice. You can play it on a walk with your phone in your pocket, or from your chair.'
+            : 'The free Stridemind app has Walt’s Time Machine and five practice questions a day, and a new mystery arrives every morning. You answer out loud, on a walk with your phone in your pocket or from your chair.'}</p>
           <StoreButtons buttonClassName="btn btn-sage w-full sm:w-auto !px-5" className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row" />
           <div className="mt-6 border-t border-line pt-5 text-lg">
             {gift && <p className="mb-2"><Link href="/today" className="font-display text-brand underline-offset-4 hover:underline">Play today’s mystery</Link></p>}

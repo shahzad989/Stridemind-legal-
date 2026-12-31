@@ -37,14 +37,18 @@ export default function CampaignLinks() {
       } catch {}
     }
     const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a');
+      if (!a) return;
+      const href = a.getAttribute('href') ?? '';
+      // WHY every store tap is counted, tagged visit or not (2026-12-30): before any money goes into ads we need to know
+      // whether people who play on the website go on to a store at all. Apple hides a campaign until five people install.
+      const store = /^https:\/\/apps\.apple\.com\//.test(href) ? 'app_store' : href.startsWith(PLAY_STORE_URL) ? 'google_play' : null;
+      if (store) (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag?.('event', 'store_tap', { store, page: window.location.pathname.startsWith('/for/') ? '/for' : window.location.pathname });
       let tag: { source: string; medium: string } | null = null;
       try {
         tag = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
       } catch {}
       if (!tag?.source) return;
-      const a = (e.target as Element | null)?.closest?.('a');
-      if (!a) return;
-      const href = a.getAttribute('href') ?? '';
       if (href.startsWith(APP_STORE_URL)) {
         a.setAttribute('href', `https://apps.apple.com/app/apple-store/id6761288997?pt=${PROVIDER_ID}&ct=${tag.source}&mt=8`);
       } else if (href.startsWith(PLAY_STORE_URL) && !href.includes('referrer=')) {
